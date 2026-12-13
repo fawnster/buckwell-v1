@@ -1,0 +1,31 @@
+mode,attempt,task,output_tokens,logged_tok_s,pass,source
+Basalt,1,code_lib,786,293.8,1,logs/2026-12-12/ablation_3x/stock_r1.json
+Basalt,1,code_svg,2437,235.3,1,logs/2026-12-12/ablation_3x/stock_r1.json
+Basalt,1,json_struct,1530,294.9,1,logs/2026-12-12/ablation_3x/stock_r1.json
+Basalt,1,math_reason,255,228.4,1,logs/2026-12-12/ablation_3x/stock_r1.json
+Basalt,1,prose_tech,600,143.3,1,logs/2026-12-12/ablation_3x/stock_r1.json
+Basalt,2,code_lib,786,291.1,1,logs/2026-12-12/ablation_3x/stock_r2.json
+Basalt,2,code_svg,2437,235.9,1,logs/2026-12-12/ablation_3x/stock_r2.json
+Basalt,2,json_struct,1530,293.3,1,logs/2026-12-12/ablation_3x/stock_r2.json
+Basalt,2,math_reason,255,226.2,1,logs/2026-12-12/ablation_3x/stock_r2.json
+Basalt,2,prose_tech,600,142.3,1,logs/2026-12-12/ablation_3x/stock_r2.json
+Basalt,3,code_lib,786,291.4,1,logs/2026-12-12/ablation_3x/stock_r3.json
+Basalt,3,code_svg,2437,232.1,1,logs/2026-12-12/ablation_3x/stock_r3.json
+Basalt,3,json_struct,1530,296.6,1,logs/2026-12-12/ablation_3x/stock_r3.json
+Basalt,3,math_reason,255,231.3,1,logs/2026-12-12/ablation_3x/stock_r3.json
+Basalt,3,prose_tech,600,142.7,1,logs/2026-12-12/ablation_3x/stock_r3.json
+Full 8/8,1,code_lib,1134,434.8,1,logs/2026-12-12/c105_verify/c105_default_full8_r1.json
+Full 8/8,1,code_svg,2518,396.7,1,logs/2026-12-12/c105_verify/c105_default_full8_r1.json
+Full 8/8,1,json_struct,1527,487.0,1,logs/2026-12-12/c105_verify/c105_default_full8_r1.json
+Full 8/8,1,math_reason,435,322.7,1,logs/2026-12-12/c105_verify/c105_default_full8_r1.json
+Full 8/8,1,prose_tech,559,209.8,1,logs/2026-12-12/c105_verify/c105_default_full8_r1.json
+Full 8/8,2,code_lib,1134,438.9,1,logs/2026-12-12/c105_verify/c105_default_full8_r2.json
+Full 8/8,2,code_svg,2518,396.5,1,logs/2026-12-12/c105_verify/c105_default_full8_r2.json
+Full 8/8,2,json_struct,1527,484.0,1,logs/2026-12-12/c105_verify/c105_default_full8_r2.json
+Full 8/8,2,math_reason,435,321.2,1,logs/2026-12-12/c105_verify/c105_default_full8_r2.json
+Full 8/8,2,prose_tech,559,208.4,1,logs/2026-12-12/c105_verify/c105_default_full8_r2.json
+Full 8/8,3,code_lib,1134,436.2,1,logs/2026-12-12/c105_verify/c105_default_full8_r3.json
+Full 8/8,3,code_svg,2518,396.1,1,logs/2026-12-12/c105_verify/c105_default_full8_r3.json
+Full 8/8,3,json_struct,1527,485.0,1,logs/2026-12-12/c105_verify/c105_default_full8_r3.json
+Full 8/8,3,math_reason,435,320.0,1,logs/2026-12-12/c105_verify/c105_default_full8_r3.json
+Full 8/8,3,prose_tech,559,212.8,1,logs/2026-12-12/c105_verify/c105_default_full8_r3.json

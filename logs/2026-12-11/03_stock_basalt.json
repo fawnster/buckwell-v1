@@ -1,0 +1,88 @@
+{
+  "tag": "03_stock_basalt",
+  "sustained_tps": 250.31986174797368,
+  "pass": 4,
+  "eq": 0,
+  "gpu_pstates": [
+    "P0",
+    "P2"
+  ],
+  "gpu_mem_avg": 11807.493506493507,
+  "rows": [
+    {
+      "name": "code_lib",
+      "tg": 751,
+      "gen": 2.317507200059481,
+      "client_tps": 324.05508814847474,
+      "ttft": 0.4564032999332994,
+      "pass": 0,
+      "exact": false,
+      "text": "```python\nimport collections\n\n\nclass RingBuffer:\n    def __init__(self, capacity):\n        assert capacity > 0\n        self.capacity = capacity\n        self.data = collections.deque(maxlen=capacity)\n\n    def append(self, item):\n        self.data.append(item)\n\n    def get(self, index):\n        if 0 <= index < len(self.data):\n            return self.data[index]\n        raise IndexError(\"index out of range\")\n\n    def __len__(self):\n        return len(self.data)\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        assert capacity > 0\n        self.capacity = capacity\n        self.cache = collections.OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\n\nclass MinHeap:\n    def __init__(self):\n        self.heap = []\n\n    def push(self, val):\n        import heapq\n        heapq.heappush(self.heap, val)\n\n    def pop(self):\n        import heapq\n        if not self.heap:\n            raise IndexError(\"pop from empty heap\")\n        return heapq.heappop(self.heap)\n\n    def peek(self):\n        if not self.heap:\n            raise IndexError(\"peek into empty heap\")\n        return self.heap[0]\n\n    def __len__(self):\n        return len(self.heap)\n\n\ndef run_tests():\n    # RingBuffer\n    rb = RingBuffer(3)\n    rb.append(1); rb.append(2); rb.append(3)\n    assert rb.get(0) == 1\n    assert len(rb) == 3\n    rb.append(4)  # overwrites oldest\n    assert rb.get(0) == 2\n    assert len(rb) == 3\n    try:\n        rb.get(3)\n        assert False\n    except IndexError:\n        pass\n\n    # LRUCache\n    lc = LRUCache(2)\n    lc.put(1, 10); lc.put(2, 20)\n    assert lc.get(1) == 10\n    lc.put(3, 30)  # evicts key 2\n    assert lc.get(2) == -1\n    assert lc.get(3) == 30\n    lc.put(1, 100)\n    lc.put(4, 400)  # evicts key 3\n    assert lc.get(3) == -1\n    assert lc.get(1) == 100\n\n    # MinHeap\n    mh = MinHeap()\n    mh.push(5); mh.push(3); mh.push(1)\n    assert mh.peek() == 1\n    assert mh.pop() == 1\n    assert mh.pop() == 3\n    assert len(mh) == 1\n    try:\n        mh.pop()\n        assert False\n    except IndexError:\n        pass\n    try:\n        mh.peek()\n        assert False\n    except IndexError:\n        pass\n\n\nif __name__ == \"__main__\":\n    run_tests()\n```",
+      "tps": 324.2,
+      "acc": 83.0,
+      "dl": 6.0,
+      "hit": 98.3,
+      "pcie": 0.0
+    },
+    {
+      "name": "code_svg",
+      "tg": 1850,
+      "gen": 7.450860499986447,
+      "client_tps": 248.29346892259827,
+      "ttft": 0.417013099999167,
+      "pass": 1,
+      "exact": false,
+      "text": "```html\n<!DOCTYPE html><html><head><style>\n*{margin:0;padding:0}body{background:#87CEEB;overflow:hidden;display:flex;justify-content:center;align-items:center;height:100vh}\nsvg{width:100%;height:100%}\n</style></head><body>\n<svg viewBox=\"0 0 800 400\">\n<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#4da6ff\"/><stop offset=\"100%\" stop-color=\"#87CEEB\"/></linearGradient>\n<linearGradient id=\"sea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#1e90ff\"/><stop offset=\"100%\" stop-color=\"#00bfff\"/></linearGradient></defs>\n<rect width=\"800\" height=\"250\" fill=\"url(#sky)\"/>\n<circle cx=\"650\" cy=\"60\" r=\"40\" fill=\"#FFD700\" opacity=\"0.9\"/>\n<rect y=\"250\" width=\"800\" height=\"50\" fill=\"url(#sea)\"/>\n<rect y=\"300\" width=\"800\" height=\"100\" fill=\"#D2B48C\"/>\n<rect y=\"300\" width=\"800\" height=\"5\" fill=\"#C4A87C\"/>\n<g id=\"clouds\"><ellipse cx=\"100\" cy=\"60\" rx=\"50\" ry=\"20\" fill=\"white\" opacity=\"0.8\"/><ellipse cx=\"130\" cy=\"55\" rx=\"40\" ry=\"18\" fill=\"white\" opacity=\"0.8\"/><ellipse cx=\"400\" cy=\"90\" rx=\"60\" ry=\"22\" fill=\"white\" opacity=\"0.7\"/><ellipse cx=\"440\" cy=\"85\" rx=\"45\" ry=\"20\" fill=\"white\" opacity=\"0.7\"/><ellipse cx=\"700\" cy=\"40\" rx=\"55\" ry=\"20\" fill=\"white\" opacity=\"0.75\"/></g>\n<g id=\"pelican\" transform=\"translate(300,240)\">\n<g id=\"bike\">\n<circle cx=\"-20\" cy=\"60\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\"/>\n<g class=\"spokes\" id=\"spokes1\"><line x1=\"-20\" y1=\"35\" x2=\"-20\" y2=\"85\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"-45\" y1=\"60\" x2=\"5\" y2=\"60\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"-38\" y1=\"42\" x2=\"-2\" y2=\"78\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"-2\" y1=\"42\" x2=\"-38\" y2=\"78\" stroke=\"#555\" stroke-width=\"1.5\"/></g>\n<circle cx=\"60\" cy=\"60\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\"/>\n<g class=\"spokes\" id=\"spokes2\"><line x1=\"60\" y1=\"35\" x2=\"60\" y2=\"85\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"60\" x2=\"85\" y2=\"60\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"42\" y1=\"42\" x2=\"78\" y2=\"78\" stroke=\"#555\" stroke-width=\"1.5\"/><line x1=\"78\" y1=\"42\" x2=\"42\" y2=\"78\" stroke=\"#555\" stroke-width=\"1.5\"/></g>\n<line x1=\"-20\" y1=\"60\" x2=\"20\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n<line x1=\"20\" y1=\"30\" x2=\"60\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n<line x1=\"-20\" y1=\"60\" x2=\"20\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n<line x1=\"20\" y1=\"60\" x2=\"20\" y2=\"30\" stroke=\"#c0392b\" stroke-width=\"3\"/>\n<line x1=\"20\" y1=\"30\" x2=\"60\" y2=\"60\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"20\" cy=\"60\" r=\"5\" fill=\"#333\"/>\n<line x1=\"20\" y1=\"30\" x2=\"30\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/>\n<line x1=\"30\" y1=\"20\" x2=\"40\" y2=\"20\" stroke=\"#333\" stroke-width=\"2\"/>\n</g>\n<g id=\"body\">\n<ellipse cx=\"15\" cy=\"10\" rx=\"22\" ry=\"18\" fill=\"white\"/>\n<ellipse cx=\"35\" cy=\"-5\" rx=\"8\" ry=\"7\" fill=\"white\"/>\n<polygon points=\"42,-5 65,-2 42,2\" fill=\"#F4A460\"/>\n<circle cx=\"38\" cy=\"-7\" r=\"2\" fill=\"black\"/>\n<path d=\"M-5,10 Q-15,5 -10,15\" fill=\"white\" stroke=\"#ddd\" stroke-width=\"1\"/>\n</g>\n<g id=\"legs\">\n<line id=\"leg1\" x1=\"10\" y1=\"25\" x2=\"15\" y2=\"55\" stroke=\"#F4A460\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<line id=\"leg2\" x1=\"10\" y1=\"25\" x2=\"25\" y2=\"55\" stroke=\"#F4A460\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</g>\n</g>\n</svg>\n<script>\nlet t=0;const S=document.querySelector('svg');\nfunction animate(){t+=0.016;\nconst pel=document.getElementById('pelican');\npel.setAttribute('transform',`translate(${300+Math.sin(t*0.5)*5},${240+Math.sin(t*3)*2})`);\nconst r=t*4;\ndocument.getElementById('spokes1').setAttribute('transform',`rotate(${r*57.3},-20,60)`);\ndocument.getElementById('spokes2').setAttribute('transform',`rotate(${r*57.3},60,60)`);\nconst pedal=t*5;\nconst lx1=20+Math.cos(pedal)*8,ly1=60+Math.sin(pedal)*8;\nconst lx2=20+Math.cos(pedal+Math.PI)*8,ly2=60+Math.sin(pedal+Math.PI)*8;\ndocument.getElementById('leg1').setAttribute('x2',lx1);\ndocument.getElementById('leg1').setAttribute('y2',ly1);\ndocument.getElementById('leg2').setAttribute('x2',lx2);\ndocument.getElementById('leg2').setAttribute('y2',ly2);\nconst clouds=document.getElementById('clouds');\nclouds.setAttribute('transform',`translate(${(t*20)%800-100},0)`);\nrequestAnimationFrame(animate);}\nanimate();\n</script>\n</body></html>\n```",
+      "tps": 248.3,
+      "acc": 79.0,
+      "dl": 4.4,
+      "hit": 98.9,
+      "pcie": 0.0
+    },
+    {
+      "name": "json_struct",
+      "tg": 1531,
+      "gen": 4.870650600059889,
+      "client_tps": 314.3317239756789,
+      "ttft": 0.43167790002189577,
+      "pass": 1,
+      "exact": false,
+      "text": "```json\n[\n  {\"id\": 1, \"kernel_name\": \"gemm_nvfp4_dense\", \"dtype\": \"nvfp4\", \"m\": 128, \"n\": 128, \"k\": 128, \"latency_us\": 4.2, \"tflops\": 98.5, \"bandwidth_gbs\": 312.4, \"status\": \"pass\"},\n  {\"id\": 2, \"kernel_name\": \"gemm_nvfp4_dense\", \"dtype\": \"nvfp4\", \"m\": 256, \"n\": 256, \"k\": 256, \"latency_us\": 12.7, \"tflops\": 210.3, \"bandwidth_gbs\": 587.1, \"status\": \"pass\"},\n  {\"id\": 3, \"kernel_name\": \"gemm_nvfp4_sparse\", \"dtype\": \"nvfp4\", \"m\": 512, \"n\": 512, \"k\": 512, \"latency_us\": 45.3, \"tflops\": 385.6, \"bandwidth_gbs\": 1024.8, \"status\": \"pass\"},\n  {\"id\": 4, \"kernel_name\": \"gemm_nvfp4_dense\", \"dtype\": \"nvfp4\", \"m\": 1024, \"n\": 1024, \"k\": 1024, \"latency_us\": 198.1, \"tflops\": 520.9, \"bandwidth_gbs\": 1450.2, \"status\": \"pass\"},\n  {\"id\": 5, \"kernel_name\": \"gemm_nvfp4_epilogue\", \"dtype\": \"nvfp4\", \"m\": 2048, \"n\": 2048, \"k\": 2048, \"latency_us\": 870.5, \"tflops\": 612.4, \"bandwidth_gbs\": 1780.6, \"status\": \"pass\"},\n  {\"id\": 6, \"kernel_name\": \"gemm_fp16_dense\", \"dtype\": \"fp16\", \"m\": 128, \"n\": 128, \"k\": 128, \"latency_us\": 5.8, \"tflops\": 72.1, \"bandwidth_gbs\": 245.3, \"status\": \"pass\"},\n  {\"id\": 7, \"kernel_name\": \"gemm_fp16_dense\", \"dtype\": \"fp16\", \"m\": 256, \"n\": 256, \"k\": 256, \"latency_us\": 18.4, \"tflops\": 145.6, \"bandwidth_gbs\": 410.7, \"status\": \"pass\"},\n  {\"id\": 8, \"kernel_name\": \"gemm_fp16_split_k\", \"dtype\": \"fp16\", \"m\": 512, \"n\": 512, \"k\": 512, \"latency_us\": 62.9, \"tflops\": 278.3, \"bandwidth_gbs\": 738.5, \"status\": \"pass\"},\n  {\"id\": 9, \"kernel_name\": \"gemm_fp16_dense\", \"dtype\": \"fp16\", \"m\": 1024, \"n\": 1024, \"k\": 1024, \"latency_us\": 310.2, \"tflops\": 332.8, \"bandwidth_gbs\": 925.1, \"status\": \"pass\"},\n  {\"id\": 10, \"kernel_name\": \"gemm_fp16_epilogue\", \"dtype\": \"fp16\", \"m\": 2048, \"n\": 2048, \"k\": 2048, \"latency_us\": 1240.7, \"tflops\": 430.5, \"bandwidth_gbs\": 1102.3, \"status\": \"pass\"},\n  {\"id\": 11, \"kernel_name\": \"gemm_int8_dense\", \"dtype\": \"int8\", \"m\": 128, \"n\": 128, \"k\": 128, \"latency_us\": 3.1, \"tflops\": 134.2, \"bandwidth_gbs\": 398.6, \"status\": \"pass\"},\n  {\"id\": 12, \"kernel_name\": \"gemm_int8_dense\", \"dtype\": \"int8\", \"m\": 256, \"n\": 256, \"k\": 256, \"latency_us\": 9.5, \"tflops\": 281.4, \"bandwidth_gbs\": 715.9, \"status\": \"pass\"},\n  {\"id\": 13, \"kernel_name\": \"gemm_int8_split_k\", \"dtype\": \"int8\", \"m\": 512, \"n\": 512, \"k\": 512, \"latency_us\": 33.8, \"tflops\": 516.7, \"bandwidth_gbs\": 1280.4, \"status\": \"pass\"},\n  {\"id\": 14, \"kernel_name\": \"gemm_int8_dense\", \"dtype\": \"int8\", \"m\": 1024, \"n\": 1024, \"k\": 1024, \"latency_us\": 145.6, \"tflops\": 703.2, \"bandwidth_gbs\": 1650.8, \"status\": \"pass\"},\n  {\"id\": 15, \"kernel_name\": \"gemm_int8_epilogue\", \"dtype\": \"int8\", \"m\": 2048, \"n\": 2048, \"k\": 2048, \"latency_us\": 620.3, \"tflops\": 860.1, \"bandwidth_gbs\": 1920.5, \"status\": \"pass\"},\n  {\"id\": 16, \"kernel_name\": \"gemm_nvfp4_dense\", \"dtype\": \"nvfp4\", \"m\": 4096, \"n\": 4096, \"k\": 4096, \"latency_us\": 3450.2, \"tflops\": 795.8, \"bandwidth_gbs\": 2100.3, \"status\": \"pass\"}\n]\n```",
+      "tps": 314.4,
+      "acc": 87.0,
+      "dl": 5.4,
+      "hit": 99.4,
+      "pcie": 0.0
+    },
+    {
+      "name": "math_reason",
+      "tg": 697,
+      "gen": 2.6131324000889435,
+      "client_tps": 266.7296919116215,
+      "ttft": 0.43872159998863935,
+      "pass": 1,
+      "exact": false,
+      "text": "To solve the problem, we first determine the time at which the two trains meet.\n\n**Step 1: Analyze the first train's travel**\nThe first train leaves City A at 08:00 traveling at 84 km/h.\nBy the time the second train starts at 09:00, the first train has traveled for 1 hour (from 08:00 to 09:00).\nDistance covered by the first train at 09:00:\n$$ \\text{Distance}_1 = 84 \\text{ km/h} \\times 1 \\text{ hour} = 84 \\text{ km} $$\n\n**Step 2: Determine the remaining distance**\nThe total distance between City A and City B is 444 km.\nAt 09:00, the remaining distance between the two trains is:\n$$ \\text{Remaining Distance} = 444 \\text{ km} - 84 \\text{ km} = 360 \\text{ km} $$\n\n**Step 3: Calculate the time until they meet**\nAt 09:00, both trains are moving toward each other.\nSpeed of Train 1 ($v_1$) = 84 km/h.\nSpeed of Train 2 ($v_2$) = 96 km/h.\nCombined speed (relative speed):\n$$ v_{\\text{combined}} = 84 + 96 = 180 \\text{ km/h} $$\n\nThe time required to cover the remaining 360 km is:\n$$ t_{\\text{meet}} = \\frac{360 \\text{ km}}{180 \\text{ km/h}} = 2 \\text{ hours} $$\n\n**Step 4: Calculate total minutes elapsed from 08:00**\nThe trains meet 2 hours after 09:00.\nTotal travel time for the first train (which started at 08:00) is 1 hour (head start) + 2 hours (joint travel) = 3 hours.\nConverting this time into minutes:\n$$ \\text{Total Minutes} = 3 \\text{ hours} \\times 60 \\text{ minutes/hour} = 180 \\text{ minutes} $$\n\n**Step 5: Calculate the meeting distance from City A**\nThe meeting point is the total distance traveled by the first train from City A.\n$$ \\text{Distance from A} = 84 \\text{ km/h} \\times 3 \\text{ hours} = 252 \\text{ km} $$\n\n**Step 6: Calculate the final product**\nThe question asks for the product of the total minute count (180) and the distance from City A (252).\n$$ \\text{Product} = 180 \\times 252 $$\n$$ 180 \\times 252 = 180 \\times (250 + 2) = 45,000 + 360 = 45,360 $$\n\nANSWER: 45360",
+      "tps": 266.8,
+      "acc": 75.0,
+      "dl": 4.5,
+      "hit": 98.1,
+      "pcie": 0.0
+    },
+    {
+      "name": "prose_tech",
+      "tg": 587,
+      "gen": 4.387029399978928,
+      "client_tps": 133.80352545684318,
+      "ttft": 0.3846150999888778,
+      "pass": 1,
+      "exact": false,
+      "text": "## CUDA Graphs, PDL, and Warp-Specialized NVFP4 GEMMs for Speculative MoE Decoding on Blackwell\n\nSpeculative decoding in Mixture-of-Experts (MoE) architectures generates multiple candidate tokens per step, creating a burst of small, irregular kernel launches that stress host-device synchronization and fragment memory access patterns. Three Blackwell-era techniques\u2014CUDA Graphs, Programmatic Dependent Launch (PDL), and warp-specialized grouped NVFP4 GEMMs\u2014address these bottlenecks from complementary angles.\n\n**CUDA Graphs** eliminate per-kernel launch overhead by capturing an entire inference sequence as a single executable graph. During capture, each kernel's grid configuration, memory allocations, and stream dependencies are recorded once. At replay time, the GPU dispatches the entire graph through a single host-side call, bypassing the driver-level validation and stream-serialization costs that normally accumulate across dozens of individual launches. In speculative MoE decoding, where routing decisions and expert activations produce long chains of small kernels (gate selection, scatter, expert FFN, gather), this collapses launch latency from microseconds per kernel to a single amortized submission, freeing CPU cycles and reducing PCIe doorbell traffic.\n\n**Programmatic Dependent Launch (PDL)** builds on CUDA Graphs by allowing a dependent kernel to begin execution before its predecessor fully completes. Instead of waiting for a global memory fence, the successor kernel polls a programmable flag set by the predecessor's final thread block. This enables fine-grained pipelining within a graph: for example, a gather kernel can start loading expert outputs into shared memory while the preceding FFN kernel is still writing its last tiles. On Blackwell, PDL hardware support reduces inter-kernel bubbles to near-zero, which is critical when individual expert GEMMs are too small to saturate the GPU and sequential dependencies would otherwise leave SMs idle.\n\n**Warp-specialized grouped NVFP4 GEMMs** tackle L2 cache reuse directly. In MoE decoding, multiple experts must be evaluated concurrently on disjoint token subsets. A warp-specialized kernel assigns distinct roles\u2014producer warps, consumer warps, and epilogue warps\u2014within a single thread block, enabling asynchronous data movement via TMA (Tensor Memory Accelerator) while compute warps proceed without stalls. By grouping multiple expert GEMMs into a single kernel launch with shared L2 residency, the technique keeps expert weight tiles resident across consecutive token evaluations. NVFP4 (4-bit floating-point) weights further quarter the memory footprint per expert compared to FP16, allowing more expert parameters to remain in the 128 MB L2 cache on Blackwell rather than spilling to HBM. This combination of spatial warp specialization and temporal weight reuse dramatically reduces memory-bound stalls during the high-frequency, low-arithmetic-intensity workload characteristic of speculative MoE decoding.",
+      "tps": 133.8,
+      "acc": 60.0,
+      "dl": 1.9,
+      "hit": 98.5,
+      "pcie": 0.0
+    }
+  ]
+}

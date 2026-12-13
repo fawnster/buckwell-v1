@@ -1,0 +1,4610 @@
+{
+  "name": "long_memo",
+  "kind": "prose",
+  "turns": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "**Decision Memo: Multi-GPU Serving Strategy for Two Identical Cards**\n\nOur team needs to serve many unrelated requests across two identical GPUs while keeping single-conversation latency competitive. Each card can hold one full model instance with its KV cache. Three modes are available to us: request pooling, peer mode, and layer split. Tensor mode is not an option because no model currently supports it; the name exists in the engine's vocabulary but no adapter implements it, so we should disregard it entirely.\n\nRequest pooling runs one independent single-GPU engine per card. The server dispatches each incoming request to whichever replica has the fewest outstanding requests, unless a session ID ties the conversation to the last replica that served it. That session affinity matters for latency on a single conversation: it keeps the KV cache warm on one card, avoiding a cold start on the other. Without a session ID, the server prefers the replica with the longest recently seen prompt prefix, which helps when requests share boilerplate. Both preferences yield when the preferred replica is at least two requests behind the least busy one, preventing head-of-line blocking. Pool mode has no gpu-share setting; each card is self-contained. The max-running flag applies per replica, so setting it to four gives each card four concurrent conversations. Pool mode is the simplest to configure and the most predictable in throughput scaling, but it does not accelerate a single long prompt or reduce decode latency on one conversation.\n\nPeer mode keeps the main card running every layer and decode while the second card assists with expert computation and prompt staging. For mixture-of-experts models this offloads expert lookups to the peer, freeing the main card's bandwidth for decode. The peer holds experts the main card does not, dealt hottest first, and computes their rows in every decode window. For prompt processing the peer can read its share of a chunk in parallel. This mode improves single-conversation latency when experts spill beyond one card's VRAM, because the peer absorbs some of the CPU lookup cost. However, the main card still paces decode, so the latency improvement is bounded by how many experts the peer can hold. The gpu-share setting controls proportions; without it, shares default to free VRAM on the peer or memory bandwidth for prompt stages.\n\nLayer split divides the model's layers between the two cards in order. Each card holds its layers' weights, KV cache, and recurrent state. The cut follows the shares. This mode is useful when one card cannot hold the full model, but since both our cards can, split introduces a fixed cost per window crossing between cards. For Hy4-flash on two symmetric 16 GB cards, split can beat peer on decode by raising per-layer expert residency. On asymmetric pairs or where one card already holds most experts, peer stays faster. Split is not available for several models including GLM-5.3-Flash.\n\nUnder continuous batching, admission requires the KV pool to back the entire prompt and first window before a request enters a slot. If the pool is short, the request waits. Idle conversations are parked to RAM or disk first, longest idle first. Swap preemption kicks in when the pool cannot back a running slot's next window: the newest running slot is preempted, its cells and state saved to RAM, and its pages freed. Preempted slots resume oldest first once room appears. The tokens are identical to an unpreempted run because nothing is recomputed.\n\nFor measurement, I propose running the serve identity tool at one, two, four, and eight slots on both modes, comparing aggregate tokens per second against single-card throughput. Alternate A/B arms to cancel thermal drift. Use the batch check diagnostic to confirm bitwise identity. Label every result with power limits and card clocks."
+      },
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 21269,
+        "completion_tokens": 762,
+        "total_tokens": 22031,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 21269,
+        "prompt_ms": 5399.4,
+        "prompt_per_token_ms": 0.254,
+        "prompt_per_second": 3939.1,
+        "predicted_n": 762,
+        "predicted_ms": 3434.0,
+        "predicted_per_token_ms": 4.507,
+        "predicted_per_second": 221.9,
+        "draft_n": 591,
+        "draft_n_accepted": 357
+      },
+      "wall": 8.953554700012319,
+      "first_delta": 5.513395,
+      "events": [
+        [
+          5.513395,
+          {
+            "content": "**"
+          }
+        ],
+        [
+          5.532463,
+          {
+            "content": "Decision"
+          }
+        ],
+        [
+          5.542456,
+          {
+            "content": " Memo"
+          }
+        ],
+        [
+          5.554534,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          5.554568,
+          {
+            "content": " Multi"
+          }
+        ],
+        [
+          5.565211,
+          {
+            "content": "-G"
+          }
+        ],
+        [
+          5.565244,
+          {
+            "content": "PU"
+          }
+        ],
+        [
+          5.565251,
+          {
+            "content": " Serving"
+          }
+        ],
+        [
+          5.580899,
+          {
+            "content": " Strategy"
+          }
+        ],
+        [
+          5.595278,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          5.59531,
+          {
+            "content": " Two"
+          }
+        ],
+        [
+          5.595321,
+          {
+            "content": " Ident"
+          }
+        ],
+        [
+          5.606929,
+          {
+            "content": "ical"
+          }
+        ],
+        [
+          5.606965,
+          {
+            "content": " Cards"
+          }
+        ],
+        [
+          5.616388,
+          {
+            "content": "**"
+          }
+        ],
+        [
+          5.616458,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.616643,
+          {
+            "content": "Our"
+          }
+        ],
+        [
+          5.627732,
+          {
+            "content": " team"
+          }
+        ],
+        [
+          5.627763,
+          {
+            "content": " needs"
+          }
+        ],
+        [
+          5.637896,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.637929,
+          {
+            "content": " serve"
+          }
+        ],
+        [
+          5.637937,
+          {
+            "content": " many"
+          }
+        ],
+        [
+          5.646436,
+          {
+            "content": " unrelated"
+          }
+        ],
+        [
+          5.646468,
+          {
+            "content": " requests"
+          }
+        ],
+        [
+          5.646521,
+          {
+            "content": " across"
+          }
+        ],
+        [
+          5.656777,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          5.656794,
+          {
+            "content": " identical"
+          }
+        ],
+        [
+          5.656801,
+          {
+            "content": " GPUs"
+          }
+        ],
+        [
+          5.656807,
+          {
+            "content": " while"
+          }
+        ],
+        [
+          5.656813,
+          {
+            "content": " keeping"
+          }
+        ],
+        [
+          5.667829,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          5.667859,
+          {
+            "content": "-con"
+          }
+        ],
+        [
+          5.682393,
+          {
+            "content": "versation"
+          }
+        ],
+        [
+          5.682426,
+          {
+            "content": " latency"
+          }
+        ],
+        [
+          5.690192,
+          {
+            "content": " competitive"
+          }
+        ],
+        [
+          5.69828,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.698306,
+          {
+            "content": " Each"
+          }
+        ],
+        [
+          5.707213,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          5.707246,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          5.714805,
+          {
+            "content": " hold"
+          }
+        ],
+        [
+          5.714848,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          5.723219,
+          {
+            "content": " full"
+          }
+        ],
+        [
+          5.723248,
+          {
+            "content": " model"
+          }
+        ],
+        [
+          5.72342,
+          {
+            "content": " instance"
+          }
+        ],
+        [
+          5.731367,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          5.73913,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          5.74895,
+          {
+            "content": " KV"
+          }
+        ],
+        [
+          5.748978,
+          {
+            "content": " cache"
+          }
+        ],
+        [
+          5.749028,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.756228,
+          {
+            "content": " Three"
+          }
+        ],
+        [
+          5.764513,
+          {
+            "content": " modes"
+          }
+        ],
+        [
+          5.764543,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          5.775006,
+          {
+            "content": " available"
+          }
+        ],
+        [
+          5.775067,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.781772,
+          {
+            "content": " us"
+          }
+        ],
+        [
+          5.790332,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          5.799274,
+          {
+            "content": " request"
+          }
+        ],
+        [
+          5.799314,
+          {
+            "content": " pooling"
+          }
+        ],
+        [
+          5.799325,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.813812,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          5.813869,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          5.81395,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.814019,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.814066,
+          {
+            "content": " layer"
+          }
+        ],
+        [
+          5.825608,
+          {
+            "content": " split"
+          }
+        ],
+        [
+          5.825645,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.825653,
+          {
+            "content": " Tensor"
+          }
+        ],
+        [
+          5.835197,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          5.835282,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.835333,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          5.842615,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          5.852626,
+          {
+            "content": " option"
+          }
+        ],
+        [
+          5.852661,
+          {
+            "content": " because"
+          }
+        ],
+        [
+          5.862042,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          5.862075,
+          {
+            "content": " model"
+          }
+        ],
+        [
+          5.862087,
+          {
+            "content": " currently"
+          }
+        ],
+        [
+          5.871988,
+          {
+            "content": " supports"
+          }
+        ],
+        [
+          5.881846,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.8819,
+          {
+            "content": ";"
+          }
+        ],
+        [
+          5.893281,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.893318,
+          {
+            "content": " name"
+          }
+        ],
+        [
+          5.893326,
+          {
+            "content": " exists"
+          }
+        ],
+        [
+          5.903738,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          5.903862,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.903896,
+          {
+            "content": " engine"
+          }
+        ],
+        [
+          5.912082,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          5.921377,
+          {
+            "content": " vocabulary"
+          }
+        ],
+        [
+          5.931684,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          5.931718,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          5.940693,
+          {
+            "content": " adapter"
+          }
+        ],
+        [
+          5.94793,
+          {
+            "content": " implements"
+          }
+        ],
+        [
+          5.956731,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.956919,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.956942,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          5.965467,
+          {
+            "content": " we"
+          }
+        ],
+        [
+          5.972998,
+          {
+            "content": " should"
+          }
+        ],
+        [
+          5.981072,
+          {
+            "content": " disregard"
+          }
+        ],
+        [
+          5.990478,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.990506,
+          {
+            "content": " entirely"
+          }
+        ],
+        [
+          5.999256,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.999309,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.999388,
+          {
+            "content": "Request"
+          }
+        ],
+        [
+          6.008614,
+          {
+            "content": " pooling"
+          }
+        ],
+        [
+          6.008642,
+          {
+            "content": " runs"
+          }
+        ],
+        [
+          6.016249,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          6.023437,
+          {
+            "content": " independent"
+          }
+        ],
+        [
+          6.023467,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          6.031768,
+          {
+            "content": "-G"
+          }
+        ],
+        [
+          6.041658,
+          {
+            "content": "PU"
+          }
+        ],
+        [
+          6.042271,
+          {
+            "content": " engine"
+          }
+        ],
+        [
+          6.042358,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          6.042388,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          6.050329,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.050359,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          6.057926,
+          {
+            "content": " server"
+          }
+        ],
+        [
+          6.066257,
+          {
+            "content": " dispatch"
+          }
+        ],
+        [
+          6.074601,
+          {
+            "content": "es"
+          }
+        ],
+        [
+          6.074652,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          6.084408,
+          {
+            "content": " incoming"
+          }
+        ],
+        [
+          6.094312,
+          {
+            "content": " request"
+          }
+        ],
+        [
+          6.09438,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.094392,
+          {
+            "content": " whichever"
+          }
+        ],
+        [
+          6.103864,
+          {
+            "content": " replica"
+          }
+        ],
+        [
+          6.1039,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          6.11344,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.11347,
+          {
+            "content": " few"
+          }
+        ],
+        [
+          6.123162,
+          {
+            "content": "est"
+          }
+        ],
+        [
+          6.123209,
+          {
+            "content": " outstanding"
+          }
+        ],
+        [
+          6.131852,
+          {
+            "content": " requests"
+          }
+        ],
+        [
+          6.131962,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.131983,
+          {
+            "content": " unless"
+          }
+        ],
+        [
+          6.139743,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          6.148652,
+          {
+            "content": " session"
+          }
+        ],
+        [
+          6.148677,
+          {
+            "content": " ID"
+          }
+        ],
+        [
+          6.156882,
+          {
+            "content": " ties"
+          }
+        ],
+        [
+          6.164401,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.164427,
+          {
+            "content": " conversation"
+          }
+        ],
+        [
+          6.174143,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.174183,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.183064,
+          {
+            "content": " last"
+          }
+        ],
+        [
+          6.190878,
+          {
+            "content": " replica"
+          }
+        ],
+        [
+          6.190923,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          6.200089,
+          {
+            "content": " served"
+          }
+        ],
+        [
+          6.200216,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          6.200299,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.200342,
+          {
+            "content": " That"
+          }
+        ],
+        [
+          6.209762,
+          {
+            "content": " session"
+          }
+        ],
+        [
+          6.209793,
+          {
+            "content": " affinity"
+          }
+        ],
+        [
+          6.209808,
+          {
+            "content": " matters"
+          }
+        ],
+        [
+          6.21668,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          6.225627,
+          {
+            "content": " latency"
+          }
+        ],
+        [
+          6.225664,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          6.2326,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          6.241282,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          6.241316,
+          {
+            "content": " conversation"
+          }
+        ],
+        [
+          6.241324,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          6.241375,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          6.249533,
+          {
+            "content": " keeps"
+          }
+        ],
+        [
+          6.249558,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.249635,
+          {
+            "content": " KV"
+          }
+        ],
+        [
+          6.25658,
+          {
+            "content": " cache"
+          }
+        ],
+        [
+          6.256601,
+          {
+            "content": " warm"
+          }
+        ],
+        [
+          6.264207,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          6.273505,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          6.28098,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          6.281009,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.288817,
+          {
+            "content": " avoiding"
+          }
+        ],
+        [
+          6.295345,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          6.303079,
+          {
+            "content": " cold"
+          }
+        ],
+        [
+          6.303122,
+          {
+            "content": " start"
+          }
+        ],
+        [
+          6.310128,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          6.316236,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.324033,
+          {
+            "content": " other"
+          }
+        ],
+        [
+          6.324066,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.332072,
+          {
+            "content": " Without"
+          }
+        ],
+        [
+          6.339117,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          6.348977,
+          {
+            "content": " session"
+          }
+        ],
+        [
+          6.349016,
+          {
+            "content": " ID"
+          }
+        ],
+        [
+          6.349028,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.349042,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.349054,
+          {
+            "content": " server"
+          }
+        ],
+        [
+          6.356556,
+          {
+            "content": " prefers"
+          }
+        ],
+        [
+          6.356671,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.366521,
+          {
+            "content": " replica"
+          }
+        ],
+        [
+          6.366544,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          6.366572,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.366616,
+          {
+            "content": " longest"
+          }
+        ],
+        [
+          6.373384,
+          {
+            "content": " recently"
+          }
+        ],
+        [
+          6.381652,
+          {
+            "content": " seen"
+          }
+        ],
+        [
+          6.391733,
+          {
+            "content": " prompt"
+          }
+        ],
+        [
+          6.391759,
+          {
+            "content": " prefix"
+          }
+        ],
+        [
+          6.391821,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.391853,
+          {
+            "content": " which"
+          }
+        ],
+        [
+          6.399484,
+          {
+            "content": " helps"
+          }
+        ],
+        [
+          6.399505,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          6.407487,
+          {
+            "content": " requests"
+          }
+        ],
+        [
+          6.416168,
+          {
+            "content": " share"
+          }
+        ],
+        [
+          6.416217,
+          {
+            "content": " boiler"
+          }
+        ],
+        [
+          6.424274,
+          {
+            "content": "plate"
+          }
+        ],
+        [
+          6.424289,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.43281,
+          {
+            "content": " Both"
+          }
+        ],
+        [
+          6.432841,
+          {
+            "content": " preferences"
+          }
+        ],
+        [
+          6.441708,
+          {
+            "content": " yield"
+          }
+        ],
+        [
+          6.450914,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          6.450943,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.450955,
+          {
+            "content": " preferred"
+          }
+        ],
+        [
+          6.461177,
+          {
+            "content": " replica"
+          }
+        ],
+        [
+          6.461213,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          6.461235,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          6.471861,
+          {
+            "content": " least"
+          }
+        ],
+        [
+          6.471952,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          6.472322,
+          {
+            "content": " requests"
+          }
+        ],
+        [
+          6.483595,
+          {
+            "content": " behind"
+          }
+        ],
+        [
+          6.492039,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.492073,
+          {
+            "content": " least"
+          }
+        ],
+        [
+          6.502543,
+          {
+            "content": " busy"
+          }
+        ],
+        [
+          6.502574,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          6.502583,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.511882,
+          {
+            "content": " preventing"
+          }
+        ],
+        [
+          6.519234,
+          {
+            "content": " head"
+          }
+        ],
+        [
+          6.52621,
+          {
+            "content": "-of"
+          }
+        ],
+        [
+          6.534157,
+          {
+            "content": "-line"
+          }
+        ],
+        [
+          6.534328,
+          {
+            "content": " blocking"
+          }
+        ],
+        [
+          6.543606,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.543703,
+          {
+            "content": " Pool"
+          }
+        ],
+        [
+          6.543735,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          6.552121,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          6.552147,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          6.552195,
+          {
+            "content": " gpu"
+          }
+        ],
+        [
+          6.562091,
+          {
+            "content": "-share"
+          }
+        ],
+        [
+          6.562196,
+          {
+            "content": " setting"
+          }
+        ],
+        [
+          6.570026,
+          {
+            "content": ";"
+          }
+        ],
+        [
+          6.578487,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          6.586447,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          6.586484,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          6.594268,
+          {
+            "content": " self"
+          }
+        ],
+        [
+          6.602097,
+          {
+            "content": "-contained"
+          }
+        ],
+        [
+          6.610009,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.618008,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          6.618041,
+          {
+            "content": " max"
+          }
+        ],
+        [
+          6.627911,
+          {
+            "content": "-running"
+          }
+        ],
+        [
+          6.627946,
+          {
+            "content": " flag"
+          }
+        ],
+        [
+          6.636449,
+          {
+            "content": " applies"
+          }
+        ],
+        [
+          6.636485,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          6.647109,
+          {
+            "content": " replica"
+          }
+        ],
+        [
+          6.64789,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.647926,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          6.647965,
+          {
+            "content": " setting"
+          }
+        ],
+        [
+          6.657469,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          6.657503,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.666588,
+          {
+            "content": " four"
+          }
+        ],
+        [
+          6.674602,
+          {
+            "content": " gives"
+          }
+        ],
+        [
+          6.686322,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          6.695374,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          6.695407,
+          {
+            "content": " four"
+          }
+        ],
+        [
+          6.70327,
+          {
+            "content": " concurrent"
+          }
+        ],
+        [
+          6.714624,
+          {
+            "content": " conversations"
+          }
+        ],
+        [
+          6.72202,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.722079,
+          {
+            "content": " Pool"
+          }
+        ],
+        [
+          6.730389,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          6.738803,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          6.73884,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.738848,
+          {
+            "content": " simplest"
+          }
+        ],
+        [
+          6.745296,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.753177,
+          {
+            "content": " configure"
+          }
+        ],
+        [
+          6.761085,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.769285,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.76932,
+          {
+            "content": " most"
+          }
+        ],
+        [
+          6.775982,
+          {
+            "content": " predictable"
+          }
+        ],
+        [
+          6.783797,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          6.792746,
+          {
+            "content": " throughput"
+          }
+        ],
+        [
+          6.792775,
+          {
+            "content": " scaling"
+          }
+        ],
+        [
+          6.800581,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.800611,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          6.808021,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          6.808047,
+          {
+            "content": " does"
+          }
+        ],
+        [
+          6.815144,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          6.815178,
+          {
+            "content": " accelerate"
+          }
+        ],
+        [
+          6.822752,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          6.822778,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          6.830104,
+          {
+            "content": " long"
+          }
+        ],
+        [
+          6.838182,
+          {
+            "content": " prompt"
+          }
+        ],
+        [
+          6.844835,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          6.851646,
+          {
+            "content": " reduce"
+          }
+        ],
+        [
+          6.858301,
+          {
+            "content": " decode"
+          }
+        ],
+        [
+          6.866931,
+          {
+            "content": " latency"
+          }
+        ],
+        [
+          6.866963,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          6.866995,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          6.877336,
+          {
+            "content": " conversation"
+          }
+        ],
+        [
+          6.877439,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.877522,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          6.877579,
+          {
+            "content": "Peer"
+          }
+        ],
+        [
+          6.877601,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          6.885065,
+          {
+            "content": " keeps"
+          }
+        ],
+        [
+          6.885089,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.893447,
+          {
+            "content": " main"
+          }
+        ],
+        [
+          6.893553,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          6.893613,
+          {
+            "content": " running"
+          }
+        ],
+        [
+          6.900994,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          6.901032,
+          {
+            "content": " layer"
+          }
+        ],
+        [
+          6.909327,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.909362,
+          {
+            "content": " decode"
+          }
+        ],
+        [
+          6.920487,
+          {
+            "content": " while"
+          }
+        ],
+        [
+          6.92951,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.929558,
+          {
+            "content": " second"
+          }
+        ],
+        [
+          6.929566,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          6.937171,
+          {
+            "content": " assists"
+          }
+        ],
+        [
+          6.944794,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          6.951825,
+          {
+            "content": " expert"
+          }
+        ],
+        [
+          6.958744,
+          {
+            "content": " computation"
+          }
+        ],
+        [
+          6.967926,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.967958,
+          {
+            "content": " prompt"
+          }
+        ],
+        [
+          6.96797,
+          {
+            "content": " staging"
+          }
+        ],
+        [
+          6.976198,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.976232,
+          {
+            "content": " For"
+          }
+        ],
+        [
+          6.983797,
+          {
+            "content": " mixture"
+          }
+        ],
+        [
+          6.993952,
+          {
+            "content": "-of"
+          }
+        ],
+        [
+          6.993986,
+          {
+            "content": "-exp"
+          }
+        ],
+        [
+          7.003344,
+          {
+            "content": "erts"
+          }
+        ],
+        [
+          7.003396,
+          {
+            "content": " models"
+          }
+        ],
+        [
+          7.003447,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          7.011646,
+          {
+            "content": " off"
+          }
+        ],
+        [
+          7.0203,
+          {
+            "content": "loads"
+          }
+        ],
+        [
+          7.02777,
+          {
+            "content": " expert"
+          }
+        ],
+        [
+          7.03579,
+          {
+            "content": " look"
+          }
+        ],
+        [
+          7.044177,
+          {
+            "content": "ups"
+          }
+        ],
+        [
+          7.044219,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          7.04423,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.051827,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          7.05186,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.059598,
+          {
+            "content": " freeing"
+          }
+        ],
+        [
+          7.067294,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.067323,
+          {
+            "content": " main"
+          }
+        ],
+        [
+          7.076164,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          7.076273,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          7.076379,
+          {
+            "content": " bandwidth"
+          }
+        ],
+        [
+          7.076453,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          7.083761,
+          {
+            "content": " decode"
+          }
+        ],
+        [
+          7.083789,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.09158,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          7.09931,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          7.099341,
+          {
+            "content": " holds"
+          }
+        ],
+        [
+          7.107021,
+          {
+            "content": " experts"
+          }
+        ],
+        [
+          7.114539,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.114565,
+          {
+            "content": " main"
+          }
+        ],
+        [
+          7.122462,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          7.122489,
+          {
+            "content": " does"
+          }
+        ],
+        [
+          7.132252,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          7.132284,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.132337,
+          {
+            "content": " dealt"
+          }
+        ],
+        [
+          7.140508,
+          {
+            "content": " hottest"
+          }
+        ],
+        [
+          7.140545,
+          {
+            "content": " first"
+          }
+        ],
+        [
+          7.147107,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.15446,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          7.154497,
+          {
+            "content": " computes"
+          }
+        ],
+        [
+          7.16265,
+          {
+            "content": " their"
+          }
+        ],
+        [
+          7.172274,
+          {
+            "content": " rows"
+          }
+        ],
+        [
+          7.172307,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          7.172319,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          7.172348,
+          {
+            "content": " decode"
+          }
+        ],
+        [
+          7.180975,
+          {
+            "content": " window"
+          }
+        ],
+        [
+          7.181005,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.181014,
+          {
+            "content": " For"
+          }
+        ],
+        [
+          7.188909,
+          {
+            "content": " prompt"
+          }
+        ],
+        [
+          7.197181,
+          {
+            "content": " processing"
+          }
+        ],
+        [
+          7.207083,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.214978,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          7.21501,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          7.222517,
+          {
+            "content": " read"
+          }
+        ],
+        [
+          7.22995,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          7.237156,
+          {
+            "content": " share"
+          }
+        ],
+        [
+          7.24534,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          7.245369,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          7.253697,
+          {
+            "content": " chunk"
+          }
+        ],
+        [
+          7.260006,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          7.267648,
+          {
+            "content": " parallel"
+          }
+        ],
+        [
+          7.267676,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.274725,
+          {
+            "content": " This"
+          }
+        ],
+        [
+          7.281187,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          7.28811,
+          {
+            "content": " improves"
+          }
+        ],
+        [
+          7.295858,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          7.295893,
+          {
+            "content": "-con"
+          }
+        ],
+        [
+          7.304167,
+          {
+            "content": "versation"
+          }
+        ],
+        [
+          7.304222,
+          {
+            "content": " latency"
+          }
+        ],
+        [
+          7.304249,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          7.312067,
+          {
+            "content": " experts"
+          }
+        ],
+        [
+          7.319344,
+          {
+            "content": " spill"
+          }
+        ],
+        [
+          7.319375,
+          {
+            "content": " beyond"
+          }
+        ],
+        [
+          7.329045,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          7.337394,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          7.33742,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          7.337543,
+          {
+            "content": " VR"
+          }
+        ],
+        [
+          7.345723,
+          {
+            "content": "AM"
+          }
+        ],
+        [
+          7.345748,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.345791,
+          {
+            "content": " because"
+          }
+        ],
+        [
+          7.354447,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.354485,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          7.354521,
+          {
+            "content": " absorbs"
+          }
+        ],
+        [
+          7.362207,
+          {
+            "content": " some"
+          }
+        ],
+        [
+          7.370167,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          7.370273,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.377775,
+          {
+            "content": " CPU"
+          }
+        ],
+        [
+          7.377801,
+          {
+            "content": " lookup"
+          }
+        ],
+        [
+          7.385364,
+          {
+            "content": " cost"
+          }
+        ],
+        [
+          7.38539,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.393535,
+          {
+            "content": " However"
+          }
+        ],
+        [
+          7.401172,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.401233,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.408902,
+          {
+            "content": " main"
+          }
+        ],
+        [
+          7.416665,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          7.416764,
+          {
+            "content": " still"
+          }
+        ],
+        [
+          7.423507,
+          {
+            "content": " p"
+          }
+        ],
+        [
+          7.43151,
+          {
+            "content": "aces"
+          }
+        ],
+        [
+          7.431594,
+          {
+            "content": " decode"
+          }
+        ],
+        [
+          7.439293,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.439393,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          7.446542,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.446576,
+          {
+            "content": " latency"
+          }
+        ],
+        [
+          7.454673,
+          {
+            "content": " improvement"
+          }
+        ],
+        [
+          7.46385,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          7.463879,
+          {
+            "content": " bounded"
+          }
+        ],
+        [
+          7.470704,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          7.478198,
+          {
+            "content": " how"
+          }
+        ],
+        [
+          7.48584,
+          {
+            "content": " many"
+          }
+        ],
+        [
+          7.495607,
+          {
+            "content": " experts"
+          }
+        ],
+        [
+          7.503753,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.503785,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          7.503804,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          7.512797,
+          {
+            "content": " hold"
+          }
+        ],
+        [
+          7.521692,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.52172,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          7.529504,
+          {
+            "content": " gpu"
+          }
+        ],
+        [
+          7.537562,
+          {
+            "content": "-share"
+          }
+        ],
+        [
+          7.537604,
+          {
+            "content": " setting"
+          }
+        ],
+        [
+          7.544188,
+          {
+            "content": " controls"
+          }
+        ],
+        [
+          7.55213,
+          {
+            "content": " proportions"
+          }
+        ],
+        [
+          7.559105,
+          {
+            "content": ";"
+          }
+        ],
+        [
+          7.566327,
+          {
+            "content": " without"
+          }
+        ],
+        [
+          7.575712,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          7.575737,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.575811,
+          {
+            "content": " shares"
+          }
+        ],
+        [
+          7.583625,
+          {
+            "content": " default"
+          }
+        ],
+        [
+          7.592516,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          7.592545,
+          {
+            "content": " free"
+          }
+        ],
+        [
+          7.59257,
+          {
+            "content": " VR"
+          }
+        ],
+        [
+          7.602529,
+          {
+            "content": "AM"
+          }
+        ],
+        [
+          7.602547,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          7.61111,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.611129,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          7.611136,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          7.619593,
+          {
+            "content": " memory"
+          }
+        ],
+        [
+          7.628731,
+          {
+            "content": " bandwidth"
+          }
+        ],
+        [
+          7.628784,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          7.639304,
+          {
+            "content": " prompt"
+          }
+        ],
+        [
+          7.639335,
+          {
+            "content": " stages"
+          }
+        ],
+        [
+          7.639348,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.639448,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          7.639517,
+          {
+            "content": "Layer"
+          }
+        ],
+        [
+          7.646867,
+          {
+            "content": " split"
+          }
+        ],
+        [
+          7.64688,
+          {
+            "content": " divides"
+          }
+        ],
+        [
+          7.656516,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.656556,
+          {
+            "content": " model"
+          }
+        ],
+        [
+          7.65659,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          7.665404,
+          {
+            "content": " layers"
+          }
+        ],
+        [
+          7.665429,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          7.673444,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.673474,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          7.68104,
+          {
+            "content": " cards"
+          }
+        ],
+        [
+          7.681067,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          7.691785,
+          {
+            "content": " order"
+          }
+        ],
+        [
+          7.691821,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.691829,
+          {
+            "content": " Each"
+          }
+        ],
+        [
+          7.691858,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          7.691876,
+          {
+            "content": " holds"
+          }
+        ],
+        [
+          7.700157,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          7.708343,
+          {
+            "content": " layers"
+          }
+        ],
+        [
+          7.716683,
+          {
+            "content": "'"
+          }
+        ],
+        [
+          7.716718,
+          {
+            "content": " weights"
+          }
+        ],
+        [
+          7.725102,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.725134,
+          {
+            "content": " KV"
+          }
+        ],
+        [
+          7.735788,
+          {
+            "content": " cache"
+          }
+        ],
+        [
+          7.735818,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.735826,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          7.735903,
+          {
+            "content": " recurrent"
+          }
+        ],
+        [
+          7.745224,
+          {
+            "content": " state"
+          }
+        ],
+        [
+          7.745257,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.752938,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          7.752974,
+          {
+            "content": " cut"
+          }
+        ],
+        [
+          7.762073,
+          {
+            "content": " follows"
+          }
+        ],
+        [
+          7.769507,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.769534,
+          {
+            "content": " shares"
+          }
+        ],
+        [
+          7.777235,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.785657,
+          {
+            "content": " This"
+          }
+        ],
+        [
+          7.785694,
+          {
+            "content": " mode"
+          }
+        ],
+        [
+          7.792557,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          7.799948,
+          {
+            "content": " useful"
+          }
+        ],
+        [
+          7.809221,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          7.809255,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          7.819449,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          7.819485,
+          {
+            "content": " cannot"
+          }
+        ],
+        [
+          7.826736,
+          {
+            "content": " hold"
+          }
+        ],
+        [
+          7.83497,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          7.835032,
+          {
+            "content": " full"
+          }
+        ],
+        [
+          7.84429,
+          {
+            "content": " model"
+          }
+        ],
+        [
+          7.844327,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.84434,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          7.844385,
+          {
+            "content": " since"
+          }
+        ],
+        [
+          7.852594,
+          {
+            "content": " both"
+          }
+        ],
+        [
+          7.861382,
+          {
+            "content": " our"
+          }
+        ],
+        [
+          7.869229,
+          {
+            "content": " cards"
+          }
+        ],
+        [
+          7.869261,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          7.876965,
+          {
+            "content": ","
+          }
+        ],
+        [
+          7.883533,
+          {
+            "content": " split"
+          }
+        ],
+        [
+          7.891631,
+          {
+            "content": " introduces"
+          }
+        ],
+        [
+          7.898384,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          7.906217,
+          {
+            "content": " fixed"
+          }
+        ],
+        [
+          7.912525,
+          {
+            "content": " cost"
+          }
+        ],
+        [
+          7.92015,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          7.920189,
+          {
+            "content": " window"
+          }
+        ],
+        [
+          7.927666,
+          {
+            "content": " crossing"
+          }
+        ],
+        [
+          7.934248,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          7.942103,
+          {
+            "content": " cards"
+          }
+        ],
+        [
+          7.942188,
+          {
+            "content": "."
+          }
+        ],
+        [
+          7.948612,
+          {
+            "content": " For"
+          }
+        ],
+        [
+          7.956158,
+          {
+            "content": " Hy"
+          }
+        ],
+        [
+          7.963668,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          7.971703,
+          {
+            "content": "-flash"
+          }
+        ],
+        [
+          7.971735,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          7.980849,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          7.980875,
+          {
+            "content": " symmetric"
+          }
+        ],
+        [
+          7.987793,
+          {
+            "content": " "
+          }
+        ],
+        [
+          7.996256,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          7.996279,
+          {
+            "content": "6"
+          }
+        ],
+        [
+          7.996331,
+          {
+            "content": " GB"
+          }
+        ],
+        [
+          8.005283,
+          {
+            "content": " cards"
+          }
+        ],
+        [
+          8.005352,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.005409,
+          {
+            "content": " split"
+          }
+        ],
+        [
+          8.005429,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          8.013873,
+          {
+            "content": " beat"
+          }
+        ],
+        [
+          8.020622,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          8.028972,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          8.029029,
+          {
+            "content": " decode"
+          }
+        ],
+        [
+          8.036399,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          8.043097,
+          {
+            "content": " raising"
+          }
+        ],
+        [
+          8.049969,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          8.058554,
+          {
+            "content": "-layer"
+          }
+        ],
+        [
+          8.058598,
+          {
+            "content": " expert"
+          }
+        ],
+        [
+          8.058677,
+          {
+            "content": " residency"
+          }
+        ],
+        [
+          8.067167,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.07814,
+          {
+            "content": " On"
+          }
+        ],
+        [
+          8.086153,
+          {
+            "content": " asymmetric"
+          }
+        ],
+        [
+          8.08619,
+          {
+            "content": " pairs"
+          }
+        ],
+        [
+          8.093682,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          8.100325,
+          {
+            "content": " where"
+          }
+        ],
+        [
+          8.106655,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          8.114939,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          8.114986,
+          {
+            "content": " already"
+          }
+        ],
+        [
+          8.114996,
+          {
+            "content": " holds"
+          }
+        ],
+        [
+          8.115009,
+          {
+            "content": " most"
+          }
+        ],
+        [
+          8.122832,
+          {
+            "content": " experts"
+          }
+        ],
+        [
+          8.122858,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.122871,
+          {
+            "content": " peer"
+          }
+        ],
+        [
+          8.129422,
+          {
+            "content": " stays"
+          }
+        ],
+        [
+          8.138086,
+          {
+            "content": " faster"
+          }
+        ],
+        [
+          8.13813,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.138152,
+          {
+            "content": " Split"
+          }
+        ],
+        [
+          8.144787,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          8.151737,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          8.158253,
+          {
+            "content": " available"
+          }
+        ],
+        [
+          8.16491,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          8.171679,
+          {
+            "content": " several"
+          }
+        ],
+        [
+          8.179298,
+          {
+            "content": " models"
+          }
+        ],
+        [
+          8.17933,
+          {
+            "content": " including"
+          }
+        ],
+        [
+          8.189614,
+          {
+            "content": " GL"
+          }
+        ],
+        [
+          8.189785,
+          {
+            "content": "M"
+          }
+        ],
+        [
+          8.189808,
+          {
+            "content": "-"
+          }
+        ],
+        [
+          8.20345,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          8.203507,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.203643,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          8.203654,
+          {
+            "content": "-"
+          }
+        ],
+        [
+          8.203671,
+          {
+            "content": "Flash"
+          }
+        ],
+        [
+          8.203681,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.213803,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          8.213834,
+          {
+            "content": "Under"
+          }
+        ],
+        [
+          8.213841,
+          {
+            "content": " continuous"
+          }
+        ],
+        [
+          8.213877,
+          {
+            "content": " batching"
+          }
+        ],
+        [
+          8.213898,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.221357,
+          {
+            "content": " admission"
+          }
+        ],
+        [
+          8.221383,
+          {
+            "content": " requires"
+          }
+        ],
+        [
+          8.229117,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.229146,
+          {
+            "content": " KV"
+          }
+        ],
+        [
+          8.240037,
+          {
+            "content": " pool"
+          }
+        ],
+        [
+          8.240069,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          8.240081,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          8.249239,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.258129,
+          {
+            "content": " entire"
+          }
+        ],
+        [
+          8.265688,
+          {
+            "content": " prompt"
+          }
+        ],
+        [
+          8.265716,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          8.275366,
+          {
+            "content": " first"
+          }
+        ],
+        [
+          8.275445,
+          {
+            "content": " window"
+          }
+        ],
+        [
+          8.275501,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          8.282569,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          8.292573,
+          {
+            "content": " request"
+          }
+        ],
+        [
+          8.292633,
+          {
+            "content": " enters"
+          }
+        ],
+        [
+          8.299965,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          8.308648,
+          {
+            "content": " slot"
+          }
+        ],
+        [
+          8.308677,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.308714,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          8.317256,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.317281,
+          {
+            "content": " pool"
+          }
+        ],
+        [
+          8.317292,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          8.32598,
+          {
+            "content": " short"
+          }
+        ],
+        [
+          8.326015,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.326053,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.3352,
+          {
+            "content": " request"
+          }
+        ],
+        [
+          8.335231,
+          {
+            "content": " waits"
+          }
+        ],
+        [
+          8.335239,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.343813,
+          {
+            "content": " Idle"
+          }
+        ],
+        [
+          8.351372,
+          {
+            "content": " conversations"
+          }
+        ],
+        [
+          8.359151,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          8.359185,
+          {
+            "content": " parked"
+          }
+        ],
+        [
+          8.367895,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          8.375774,
+          {
+            "content": " RAM"
+          }
+        ],
+        [
+          8.383476,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          8.383508,
+          {
+            "content": " disk"
+          }
+        ],
+        [
+          8.39091,
+          {
+            "content": " first"
+          }
+        ],
+        [
+          8.390939,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.398578,
+          {
+            "content": " longest"
+          }
+        ],
+        [
+          8.405564,
+          {
+            "content": " idle"
+          }
+        ],
+        [
+          8.414189,
+          {
+            "content": " first"
+          }
+        ],
+        [
+          8.414215,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.420983,
+          {
+            "content": " Swap"
+          }
+        ],
+        [
+          8.429163,
+          {
+            "content": " pre"
+          }
+        ],
+        [
+          8.429195,
+          {
+            "content": "emption"
+          }
+        ],
+        [
+          8.429202,
+          {
+            "content": " kicks"
+          }
+        ],
+        [
+          8.438325,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          8.43836,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          8.438372,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.447464,
+          {
+            "content": " pool"
+          }
+        ],
+        [
+          8.447578,
+          {
+            "content": " cannot"
+          }
+        ],
+        [
+          8.447778,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          8.455828,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          8.455864,
+          {
+            "content": " running"
+          }
+        ],
+        [
+          8.468051,
+          {
+            "content": " slot"
+          }
+        ],
+        [
+          8.468087,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          8.468095,
+          {
+            "content": " next"
+          }
+        ],
+        [
+          8.468106,
+          {
+            "content": " window"
+          }
+        ],
+        [
+          8.468133,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          8.46817,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.47791,
+          {
+            "content": " newest"
+          }
+        ],
+        [
+          8.477944,
+          {
+            "content": " running"
+          }
+        ],
+        [
+          8.486589,
+          {
+            "content": " slot"
+          }
+        ],
+        [
+          8.486624,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          8.48664,
+          {
+            "content": " preempt"
+          }
+        ],
+        [
+          8.495722,
+          {
+            "content": "ed"
+          }
+        ],
+        [
+          8.495872,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.495921,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          8.495993,
+          {
+            "content": " cells"
+          }
+        ],
+        [
+          8.504029,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          8.504056,
+          {
+            "content": " state"
+          }
+        ],
+        [
+          8.504105,
+          {
+            "content": " saved"
+          }
+        ],
+        [
+          8.514749,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          8.514782,
+          {
+            "content": " RAM"
+          }
+        ],
+        [
+          8.514794,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.514825,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          8.514864,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          8.523811,
+          {
+            "content": " pages"
+          }
+        ],
+        [
+          8.523844,
+          {
+            "content": " freed"
+          }
+        ],
+        [
+          8.533056,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.533085,
+          {
+            "content": " Pre"
+          }
+        ],
+        [
+          8.542393,
+          {
+            "content": "empt"
+          }
+        ],
+        [
+          8.542425,
+          {
+            "content": "ed"
+          }
+        ],
+        [
+          8.542433,
+          {
+            "content": " slots"
+          }
+        ],
+        [
+          8.542474,
+          {
+            "content": " resume"
+          }
+        ],
+        [
+          8.542509,
+          {
+            "content": " oldest"
+          }
+        ],
+        [
+          8.551689,
+          {
+            "content": " first"
+          }
+        ],
+        [
+          8.55832,
+          {
+            "content": " once"
+          }
+        ],
+        [
+          8.566713,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          8.574544,
+          {
+            "content": " appears"
+          }
+        ],
+        [
+          8.582856,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.582878,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          8.591799,
+          {
+            "content": " tokens"
+          }
+        ],
+        [
+          8.591837,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          8.591852,
+          {
+            "content": " identical"
+          }
+        ],
+        [
+          8.599574,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          8.59966,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          8.611601,
+          {
+            "content": " un"
+          }
+        ],
+        [
+          8.611674,
+          {
+            "content": "pre"
+          }
+        ],
+        [
+          8.611852,
+          {
+            "content": "empt"
+          }
+        ],
+        [
+          8.611878,
+          {
+            "content": "ed"
+          }
+        ],
+        [
+          8.611886,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          8.611895,
+          {
+            "content": " because"
+          }
+        ],
+        [
+          8.620774,
+          {
+            "content": " nothing"
+          }
+        ],
+        [
+          8.620852,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          8.620901,
+          {
+            "content": " recom"
+          }
+        ],
+        [
+          8.631323,
+          {
+            "content": "puted"
+          }
+        ],
+        [
+          8.64028,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.640313,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          8.640357,
+          {
+            "content": "For"
+          }
+        ],
+        [
+          8.647941,
+          {
+            "content": " measurement"
+          }
+        ],
+        [
+          8.657621,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.657649,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          8.657697,
+          {
+            "content": " propose"
+          }
+        ],
+        [
+          8.666986,
+          {
+            "content": " running"
+          }
+        ],
+        [
+          8.674975,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.675002,
+          {
+            "content": " serve"
+          }
+        ],
+        [
+          8.683645,
+          {
+            "content": " identity"
+          }
+        ],
+        [
+          8.693711,
+          {
+            "content": " tool"
+          }
+        ],
+        [
+          8.693884,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          8.701036,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          8.71217,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.712202,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          8.71221,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.712225,
+          {
+            "content": " four"
+          }
+        ],
+        [
+          8.723093,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.723112,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          8.723119,
+          {
+            "content": " eight"
+          }
+        ],
+        [
+          8.723124,
+          {
+            "content": " slots"
+          }
+        ],
+        [
+          8.723138,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          8.732739,
+          {
+            "content": " both"
+          }
+        ],
+        [
+          8.741305,
+          {
+            "content": " modes"
+          }
+        ],
+        [
+          8.74134,
+          {
+            "content": ","
+          }
+        ],
+        [
+          8.748036,
+          {
+            "content": " comparing"
+          }
+        ],
+        [
+          8.755946,
+          {
+            "content": " aggregate"
+          }
+        ],
+        [
+          8.764652,
+          {
+            "content": " tokens"
+          }
+        ],
+        [
+          8.774417,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          8.774435,
+          {
+            "content": " second"
+          }
+        ],
+        [
+          8.774443,
+          {
+            "content": " against"
+          }
+        ],
+        [
+          8.774461,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          8.784183,
+          {
+            "content": "-card"
+          }
+        ],
+        [
+          8.791803,
+          {
+            "content": " throughput"
+          }
+        ],
+        [
+          8.800606,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.800635,
+          {
+            "content": " Alternate"
+          }
+        ],
+        [
+          8.808794,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          8.817428,
+          {
+            "content": "/B"
+          }
+        ],
+        [
+          8.817458,
+          {
+            "content": " arms"
+          }
+        ],
+        [
+          8.824291,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          8.832231,
+          {
+            "content": " cancel"
+          }
+        ],
+        [
+          8.839921,
+          {
+            "content": " thermal"
+          }
+        ],
+        [
+          8.848534,
+          {
+            "content": " drift"
+          }
+        ],
+        [
+          8.8561,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.864663,
+          {
+            "content": " Use"
+          }
+        ],
+        [
+          8.864734,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          8.87274,
+          {
+            "content": " batch"
+          }
+        ],
+        [
+          8.87977,
+          {
+            "content": " check"
+          }
+        ],
+        [
+          8.887005,
+          {
+            "content": " diagnostic"
+          }
+        ],
+        [
+          8.895233,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          8.895265,
+          {
+            "content": " confirm"
+          }
+        ],
+        [
+          8.904464,
+          {
+            "content": " bitwise"
+          }
+        ],
+        [
+          8.904499,
+          {
+            "content": " identity"
+          }
+        ],
+        [
+          8.904545,
+          {
+            "content": "."
+          }
+        ],
+        [
+          8.911547,
+          {
+            "content": " Label"
+          }
+        ],
+        [
+          8.919249,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          8.928007,
+          {
+            "content": " result"
+          }
+        ],
+        [
+          8.928052,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          8.928096,
+          {
+            "content": " power"
+          }
+        ],
+        [
+          8.935462,
+          {
+            "content": " limits"
+          }
+        ],
+        [
+          8.945177,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          8.945218,
+          {
+            "content": " card"
+          }
+        ],
+        [
+          8.945226,
+          {
+            "content": " clocks"
+          }
+        ],
+        [
+          8.953249,
+          {
+            "content": "."
+          }
+        ]
+      ]
+    }
+  ],
+  "wall": 8.95380140002817,
+  "calls": [],
+  "score": null,
+  "words": 647,
+  "grams": 643,
+  "unique": 643
+}

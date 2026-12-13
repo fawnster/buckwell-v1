@@ -1,0 +1,1024 @@
+{
+  "commit": "7611a96c5cda45d202ad3ce5ff9154935c47d96b",
+  "model": "qwen4-35b-a3b",
+  "context": 524288,
+  "target": 524288,
+  "quick": false,
+  "seed": "buckwell-2026-12-11-v1",
+  "markers": {
+    "HERON": "3B9938989F6D",
+    "ACORN": "BE8473C4C842",
+    "WILLOW": "EBE337332658",
+    "AMBER": "01E636452E93",
+    "CEDAR": "9450185BA506",
+    "GARNET": "526C925B6C50",
+    "CORAL": "E29733DCDB3B",
+    "KITE": "5FF223F221A4",
+    "MAGPIE": "FC0AC3DE7218",
+    "BIRCH": "511BA9456361"
+  },
+  "plans": [
+    [
+      508000,
+      2048
+    ],
+    [
+      521728,
+      2048
+    ],
+    [
+      524160,
+      80
+    ]
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "prompt_tokens": 507995,
+      "cached_tokens": 0,
+      "fresh_tokens": 507995,
+      "completion_tokens": 1395,
+      "total_tokens": 509390,
+      "remaining_tokens": 14898,
+      "server_prefill_s": 135.0317,
+      "server_decode_s": 9.2404,
+      "decode_tps": 150.96749058482317,
+      "ttft_s": 135.595393,
+      "wall_s": 145.0363107000012,
+      "wall_tps": 9.61828105849626,
+      "finish": "stop",
+      "answer_sha256": "6bef347487284908d9010a53aaea051ae95010934d3863bbab38df88ab43b5c1",
+      "requested": [
+        "KITE",
+        "HERON",
+        "BIRCH",
+        "GARNET",
+        "WILLOW",
+        "AMBER"
+      ],
+      "exact_pairs": [
+        "KITE",
+        "HERON",
+        "BIRCH",
+        "GARNET",
+        "WILLOW",
+        "AMBER"
+      ],
+      "prior_answer_exposure": [],
+      "retrieval_ok": true,
+      "prose_words": 1046,
+      "repeated_5gram_fraction": 0.0019193857965451588,
+      "sizing_s": 3.2719462000532076,
+      "source_start_char": 0,
+      "source_end_char": 1839131,
+      "request_sha256": "2813ea5a6a25e2fc1d897850c6d15eb406b79a4f5e1a668dc383ff22e5cd1f4b"
+    },
+    {
+      "turn": 2,
+      "prompt_tokens": 521722,
+      "cached_tokens": 509389,
+      "fresh_tokens": 12333,
+      "completion_tokens": 1528,
+      "total_tokens": 523250,
+      "remaining_tokens": 1038,
+      "server_prefill_s": 10.7724,
+      "server_decode_s": 12.8747,
+      "decode_tps": 118.68237706509666,
+      "ttft_s": 10.936534,
+      "wall_s": 23.81786379998084,
+      "wall_tps": 64.15352832781036,
+      "finish": "stop",
+      "answer_sha256": "6dc6de160c8463f9938deeb8e74f74620b63c9e31d2a74da9e94ef3235d1c8f6",
+      "requested": [
+        "MAGPIE",
+        "ACORN",
+        "CORAL"
+      ],
+      "exact_pairs": [
+        "MAGPIE",
+        "ACORN",
+        "CORAL"
+      ],
+      "prior_answer_exposure": [],
+      "retrieval_ok": true,
+      "prose_words": 1047,
+      "repeated_5gram_fraction": 0.012464046021092967,
+      "sizing_s": 0.9918537000194192,
+      "source_start_char": 1839131,
+      "source_end_char": 1879242,
+      "request_sha256": "229200affb144ef4869e3b1fe02e58bf07fe8895112bd72936deea9e62423300"
+    },
+    {
+      "turn": 3,
+      "prompt_tokens": 524154,
+      "cached_tokens": 523249,
+      "fresh_tokens": 905,
+      "completion_tokens": 15,
+      "total_tokens": 524169,
+      "remaining_tokens": 119,
+      "server_prefill_s": 1.5066,
+      "server_decode_s": 0.2134,
+      "decode_tps": 70.29053420805998,
+      "ttft_s": 1.664692,
+      "wall_s": 1.8792443999554962,
+      "wall_tps": 7.981931461578508,
+      "finish": "stop",
+      "answer_sha256": "2b05488869ee01c994a7832d24c73d8036204dbf2374e81e66410f4bed5f30c9",
+      "requested": [
+        "CEDAR"
+      ],
+      "exact_pairs": [
+        "CEDAR"
+      ],
+      "prior_answer_exposure": [],
+      "retrieval_ok": true,
+      "prose_words": 0,
+      "repeated_5gram_fraction": null,
+      "sizing_s": 1.0822543000103906,
+      "source_start_char": 1879242,
+      "source_end_char": 1881866,
+      "request_sha256": "a6e63f890468bd4ae42f539251a4cbf9f9730db39474fa1ad851863760709ff5"
+    }
+  ],
+  "complete": true,
+  "receipt_char_offsets": {
+    "HERON": 92096,
+    "ACORN": 276017,
+    "WILLOW": 460023,
+    "AMBER": 643928,
+    "CEDAR": 827882,
+    "GARNET": 1011953,
+    "CORAL": 1195801,
+    "KITE": 1379813,
+    "MAGPIE": 1563710,
+    "BIRCH": 1747697
+  },
+  "source_files": [
+    {
+      "path": "docs/running.md",
+      "git_blob": "a5dbc562bb10a6119f7e2e50a452b757c1d9ed3f",
+      "start_char": 0,
+      "end_char": 23150
+    },
+    {
+      "path": "docs/architecture/continuous.md",
+      "git_blob": "75b18a5f31481af9ff66c54531b2fb838c38be71",
+      "start_char": 23150,
+      "end_char": 43428
+    },
+    {
+      "path": "docs/configuration/index.md",
+      "git_blob": "1687096953246477c2f215b9993408a201fac7e2",
+      "start_char": 43428,
+      "end_char": 70639
+    },
+    {
+      "path": "docs/models/qwen4-35b-a3b.md",
+      "git_blob": "c97e8fbc2387a8b2676ea37f66d6de4150e113da",
+      "start_char": 70639,
+      "end_char": 80209
+    },
+    {
+      "path": "docs/architecture/adding-a-model.md",
+      "git_blob": "2ebb80c3dfaa4cb92ad7af0183a5f6cd1a3fce47",
+      "start_char": 80209,
+      "end_char": 89495
+    },
+    {
+      "path": "docs/architecture/batching.md",
+      "git_blob": "5079846e0eac71e03115b82ea47518868ca17b56",
+      "start_char": 89495,
+      "end_char": 115151
+    },
+    {
+      "path": "docs/architecture/multi-gpu.md",
+      "git_blob": "d995b90226945098e07c8042987662e918191705",
+      "start_char": 115151,
+      "end_char": 133408
+    },
+    {
+      "path": "docs/architecture/platform-code.md",
+      "git_blob": "825b07d4e846d0fae579a0c00cd0e9c8dcd71cbe",
+      "start_char": 133408,
+      "end_char": 134040
+    },
+    {
+      "path": "docs/architecture/serving.md",
+      "git_blob": "d49096c648e4f1b8a51487380a2956a2ba8a9c1b",
+      "start_char": 134040,
+      "end_char": 137575
+    },
+    {
+      "path": "docs/arm64.md",
+      "git_blob": "abab991bf52e27be5bde1d629e2f60f54fdca654",
+      "start_char": 137575,
+      "end_char": 143870
+    },
+    {
+      "path": "docs/basalt-file-changelog.md",
+      "git_blob": "b88e2e8b8da7d45b6b845f176a2a0823febd3121",
+      "start_char": 143870,
+      "end_char": 147830
+    },
+    {
+      "path": "docs/building.md",
+      "git_blob": "60a39ff19843eb37e50c491f28ebd4449cedd826",
+      "start_char": 147830,
+      "end_char": 151766
+    },
+    {
+      "path": "docs/changelog/0.1.0.md",
+      "git_blob": "78f5dab3fb5b26179ab49f24630a258cfff26999",
+      "start_char": 151766,
+      "end_char": 162225
+    },
+    {
+      "path": "docs/changelog/0.2.0.md",
+      "git_blob": "21c2b9d06295e853e37e737aa9089791662637ab",
+      "start_char": 162225,
+      "end_char": 171143
+    },
+    {
+      "path": "docs/changelog/0.2.1.md",
+      "git_blob": "6e0eaddaa219ac783102f71f7bb0ea731272ce85",
+      "start_char": 171143,
+      "end_char": 176767
+    },
+    {
+      "path": "docs/changelog/0.3.0.md",
+      "git_blob": "8e57164f83216512b37860ba94ec6f65e00bc5fe",
+      "start_char": 176767,
+      "end_char": 183705
+    },
+    {
+      "path": "docs/changelog/0.3.1.md",
+      "git_blob": "67dae5a746c1dd77758b8623ee15e2dc12734c10",
+      "start_char": 183705,
+      "end_char": 193985
+    },
+    {
+      "path": "docs/changelog/0.3.2.md",
+      "git_blob": "c996f74bfd68662220a37b09581b9430278ae100",
+      "start_char": 193985,
+      "end_char": 200224
+    },
+    {
+      "path": "docs/changelog/0.3.3.md",
+      "git_blob": "60d8c3b9f4c7ee8871a143108da3f7b8524c3263",
+      "start_char": 200224,
+      "end_char": 216476
+    },
+    {
+      "path": "docs/changelog/0.4.0.md",
+      "git_blob": "15282fc937e593f3c4ac6df72caebaedcf67f79b",
+      "start_char": 216476,
+      "end_char": 226248
+    },
+    {
+      "path": "docs/changelog/0.4.1.md",
+      "git_blob": "96cde3a27f7a37c398ec95d0a8859de3e41bdaf6",
+      "start_char": 226248,
+      "end_char": 233606
+    },
+    {
+      "path": "docs/changelog/0.5.0.md",
+      "git_blob": "08e2e913a4666d05153b27417a88ae10979a4706",
+      "start_char": 233606,
+      "end_char": 240008
+    },
+    {
+      "path": "docs/changelog/0.5.5.md",
+      "git_blob": "17602c05529176ef24a21aca901c2e3cbd19e8f3",
+      "start_char": 240008,
+      "end_char": 247674
+    },
+    {
+      "path": "docs/changelog/0.5.6.md",
+      "git_blob": "6ef183ec7cd42c10d158a1a1173f5612fed2c4d2",
+      "start_char": 247674,
+      "end_char": 258487
+    },
+    {
+      "path": "docs/changelog/0.5.7.md",
+      "git_blob": "e57c4ebcf8db0c861f164672713c268aed840964",
+      "start_char": 258487,
+      "end_char": 268403
+    },
+    {
+      "path": "docs/changelog/0.6.0.md",
+      "git_blob": "c9206c32d1b971255bf2a026cff2a7e3b34fd044",
+      "start_char": 268403,
+      "end_char": 283410
+    },
+    {
+      "path": "docs/changelog/0.6.1.md",
+      "git_blob": "765a5a62f471050e2715bc722589679143424004",
+      "start_char": 283410,
+      "end_char": 295249
+    },
+    {
+      "path": "docs/changelog/0.6.2.md",
+      "git_blob": "0b03bd265c8c79db9d77c58e7dfe8bf49feda42c",
+      "start_char": 295249,
+      "end_char": 296794
+    },
+    {
+      "path": "docs/changelog/0.7.0.md",
+      "git_blob": "092ec774402f490ad7c0c3e1ba040c96dbcbb52f",
+      "start_char": 296794,
+      "end_char": 321007
+    },
+    {
+      "path": "docs/changelog/index.md",
+      "git_blob": "cc8e378d999dce2105e05b0ae73fc9431a7bdddf",
+      "start_char": 321007,
+      "end_char": 325605
+    },
+    {
+      "path": "docs/ci/community-automerge.md",
+      "git_blob": "6262e2cabde1a8eb1455a9bd5ba459eaca84f88d",
+      "start_char": 325605,
+      "end_char": 336811
+    },
+    {
+      "path": "docs/community.md",
+      "git_blob": "c4d947687866eecb144b2106db92b40b5ea8abdf",
+      "start_char": 336811,
+      "end_char": 342910
+    },
+    {
+      "path": "docs/configuration/adaptive.md",
+      "git_blob": "0b8dc976ce53c15184397c84b28c6e6b1627f758",
+      "start_char": 342910,
+      "end_char": 345333
+    },
+    {
+      "path": "docs/configuration/diagnostics.md",
+      "git_blob": "8df7f15a25e2d1d444ca9261929e283421475464",
+      "start_char": 345333,
+      "end_char": 358447
+    },
+    {
+      "path": "docs/configuration/documents.md",
+      "git_blob": "be24360f2d7b46848c41e60a82e57643ef523df7",
+      "start_char": 358447,
+      "end_char": 362033
+    },
+    {
+      "path": "docs/configuration/examples.md",
+      "git_blob": "7c839b23a2472bc88a7a0f2aadeb7017ff10a34d",
+      "start_char": 362033,
+      "end_char": 363357
+    },
+    {
+      "path": "docs/configuration/gpus.md",
+      "git_blob": "4cbc72e316a18a688dd4df1a5fff591bf25bb60f",
+      "start_char": 363357,
+      "end_char": 380506
+    },
+    {
+      "path": "docs/configuration/image-sources.md",
+      "git_blob": "f5fb9d125c98c906838e1d8ed0397b40999390d3",
+      "start_char": 380506,
+      "end_char": 382275
+    },
+    {
+      "path": "docs/configuration/models.md",
+      "git_blob": "ec2aa6359c22855c72e9670bc92a289a2e60243d",
+      "start_char": 382275,
+      "end_char": 388906
+    },
+    {
+      "path": "docs/configuration/sampling.md",
+      "git_blob": "62e5895936e6b2f1712e6c5011505a4db8e0c630",
+      "start_char": 388906,
+      "end_char": 401589
+    },
+    {
+      "path": "docs/model-file.md",
+      "git_blob": "aab6a4e18d0537c77aefe0bba777292271c8e461",
+      "start_char": 401589,
+      "end_char": 404296
+    },
+    {
+      "path": "docs/model-file/deepseek.md",
+      "git_blob": "c16e3d4298e68ebfe591c679ac02b833ef49ad42",
+      "start_char": 404296,
+      "end_char": 406142
+    },
+    {
+      "path": "docs/model-file/ernie55.md",
+      "git_blob": "944acb5ce5334e75d4b42047f80135b0f06dc457",
+      "start_char": 406142,
+      "end_char": 408925
+    },
+    {
+      "path": "docs/model-file/gemma4.md",
+      "git_blob": "4b1d6e55ada481ab8f5c320a3f5bfb7129a1bd3c",
+      "start_char": 408925,
+      "end_char": 412791
+    },
+    {
+      "path": "docs/model-file/hy4-flash.md",
+      "git_blob": "6a084734bb18963766bc7863c47a5ca526f1a1c7",
+      "start_char": 412791,
+      "end_char": 417236
+    },
+    {
+      "path": "docs/model-file/inkling2.md",
+      "git_blob": "934c5cc8ae282baa9e7815363c974ab392153e9b",
+      "start_char": 417236,
+      "end_char": 420740
+    },
+    {
+      "path": "docs/model-file/qwen36-35b-a3b.md",
+      "git_blob": "e827514db7e16cf704ca8808edd869c4946c2feb",
+      "start_char": 420740,
+      "end_char": 421504
+    },
+    {
+      "path": "docs/model-file/qwen38-27b.md",
+      "git_blob": "058deb49218a2a50e36db51a65c4527eecc5ac82",
+      "start_char": 421504,
+      "end_char": 426434
+    },
+    {
+      "path": "docs/model-file/qwen38-flash-next.md",
+      "git_blob": "d0240825075c1d152c7a44b3fc8604797e86ed2a",
+      "start_char": 426434,
+      "end_char": 431069
+    },
+    {
+      "path": "docs/model-file/qwen4-35b-a3b.md",
+      "git_blob": "687d806a811ed82065d1e90738fdd3cf0a3ee37d",
+      "start_char": 431069,
+      "end_char": 434989
+    },
+    {
+      "path": "docs/models/deepseek41.md",
+      "git_blob": "a0c436207fd8f5446fbe1133324f06d213977812",
+      "start_char": 434989,
+      "end_char": 449486
+    },
+    {
+      "path": "docs/models/ernie55.md",
+      "git_blob": "491d7847f87fb32852315acf8f4ebba822c2b78d",
+      "start_char": 449486,
+      "end_char": 458152
+    },
+    {
+      "path": "docs/models/gemma4.md",
+      "git_blob": "25af2fb738d124a00e6b6b00a6da2c4d3812fa9a",
+      "start_char": 458152,
+      "end_char": 468652
+    },
+    {
+      "path": "docs/models/glm-5-3-flash.md",
+      "git_blob": "b495c20efebf5b87f72e186361b4a980f4b53796",
+      "start_char": 468652,
+      "end_char": 491869
+    },
+    {
+      "path": "docs/models/hy4-flash.md",
+      "git_blob": "657a4eba59d119322cbb2f4ea8f19f9c1c1a34e5",
+      "start_char": 491869,
+      "end_char": 506824
+    },
+    {
+      "path": "docs/models/index.md",
+      "git_blob": "cade785b29e846417fd8705f24afbf061fd27e83",
+      "start_char": 506824,
+      "end_char": 516709
+    },
+    {
+      "path": "docs/models/inkling2.md",
+      "git_blob": "7c176aea18ab6db7970149a6ba57363fac353717",
+      "start_char": 516709,
+      "end_char": 542605
+    },
+    {
+      "path": "docs/models/qwen36-35b-a3b.md",
+      "git_blob": "119329514d09ed9c713c66cf184dfc12e360c7b7",
+      "start_char": 542605,
+      "end_char": 545162
+    },
+    {
+      "path": "docs/models/qwen38-27b.md",
+      "git_blob": "f2acbfaa7422ad98ccaced93d200f98818fce3b1",
+      "start_char": 545162,
+      "end_char": 561937
+    },
+    {
+      "path": "docs/models/qwen38-flash-next.md",
+      "git_blob": "6f8e09653052fe8d2236383cb237cb89e0ac793c",
+      "start_char": 561937,
+      "end_char": 570708
+    },
+    {
+      "path": "docs/platforms.md",
+      "git_blob": "103ecbc76f9ad65b26aa36f8c1332c5073da3984",
+      "start_char": 570708,
+      "end_char": 578297
+    },
+    {
+      "path": "docs/precision/calibrated-nvfp4.md",
+      "git_blob": "2362c639bcf902df39742d5fac4b07c705224b2b",
+      "start_char": 578297,
+      "end_char": 583062
+    },
+    {
+      "path": "docs/precision/deepseek41.md",
+      "git_blob": "2758b8ae4a5143d6b0feb24f5070d000600ff3bd",
+      "start_char": 583062,
+      "end_char": 595295
+    },
+    {
+      "path": "docs/precision/ernie55.md",
+      "git_blob": "e3de29ecce8871458354cb37cb2ae9992fd585a0",
+      "start_char": 595295,
+      "end_char": 606763
+    },
+    {
+      "path": "docs/precision/exl3.md",
+      "git_blob": "765cfb84cb92c7e4462fea318d1603d94979486f",
+      "start_char": 606763,
+      "end_char": 623234
+    },
+    {
+      "path": "docs/precision/gemma4.md",
+      "git_blob": "6ff82e0712514a609ad5678721dd94f20fecd1ae",
+      "start_char": 623234,
+      "end_char": 629301
+    },
+    {
+      "path": "docs/precision/hy4-flash.md",
+      "git_blob": "79e9dfc0fd5d96197dc50115bb16ed8670c72071",
+      "start_char": 629301,
+      "end_char": 641987
+    },
+    {
+      "path": "docs/precision/index.md",
+      "git_blob": "9bc86610ac067c00f4784db965e396570dd3b5ca",
+      "start_char": 641987,
+      "end_char": 644623
+    },
+    {
+      "path": "docs/precision/inkling2.md",
+      "git_blob": "1124321eefac04a09f1f30e2c7d6ffa4c323c3bc",
+      "start_char": 644623,
+      "end_char": 668027
+    },
+    {
+      "path": "docs/precision/quality-suite.md",
+      "git_blob": "134ad1e5af62a75261ac0166ebc165173ac26773",
+      "start_char": 668027,
+      "end_char": 680719
+    },
+    {
+      "path": "docs/precision/quality.md",
+      "git_blob": "e22d5052d277ad032dbfd5840eebd706bcb2f616",
+      "start_char": 680719,
+      "end_char": 690323
+    },
+    {
+      "path": "docs/precision/qwen35moe.md",
+      "git_blob": "6c7f610bc9c3749db73344e8476a01ce99b5f0c7",
+      "start_char": 690323,
+      "end_char": 693239
+    },
+    {
+      "path": "docs/precision/qwen36-35b-a3b.md",
+      "git_blob": "4fe58ffbc1f9c9354699d15899eaf03b8f0ecef8",
+      "start_char": 693239,
+      "end_char": 695750
+    },
+    {
+      "path": "docs/precision/qwen38-27b.md",
+      "git_blob": "67fc65b1e922b9f89f374c74b3c98cd8a5d1e373",
+      "start_char": 695750,
+      "end_char": 710364
+    },
+    {
+      "path": "docs/precision/qwen38-flash-next.md",
+      "git_blob": "90bb3f1478a10f3671b69bda940efc56a0e616e0",
+      "start_char": 710364,
+      "end_char": 732473
+    },
+    {
+      "path": "docs/precision/qwen4-35b-a3b.md",
+      "git_blob": "a09b20f4ef45d806d2ce6ac768ef7ad1b3df24d9",
+      "start_char": 732473,
+      "end_char": 739222
+    },
+    {
+      "path": "docs/probe.md",
+      "git_blob": "92ba62eea0336a73cc5403142567be310668d7ba",
+      "start_char": 739222,
+      "end_char": 741728
+    },
+    {
+      "path": "serve/api/anthropic.py",
+      "git_blob": "88b8d8626cdaf875a2adc6002422b20623db4a3a",
+      "start_char": 741728,
+      "end_char": 750662
+    },
+    {
+      "path": "serve/api/documents.py",
+      "git_blob": "35475215d20278dc40ad62b3a15027d471701f6d",
+      "start_char": 750662,
+      "end_char": 776826
+    },
+    {
+      "path": "serve/api/grammar.py",
+      "git_blob": "27de698de74b677e3a25c45648c2a0d3dad22c93",
+      "start_char": 776826,
+      "end_char": 780890
+    },
+    {
+      "path": "serve/api/logit_bias.py",
+      "git_blob": "5dfdd8923c65b5291c8835bee8878b3fc0bb288b",
+      "start_char": 780890,
+      "end_char": 784096
+    },
+    {
+      "path": "serve/api/logprobs.py",
+      "git_blob": "137b4e94108bddf73220518fed0b1cb9d09bd7cc",
+      "start_char": 784096,
+      "end_char": 792337
+    },
+    {
+      "path": "serve/api/logs.py",
+      "git_blob": "2c08ed3478e19a1a369128f7bf603f0486dd6a55",
+      "start_char": 792337,
+      "end_char": 794421
+    },
+    {
+      "path": "serve/api/openai.py",
+      "git_blob": "41c264f032fd19a1a488b18ca4497a2f8d46989d",
+      "start_char": 794421,
+      "end_char": 805670
+    },
+    {
+      "path": "serve/api/responses.py",
+      "git_blob": "004feed1aa4a70ff09b5e65beb28821410706ecd",
+      "start_char": 805670,
+      "end_char": 841095
+    },
+    {
+      "path": "serve/api/structured.py",
+      "git_blob": "05eacfdc5be7e750ea04c01cd59e0029ca762755",
+      "start_char": 841095,
+      "end_char": 843976
+    },
+    {
+      "path": "serve/config.py",
+      "git_blob": "aa5334802cf40c0799f49f716471e812efde7baa",
+      "start_char": 843976,
+      "end_char": 889229
+    },
+    {
+      "path": "serve/engine/console.py",
+      "git_blob": "f24a33e30eeb60eee2aec17675f3d3fd7ef589e6",
+      "start_char": 889229,
+      "end_char": 908638
+    },
+    {
+      "path": "serve/engine/errors.py",
+      "git_blob": "15a3b88e266622bb0df397ac8f135e55c3e43dd9",
+      "start_char": 908638,
+      "end_char": 911341
+    },
+    {
+      "path": "serve/engine/flags.py",
+      "git_blob": "0889fd5893666ec70e75fcf9dad69cd9693f93aa",
+      "start_char": 911341,
+      "end_char": 911976
+    },
+    {
+      "path": "serve/engine/image_source.py",
+      "git_blob": "dc65ee528575f8273c621e483050005ecc29ec4d",
+      "start_char": 911976,
+      "end_char": 938560
+    },
+    {
+      "path": "serve/engine/lifeline.py",
+      "git_blob": "c3bc0bcbd376f16520ad33246fc5384d2c0f5532",
+      "start_char": 938560,
+      "end_char": 945305
+    },
+    {
+      "path": "serve/engine/mock.py",
+      "git_blob": "d24f1210d2e9e759f2fcea30410d502066ccd9a2",
+      "start_char": 945305,
+      "end_char": 948991
+    },
+    {
+      "path": "serve/engine/modelfile.py",
+      "git_blob": "fb1e3dac80ef8c5a419e4abc7e0ab1b4b36f7d0c",
+      "start_char": 948991,
+      "end_char": 955348
+    },
+    {
+      "path": "serve/engine/process.py",
+      "git_blob": "a3d43c03e2dae4c8864739686d3563cf2ba7a5f4",
+      "start_char": 955348,
+      "end_char": 1079336
+    },
+    {
+      "path": "serve/engine/progress.py",
+      "git_blob": "9bdd27dd644ee897787ca363b762d803ae68a921",
+      "start_char": 1079336,
+      "end_char": 1107862
+    },
+    {
+      "path": "serve/engine/slots.py",
+      "git_blob": "61e181b603aff1946a4497551df7ec7b962fab66",
+      "start_char": 1107862,
+      "end_char": 1110520
+    },
+    {
+      "path": "serve/engine/suspend.py",
+      "git_blob": "bc58ceec9652e47137d7fadac1e9177adbf01a10",
+      "start_char": 1110520,
+      "end_char": 1113340
+    },
+    {
+      "path": "serve/engine/vision.py",
+      "git_blob": "c5eccfa80c744779d8055f0448953b34d1f0fa7f",
+      "start_char": 1113340,
+      "end_char": 1154883
+    },
+    {
+      "path": "serve/frontend.py",
+      "git_blob": "74712e7ab836f8f3b3cf5b7a1bf1de1e1b6c9a2c",
+      "start_char": 1154883,
+      "end_char": 1250903
+    },
+    {
+      "path": "serve/handler.py",
+      "git_blob": "eeb4e633aaa1f680a7eaf5e4aa9311fb9abfcd5a",
+      "start_char": 1250903,
+      "end_char": 1343269
+    },
+    {
+      "path": "serve/live.py",
+      "git_blob": "bc0a73fed76bc351803eb05b36cf7fd63c48ea23",
+      "start_char": 1343269,
+      "end_char": 1348060
+    },
+    {
+      "path": "serve/models/__init__.py",
+      "git_blob": "8e821b18dcf04eda971e6a78a7bd3f9fc3d21ab6",
+      "start_char": 1348060,
+      "end_char": 1354997
+    },
+    {
+      "path": "serve/models/deepseek41.py",
+      "git_blob": "2b42dbac2d941b46df0fc8bb16da897a48175060",
+      "start_char": 1354997,
+      "end_char": 1367674
+    },
+    {
+      "path": "serve/models/deepseek41_encoding.py",
+      "git_blob": "857ed4736d1c08a63c0b02d1fbc04e4626634443",
+      "start_char": 1367674,
+      "end_char": 1404721
+    },
+    {
+      "path": "serve/models/ernie55.py",
+      "git_blob": "7a6b39eb4c42e3dd43e8de9a0fcaf053d746f08c",
+      "start_char": 1404721,
+      "end_char": 1420437
+    },
+    {
+      "path": "serve/models/gemma4.py",
+      "git_blob": "79f2f5ccb058c0eb0930725558238a4795710e31",
+      "start_char": 1420437,
+      "end_char": 1439442
+    },
+    {
+      "path": "serve/models/glm5next.py",
+      "git_blob": "f7293ca53a892afd87cfd82ec3d42fafa21e0560",
+      "start_char": 1439442,
+      "end_char": 1453576
+    },
+    {
+      "path": "serve/models/hy4flash.py",
+      "git_blob": "e61d0f3e48af36413fa5b46a2a2dfb1f47771243",
+      "start_char": 1453576,
+      "end_char": 1468241
+    },
+    {
+      "path": "serve/models/inkling2.py",
+      "git_blob": "d8dab3b7de3e1bdce6e73eeea97a29ee9beaeaed",
+      "start_char": 1468241,
+      "end_char": 1498369
+    },
+    {
+      "path": "serve/models/qwen.py",
+      "git_blob": "ffec3beb499109ae119b961c65dcb22ce4b6f604",
+      "start_char": 1498369,
+      "end_char": 1500285
+    },
+    {
+      "path": "serve/models/qwen4.py",
+      "git_blob": "512f398f77d5949b546e39dfb00591adf5a8c7e2",
+      "start_char": 1500285,
+      "end_char": 1507575
+    },
+    {
+      "path": "serve/models/qwen4_encoding.py",
+      "git_blob": "2b0f3dc8ad5ad77b725e4340a86f8ca9955dcdde",
+      "start_char": 1507575,
+      "end_char": 1532569
+    },
+    {
+      "path": "serve/monitor.py",
+      "git_blob": "c1287a03b7d128f5213966bdec873e7bf305abac",
+      "start_char": 1532569,
+      "end_char": 1549570
+    },
+    {
+      "path": "serve/parking.py",
+      "git_blob": "18327e6b8a3532db0344986a5cff5d391f753e44",
+      "start_char": 1549570,
+      "end_char": 1552482
+    },
+    {
+      "path": "serve/prometheus.py",
+      "git_blob": "9f39c25060ba9420d9681c43f53053f332a93ba0",
+      "start_char": 1552482,
+      "end_char": 1570633
+    },
+    {
+      "path": "serve/prompt.py",
+      "git_blob": "c5c56c95ac8c67df85c2d0ddf90515fd5fe491b3",
+      "start_char": 1570633,
+      "end_char": 1578222
+    },
+    {
+      "path": "serve/router.py",
+      "git_blob": "46be38f3d62246a3f733b86927a4c2d66fea5869",
+      "start_char": 1578222,
+      "end_char": 1612723
+    },
+    {
+      "path": "serve/security.py",
+      "git_blob": "f8188a2b1b7356c6f09d729d1c0f6c2c51720345",
+      "start_char": 1612723,
+      "end_char": 1623259
+    },
+    {
+      "path": "serve/server.py",
+      "git_blob": "59864763afbd8394a7b30fd6f136c7a4c5f1bbe6",
+      "start_char": 1623259,
+      "end_char": 1665682
+    },
+    {
+      "path": "serve/startup.py",
+      "git_blob": "a889f73f4feb3de07c8ebdb8710032627a9f24cb",
+      "start_char": 1665682,
+      "end_char": 1670989
+    },
+    {
+      "path": "serve/totals.py",
+      "git_blob": "47fa0fc2454af87b69fe0a0c5a2ae869347920dd",
+      "start_char": 1670989,
+      "end_char": 1676868
+    },
+    {
+      "path": "serve/util/lazy.py",
+      "git_blob": "67b5c3a4b28a81614778709d721e2dc657281775",
+      "start_char": 1676868,
+      "end_char": 1677496
+    },
+    {
+      "path": "serve/util/logbuf.py",
+      "git_blob": "7aee7415ea8f6646b9b7b5b6415c1e40027e2393",
+      "start_char": 1677496,
+      "end_char": 1684406
+    },
+    {
+      "path": "serve/util/loglevel.py",
+      "git_blob": "1a0592ae220a49fe3cd76ef54673c10fd86be34d",
+      "start_char": 1684406,
+      "end_char": 1687781
+    },
+    {
+      "path": "serve/util/parallel.py",
+      "git_blob": "0edc9966bf570e770283660f9c56ecf2c722dc7f",
+      "start_char": 1687781,
+      "end_char": 1688395
+    },
+    {
+      "path": "serve/util/telemetry.py",
+      "git_blob": "353e66d90b9932b84fa05c7f4b08f05d05908adc",
+      "start_char": 1688395,
+      "end_char": 1704510
+    },
+    {
+      "path": "serve/util/text.py",
+      "git_blob": "112fdc29dde5181f00b3a36a73d5604bfd1adbb6",
+      "start_char": 1704510,
+      "end_char": 1710119
+    },
+    {
+      "path": "serve/util/ui_state.py",
+      "git_blob": "50466277b34f128d1b535b89c13ab3ea81e7257c",
+      "start_char": 1710119,
+      "end_char": 1714210
+    },
+    {
+      "path": "serve/util/vram.py",
+      "git_blob": "5dd39666f92ca4c0fc4dea5dd962910848d1d531",
+      "start_char": 1714210,
+      "end_char": 1717938
+    },
+    {
+      "path": "src/models/qwen4exp/adapter.cpp",
+      "git_blob": "b79ec4a9fa29b0a18b3ac64613ab57e4aa946966",
+      "start_char": 1717938,
+      "end_char": 1723286
+    },
+    {
+      "path": "src/models/qwen4exp/cli/control_vectors.cpp",
+      "git_blob": "c3dfdc8afc005fbf8bbf6094abd271156e6b38d2",
+      "start_char": 1723286,
+      "end_char": 1728090
+    },
+    {
+      "path": "src/models/qwen4exp/cli/kv_batch.hpp",
+      "git_blob": "053b2b5d546cdfca2959c5b14d259c00a11b81c7",
+      "start_char": 1728090,
+      "end_char": 1728712
+    },
+    {
+      "path": "src/models/qwen4exp/cli/options.cpp",
+      "git_blob": "644c8874b6f6c090ae95008e2f87d0a07a085f9a",
+      "start_char": 1728712,
+      "end_char": 1737726
+    },
+    {
+      "path": "src/models/qwen4exp/cli/options.hpp",
+      "git_blob": "4c05b040c9c3ad3c7529af063b1c65d69ba9e54e",
+      "start_char": 1737726,
+      "end_char": 1739341
+    },
+    {
+      "path": "src/models/qwen4exp/cli/report.cpp",
+      "git_blob": "da8ee9a6b78735c1cab2546397decd2813572f5a",
+      "start_char": 1739341,
+      "end_char": 1751325
+    },
+    {
+      "path": "src/models/qwen4exp/cli/report.hpp",
+      "git_blob": "62e09c431f797e2145c1290fe947759ea8a1fc90",
+      "start_char": 1751325,
+      "end_char": 1753688
+    },
+    {
+      "path": "src/models/qwen4exp/conversation/conversation_checked.hpp",
+      "git_blob": "2ed6dba67718b40fd5ffb4b5c8216a0b4a963c0f",
+      "start_char": 1753688,
+      "end_char": 1754465
+    },
+    {
+      "path": "src/models/qwen4exp/conversation/conversation_snapshot.cpp",
+      "git_blob": "76b672668d0bcbbfbfcfb7691a1596ef71dcb133",
+      "start_char": 1754465,
+      "end_char": 1775804
+    },
+    {
+      "path": "src/models/qwen4exp/conversation/conversation_state.cpp",
+      "git_blob": "9e3fe82a3916552b301ff842b927dc1ce9504e5b",
+      "start_char": 1775804,
+      "end_char": 1798526
+    },
+    {
+      "path": "src/models/qwen4exp/decode/dflash2.cpp",
+      "git_blob": "825293bb2342c70604d2d84f2e2eb653626e2390",
+      "start_char": 1798526,
+      "end_char": 1842675
+    },
+    {
+      "path": "src/models/qwen4exp/decode/expert_dispatch.cpp",
+      "git_blob": "cb77d2d1928d5329bfdb88008899315cd19254de",
+      "start_char": 1842675,
+      "end_char": 1867185
+    },
+    {
+      "path": "src/models/qwen4exp/decode/kv_arena.cpp",
+      "git_blob": "c1b6d4bd0dbe73e3c2fd4d9a208fa9ccf8f83669",
+      "start_char": 1867185,
+      "end_char": 1873286
+    },
+    {
+      "path": "src/models/qwen4exp/decode/layer.cpp",
+      "git_blob": "4857ef635bee3566c3e21cf44e2afbd4fe704694",
+      "start_char": 1873286,
+      "end_char": 1993131
+    }
+  ],
+  "source_sha256": "34765ea28ffb657defb8c4a5c0b61f18d640a762f7e74efb79dba4740e029c79",
+  "retrieval_ok": true
+}

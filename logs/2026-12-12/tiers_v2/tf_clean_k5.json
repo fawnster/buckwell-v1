@@ -1,0 +1,37 @@
+{
+  "prose": {
+    "tokens": 6823,
+    "top1_agree_pct": 79.188,
+    "top1_flips": 1420,
+    "mean_abs_dlogp": 0.443279,
+    "max_abs_dlogp": 11.8489
+  },
+  "code": {
+    "tokens": 6441,
+    "top1_agree_pct": 91.8336,
+    "top1_flips": 526,
+    "mean_abs_dlogp": 0.192996,
+    "max_abs_dlogp": 8.8501
+  },
+  "json": {
+    "tokens": 5921,
+    "top1_agree_pct": 96.0986,
+    "top1_flips": 231,
+    "mean_abs_dlogp": 0.091577,
+    "max_abs_dlogp": 8.5839
+  },
+  "agent": {
+    "tokens": 3043,
+    "top1_agree_pct": 93.6247,
+    "top1_flips": 194,
+    "mean_abs_dlogp": 0.134165,
+    "max_abs_dlogp": 4.795
+  },
+  "overall": {
+    "tokens": 22228,
+    "top1_agree_pct": 89.3333,
+    "top1_flips": 2371,
+    "mean_abs_dlogp": 0.234752,
+    "max_abs_dlogp": 11.8489
+  }
+}

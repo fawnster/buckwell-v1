@@ -1,0 +1,8150 @@
+{
+  "name": "fiction",
+  "kind": "prose",
+  "turns": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "# The Bell Buoy\n\nThe fog horn on the *Margaret Ellen* sounds like a dying animal, and I've grown to love it. Every hour on the dot, the horn bell buoy off Point Caswell groans into the mist, and I steer by sound the way my grandmother steered by the feel of vibration through a wooden wheel. She'd be seventy-three now, if the cancer hadn't taken her in '09. I run her route. The same twelve nautical miles from Elizabeth City to the sound, back again, the water the color of dishwater even in summer.\n\nI work the late shift. Midnight departure, two a.m. return. The passengers are insomniacs, fishermen heading out with the tide, and occasionally a couple who's had too many wedding toasts and needs to throw up into the Albemarle Sound. I like the quiet hours. I like the way the radio plays only static between stations, the way the fog swallows the dock lights until the world is just the wheelhouse and me.\n\nTonight the radio decides to be chatty.\n\nI'm threading the channel markers, keeping the red \"G\" to port, when the VHF crackles. Not a call—music. Something thin and scratchy, like a shell held to your ear, except what I hear is a woman's voice.\n\n\"—and the tide's turning now, so we'll be making for the sound in about fifteen minutes. This is the *Margaret Ellen*, out of Elizabeth City, making the run.\"\n\nMy hands stop on the wheel.\n\nThe voice goes on. It's reading from a logbook, I think, the way you do when you're recording a position report for the harbor master. But the cadence, the slight drag on the \"th\" in \"the,\" the way she lets \"fifteen\" fall like a stone at the end of the sentence—I know that voice. I know it the way I know my own.\n\nThe recording ends. Static hisses. Then the voice returns, fainter, as if the tape is looping.\n\n\"—twelve hundred hours, visibility one mile, fog. We'll sound the horn at the buoy.\"\n\nThat's me. That's my voice. Not similar. Not a cousin or a stranger. The exact grain of it, the breath catch before \"visibility,\" the way I say \"buoy\" with the vowel rounded almost too far, like I'm smiling around it.\n\nI pull the radio off its cradle. The dial reads 1954. I flip it over. There's a cartridge slot, old, the kind of reel-to-reel adapter the Coast Guard used to require on all commercial vessels before they switched to digital. The tape inside is brown and brittle, threaded through a mechanism that hasn't been cleaned since the Eisenhower administration.\n\nI shouldn't have a tape in this radio. The *Margaret Ellen* was decommissioned as a patrol boat in '61, sold to a private operator in '68, and I bought her from old Harlan Vann in '16. She's been mine for eight years. I've run this route every night since. I've never found a tape before.\n\nBut there it is, and it's playing, and the voice is mine.\n\nI let it run. The recording continues through a stretch of silence, then picks up again—my voice, or something impossibly my voice, saying: \"This is the *Margaret Ellen*. I'm the one at the wheel tonight. My name is—\"\n\nA pause. The tape warps. The name dissolves into hiss.\n\nI sit there in the dark, the fog pressing against the glass, and I think about Harall Vann. I think about the day I bought her, how he'd laughed when I asked about the radio. \"Leave it,\" he'd said. \"Some things on a boat are better left alone.\" I'd thought he meant the leak in the stern. I'd thought he was talking about the practical things.\n\nNow I understand. He knew.\n\nThe tape is going to end. In maybe thirty seconds, the reel will run out, and the radio will go back to static, and I'll be left with a question I can't un-ask. Who recorded this? How? The physics don't work. The timeline doesn't work. But my voice does, and the voice is mine, and the only way this makes sense is if the tape is still playing something that hasn't happened yet—or hasn't happened yet in a way that matters.\n\nI could pull the tape out. File it away. Tell myself it's a trick of the fog, a resonance, a coincidence stacked so high it looks like miracle. I could go back to running the route, midnight to two, the same twelve miles, the same silence.\n\nInstead, I reach into the instrument locker and pull out the emergency flare kit. I carry it to the bow. The fog is thick enough to chew. I load a red star into the launcher, aim it at the sky, and pull the trigger.\n\nThe flare arcs up, hangs there for a moment, then begins to fall. In its light, for just a second, I can see the buoy. And beyond it, nothing. Nothing at all.\n\nI fire another. And another. Each one illuminates a little less, as if the light is being swallowed by something that wasn't there before. By the fourth, I can barely see the buoy at all.\n\nI go back inside and take the tape out of the radio. It's warm in my hand, warmer than it should be, and it's still playing, though I can't hear anything now. I carry it to the chart table, set it next to the logbook, and write tonight's date and time and position. Then I open the drawer where I keep the spare keys to the dock, and I take out the key to Harlan Vann's marina office.\n\nI haven't been back in eight years. I don't know what he left behind. But I know his voice, too, and I know what it sounds like when someone is trying to tell you something you're not ready to hear yet.\n\nI put my coat on. I'll start the engine. I'll run the route. But after, I'm going to the marina, and I'm going to ask him what he knew, and I'm going to find out what my name was before I chose it."
+      },
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 98,
+        "completion_tokens": 1352,
+        "total_tokens": 1450,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 299.6,
+        "prompt_per_token_ms": 3.057,
+        "prompt_per_second": 327.1,
+        "predicted_n": 1352,
+        "predicted_ms": 6222.3,
+        "predicted_per_token_ms": 4.602,
+        "predicted_per_second": 217.3,
+        "draft_n": 943,
+        "draft_n_accepted": 551
+      },
+      "wall": 6.591369100031443,
+      "first_delta": 0.368443,
+      "events": [
+        [
+          0.368443,
+          {
+            "content": "#"
+          }
+        ],
+        [
+          0.376525,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          0.38678,
+          {
+            "content": " Bell"
+          }
+        ],
+        [
+          0.397506,
+          {
+            "content": " Bu"
+          }
+        ],
+        [
+          0.410294,
+          {
+            "content": "oy"
+          }
+        ],
+        [
+          0.410331,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          0.410382,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          0.410406,
+          {
+            "content": " fog"
+          }
+        ],
+        [
+          0.418004,
+          {
+            "content": " horn"
+          }
+        ],
+        [
+          0.429054,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          0.4402,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.44023,
+          {
+            "content": " *"
+          }
+        ],
+        [
+          0.447222,
+          {
+            "content": "Marg"
+          }
+        ],
+        [
+          0.458669,
+          {
+            "content": "aret"
+          }
+        ],
+        [
+          0.470685,
+          {
+            "content": " Ellen"
+          }
+        ],
+        [
+          0.481486,
+          {
+            "content": "*"
+          }
+        ],
+        [
+          0.481569,
+          {
+            "content": " sounds"
+          }
+        ],
+        [
+          0.489336,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          0.489365,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.489378,
+          {
+            "content": " dying"
+          }
+        ],
+        [
+          0.495484,
+          {
+            "content": " animal"
+          }
+        ],
+        [
+          0.504792,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.504824,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          0.504836,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          0.514549,
+          {
+            "content": "'ve"
+          }
+        ],
+        [
+          0.51458,
+          {
+            "content": " grown"
+          }
+        ],
+        [
+          0.521762,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.52179,
+          {
+            "content": " love"
+          }
+        ],
+        [
+          0.529148,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          0.529182,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.536414,
+          {
+            "content": " Every"
+          }
+        ],
+        [
+          0.544025,
+          {
+            "content": " hour"
+          }
+        ],
+        [
+          0.550264,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          0.556587,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.563288,
+          {
+            "content": " dot"
+          }
+        ],
+        [
+          0.569419,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.575735,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.581955,
+          {
+            "content": " horn"
+          }
+        ],
+        [
+          0.588468,
+          {
+            "content": " bell"
+          }
+        ],
+        [
+          0.595571,
+          {
+            "content": " buoy"
+          }
+        ],
+        [
+          0.602103,
+          {
+            "content": " off"
+          }
+        ],
+        [
+          0.609109,
+          {
+            "content": " Point"
+          }
+        ],
+        [
+          0.615706,
+          {
+            "content": " Cas"
+          }
+        ],
+        [
+          0.623392,
+          {
+            "content": "well"
+          }
+        ],
+        [
+          0.630026,
+          {
+            "content": " gro"
+          }
+        ],
+        [
+          0.637075,
+          {
+            "content": "ans"
+          }
+        ],
+        [
+          0.637109,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          0.643923,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.643955,
+          {
+            "content": " mist"
+          }
+        ],
+        [
+          0.651558,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.651586,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          0.651599,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          0.657316,
+          {
+            "content": " steer"
+          }
+        ],
+        [
+          0.66438,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          0.671426,
+          {
+            "content": " sound"
+          }
+        ],
+        [
+          0.67744,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.686146,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          0.686181,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          0.693343,
+          {
+            "content": " grandmother"
+          }
+        ],
+        [
+          0.700513,
+          {
+            "content": " ste"
+          }
+        ],
+        [
+          0.708405,
+          {
+            "content": "ered"
+          }
+        ],
+        [
+          0.708443,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          0.715505,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.721453,
+          {
+            "content": " feel"
+          }
+        ],
+        [
+          0.729219,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          0.729252,
+          {
+            "content": " vibration"
+          }
+        ],
+        [
+          0.735298,
+          {
+            "content": " through"
+          }
+        ],
+        [
+          0.742587,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.749049,
+          {
+            "content": " wooden"
+          }
+        ],
+        [
+          0.757041,
+          {
+            "content": " wheel"
+          }
+        ],
+        [
+          0.764725,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.764782,
+          {
+            "content": " She"
+          }
+        ],
+        [
+          0.771494,
+          {
+            "content": "'d"
+          }
+        ],
+        [
+          0.777257,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          0.783839,
+          {
+            "content": " seventy"
+          }
+        ],
+        [
+          0.791426,
+          {
+            "content": "-three"
+          }
+        ],
+        [
+          0.799211,
+          {
+            "content": " now"
+          }
+        ],
+        [
+          0.799272,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.806853,
+          {
+            "content": " if"
+          }
+        ],
+        [
+          0.8069,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.813438,
+          {
+            "content": " cancer"
+          }
+        ],
+        [
+          0.820951,
+          {
+            "content": " hadn"
+          }
+        ],
+        [
+          0.830187,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          0.830214,
+          {
+            "content": " taken"
+          }
+        ],
+        [
+          0.83024,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.830409,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.837086,
+          {
+            "content": " '"
+          }
+        ],
+        [
+          0.846662,
+          {
+            "content": "0"
+          }
+        ],
+        [
+          0.856434,
+          {
+            "content": "9"
+          }
+        ],
+        [
+          0.856467,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.85665,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          0.863447,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          0.870339,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.877642,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          0.877716,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.884341,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          0.891005,
+          {
+            "content": " same"
+          }
+        ],
+        [
+          0.891092,
+          {
+            "content": " twelve"
+          }
+        ],
+        [
+          0.898129,
+          {
+            "content": " n"
+          }
+        ],
+        [
+          0.905484,
+          {
+            "content": "autical"
+          }
+        ],
+        [
+          0.913699,
+          {
+            "content": " miles"
+          }
+        ],
+        [
+          0.913726,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          0.913754,
+          {
+            "content": " Elizabeth"
+          }
+        ],
+        [
+          0.920409,
+          {
+            "content": " City"
+          }
+        ],
+        [
+          0.927037,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.93366,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.939779,
+          {
+            "content": " sound"
+          }
+        ],
+        [
+          0.945927,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.951696,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          0.959966,
+          {
+            "content": " again"
+          }
+        ],
+        [
+          0.968343,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.968377,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.974331,
+          {
+            "content": " water"
+          }
+        ],
+        [
+          0.980796,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.989918,
+          {
+            "content": " color"
+          }
+        ],
+        [
+          0.989967,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          0.989975,
+          {
+            "content": " dish"
+          }
+        ],
+        [
+          0.998966,
+          {
+            "content": "water"
+          }
+        ],
+        [
+          0.998996,
+          {
+            "content": " even"
+          }
+        ],
+        [
+          1.007114,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.007146,
+          {
+            "content": " summer"
+          }
+        ],
+        [
+          1.014687,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.023289,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.023418,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          1.023535,
+          {
+            "content": " work"
+          }
+        ],
+        [
+          1.030383,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.037295,
+          {
+            "content": " late"
+          }
+        ],
+        [
+          1.043717,
+          {
+            "content": " shift"
+          }
+        ],
+        [
+          1.050436,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.057085,
+          {
+            "content": " Midnight"
+          }
+        ],
+        [
+          1.063982,
+          {
+            "content": " departure"
+          }
+        ],
+        [
+          1.071457,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.071485,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          1.078348,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.087155,
+          {
+            "content": ".m"
+          }
+        ],
+        [
+          1.087189,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.087197,
+          {
+            "content": " return"
+          }
+        ],
+        [
+          1.09499,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.095022,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          1.10132,
+          {
+            "content": " passengers"
+          }
+        ],
+        [
+          1.109023,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          1.10905,
+          {
+            "content": " ins"
+          }
+        ],
+        [
+          1.117765,
+          {
+            "content": "om"
+          }
+        ],
+        [
+          1.117787,
+          {
+            "content": "ni"
+          }
+        ],
+        [
+          1.126097,
+          {
+            "content": "acs"
+          }
+        ],
+        [
+          1.134323,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.134358,
+          {
+            "content": " fishermen"
+          }
+        ],
+        [
+          1.142705,
+          {
+            "content": " heading"
+          }
+        ],
+        [
+          1.149973,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          1.156775,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          1.163283,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.172291,
+          {
+            "content": " tide"
+          }
+        ],
+        [
+          1.180337,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.180367,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.180413,
+          {
+            "content": " occasionally"
+          }
+        ],
+        [
+          1.186904,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.194556,
+          {
+            "content": " couple"
+          }
+        ],
+        [
+          1.194586,
+          {
+            "content": " who"
+          }
+        ],
+        [
+          1.201278,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          1.207991,
+          {
+            "content": " had"
+          }
+        ],
+        [
+          1.21477,
+          {
+            "content": " too"
+          }
+        ],
+        [
+          1.222196,
+          {
+            "content": " many"
+          }
+        ],
+        [
+          1.229148,
+          {
+            "content": " wedding"
+          }
+        ],
+        [
+          1.236196,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.244042,
+          {
+            "content": "asts"
+          }
+        ],
+        [
+          1.244072,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.252192,
+          {
+            "content": " needs"
+          }
+        ],
+        [
+          1.259377,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.266696,
+          {
+            "content": " throw"
+          }
+        ],
+        [
+          1.273986,
+          {
+            "content": " up"
+          }
+        ],
+        [
+          1.280874,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          1.288179,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.288227,
+          {
+            "content": " Alb"
+          }
+        ],
+        [
+          1.296367,
+          {
+            "content": "em"
+          }
+        ],
+        [
+          1.305796,
+          {
+            "content": "arle"
+          }
+        ],
+        [
+          1.31263,
+          {
+            "content": " Sound"
+          }
+        ],
+        [
+          1.321101,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.321137,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          1.321145,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          1.328906,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.328941,
+          {
+            "content": " quiet"
+          }
+        ],
+        [
+          1.337222,
+          {
+            "content": " hours"
+          }
+        ],
+        [
+          1.344937,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.344977,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          1.353799,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          1.35384,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.353849,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          1.362921,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.362961,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          1.370666,
+          {
+            "content": " plays"
+          }
+        ],
+        [
+          1.379902,
+          {
+            "content": " only"
+          }
+        ],
+        [
+          1.38715,
+          {
+            "content": " static"
+          }
+        ],
+        [
+          1.393987,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          1.402837,
+          {
+            "content": " stations"
+          }
+        ],
+        [
+          1.41075,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.410785,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.418956,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          1.418995,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.427317,
+          {
+            "content": " fog"
+          }
+        ],
+        [
+          1.427352,
+          {
+            "content": " sw"
+          }
+        ],
+        [
+          1.435686,
+          {
+            "content": "allows"
+          }
+        ],
+        [
+          1.44285,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.44288,
+          {
+            "content": " dock"
+          }
+        ],
+        [
+          1.449807,
+          {
+            "content": " lights"
+          }
+        ],
+        [
+          1.457452,
+          {
+            "content": " until"
+          }
+        ],
+        [
+          1.457507,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.464035,
+          {
+            "content": " world"
+          }
+        ],
+        [
+          1.470408,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.476791,
+          {
+            "content": " just"
+          }
+        ],
+        [
+          1.483948,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.483986,
+          {
+            "content": " wheel"
+          }
+        ],
+        [
+          1.49085,
+          {
+            "content": "house"
+          }
+        ],
+        [
+          1.497385,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.504604,
+          {
+            "content": " me"
+          }
+        ],
+        [
+          1.512624,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.520119,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.520144,
+          {
+            "content": "Tonight"
+          }
+        ],
+        [
+          1.526749,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.534235,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          1.534326,
+          {
+            "content": " decides"
+          }
+        ],
+        [
+          1.541511,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.541635,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          1.54799,
+          {
+            "content": " ch"
+          }
+        ],
+        [
+          1.555393,
+          {
+            "content": "atty"
+          }
+        ],
+        [
+          1.563873,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.56392,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.563934,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          1.570323,
+          {
+            "content": "'m"
+          }
+        ],
+        [
+          1.577252,
+          {
+            "content": " threading"
+          }
+        ],
+        [
+          1.585283,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.591996,
+          {
+            "content": " channel"
+          }
+        ],
+        [
+          1.599026,
+          {
+            "content": " markers"
+          }
+        ],
+        [
+          1.607508,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.607666,
+          {
+            "content": " keeping"
+          }
+        ],
+        [
+          1.615223,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.615261,
+          {
+            "content": " red"
+          }
+        ],
+        [
+          1.622301,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          1.63041,
+          {
+            "content": "G"
+          }
+        ],
+        [
+          1.640152,
+          {
+            "content": "\""
+          }
+        ],
+        [
+          1.640195,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.647629,
+          {
+            "content": " port"
+          }
+        ],
+        [
+          1.655417,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.655464,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          1.662427,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.66925,
+          {
+            "content": " V"
+          }
+        ],
+        [
+          1.678712,
+          {
+            "content": "HF"
+          }
+        ],
+        [
+          1.68644,
+          {
+            "content": " crack"
+          }
+        ],
+        [
+          1.69424,
+          {
+            "content": "les"
+          }
+        ],
+        [
+          1.694278,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.702537,
+          {
+            "content": " Not"
+          }
+        ],
+        [
+          1.702661,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.702755,
+          {
+            "content": " call"
+          }
+        ],
+        [
+          1.709777,
+          {
+            "content": "—"
+          }
+        ],
+        [
+          1.717398,
+          {
+            "content": "music"
+          }
+        ],
+        [
+          1.724849,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.724886,
+          {
+            "content": " Something"
+          }
+        ],
+        [
+          1.73229,
+          {
+            "content": " thin"
+          }
+        ],
+        [
+          1.739616,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.739649,
+          {
+            "content": " scratch"
+          }
+        ],
+        [
+          1.748494,
+          {
+            "content": "y"
+          }
+        ],
+        [
+          1.748528,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.748582,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          1.748608,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.755018,
+          {
+            "content": " shell"
+          }
+        ],
+        [
+          1.761657,
+          {
+            "content": " held"
+          }
+        ],
+        [
+          1.768836,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.776092,
+          {
+            "content": " your"
+          }
+        ],
+        [
+          1.784374,
+          {
+            "content": " ear"
+          }
+        ],
+        [
+          1.784408,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.791935,
+          {
+            "content": " except"
+          }
+        ],
+        [
+          1.798818,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          1.805506,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          1.81302,
+          {
+            "content": " hear"
+          }
+        ],
+        [
+          1.813053,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.820526,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.82064,
+          {
+            "content": " woman"
+          }
+        ],
+        [
+          1.827039,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          1.834555,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          1.834589,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.841979,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.842014,
+          {
+            "content": "\"—"
+          }
+        ],
+        [
+          1.85042,
+          {
+            "content": "and"
+          }
+        ],
+        [
+          1.850462,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.857241,
+          {
+            "content": " tide"
+          }
+        ],
+        [
+          1.865015,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          1.865048,
+          {
+            "content": " turning"
+          }
+        ],
+        [
+          1.872017,
+          {
+            "content": " now"
+          }
+        ],
+        [
+          1.879549,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.879583,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          1.886631,
+          {
+            "content": " we"
+          }
+        ],
+        [
+          1.894042,
+          {
+            "content": "'ll"
+          }
+        ],
+        [
+          1.894082,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          1.901155,
+          {
+            "content": " making"
+          }
+        ],
+        [
+          1.908654,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          1.916045,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.916089,
+          {
+            "content": " sound"
+          }
+        ],
+        [
+          1.923822,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.93176,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          1.931829,
+          {
+            "content": " fifteen"
+          }
+        ],
+        [
+          1.93992,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          1.939951,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.947451,
+          {
+            "content": " This"
+          }
+        ],
+        [
+          1.955817,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.955853,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.955939,
+          {
+            "content": " *"
+          }
+        ],
+        [
+          1.967101,
+          {
+            "content": "Marg"
+          }
+        ],
+        [
+          1.967138,
+          {
+            "content": "aret"
+          }
+        ],
+        [
+          1.967154,
+          {
+            "content": " Ellen"
+          }
+        ],
+        [
+          1.967217,
+          {
+            "content": "*,"
+          }
+        ],
+        [
+          1.967259,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          1.975248,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          1.975355,
+          {
+            "content": " Elizabeth"
+          }
+        ],
+        [
+          1.984112,
+          {
+            "content": " City"
+          }
+        ],
+        [
+          1.984154,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.984183,
+          {
+            "content": " making"
+          }
+        ],
+        [
+          1.992583,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.992619,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          1.999941,
+          {
+            "content": ".\""
+          }
+        ],
+        [
+          2.007943,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.00798,
+          {
+            "content": "My"
+          }
+        ],
+        [
+          2.015296,
+          {
+            "content": " hands"
+          }
+        ],
+        [
+          2.015369,
+          {
+            "content": " stop"
+          }
+        ],
+        [
+          2.023255,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.032276,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.032311,
+          {
+            "content": " wheel"
+          }
+        ],
+        [
+          2.032324,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.032389,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.032411,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          2.039886,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          2.039924,
+          {
+            "content": " goes"
+          }
+        ],
+        [
+          2.048052,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.048143,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.048235,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          2.055087,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          2.055121,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          2.062592,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          2.070559,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.078349,
+          {
+            "content": " log"
+          }
+        ],
+        [
+          2.086735,
+          {
+            "content": "book"
+          }
+        ],
+        [
+          2.094512,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.094543,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          2.10195,
+          {
+            "content": " think"
+          }
+        ],
+        [
+          2.101984,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.109105,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.109267,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          2.117635,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          2.117661,
+          {
+            "content": " do"
+          }
+        ],
+        [
+          2.125093,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          2.125124,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          2.133545,
+          {
+            "content": "'re"
+          }
+        ],
+        [
+          2.133576,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          2.133587,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.141294,
+          {
+            "content": " position"
+          }
+        ],
+        [
+          2.14902,
+          {
+            "content": " report"
+          }
+        ],
+        [
+          2.156982,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          2.164864,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.164904,
+          {
+            "content": " harbor"
+          }
+        ],
+        [
+          2.17251,
+          {
+            "content": " master"
+          }
+        ],
+        [
+          2.180796,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.180816,
+          {
+            "content": " But"
+          }
+        ],
+        [
+          2.189095,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.189127,
+          {
+            "content": " cad"
+          }
+        ],
+        [
+          2.197316,
+          {
+            "content": "ence"
+          }
+        ],
+        [
+          2.197353,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.20514,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.205171,
+          {
+            "content": " slight"
+          }
+        ],
+        [
+          2.213291,
+          {
+            "content": " drag"
+          }
+        ],
+        [
+          2.22108,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.229943,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.22998,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          2.239001,
+          {
+            "content": "th"
+          }
+        ],
+        [
+          2.249047,
+          {
+            "content": "\""
+          }
+        ],
+        [
+          2.249086,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          2.258115,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          2.269324,
+          {
+            "content": "the"
+          }
+        ],
+        [
+          2.278813,
+          {
+            "content": ",\""
+          }
+        ],
+        [
+          2.289446,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.289482,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          2.289495,
+          {
+            "content": " she"
+          }
+        ],
+        [
+          2.297234,
+          {
+            "content": " lets"
+          }
+        ],
+        [
+          2.304773,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          2.31129,
+          {
+            "content": "f"
+          }
+        ],
+        [
+          2.322736,
+          {
+            "content": "if"
+          }
+        ],
+        [
+          2.322771,
+          {
+            "content": "teen"
+          }
+        ],
+        [
+          2.322795,
+          {
+            "content": "\""
+          }
+        ],
+        [
+          2.329934,
+          {
+            "content": " fall"
+          }
+        ],
+        [
+          2.336734,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          2.343963,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.351754,
+          {
+            "content": " stone"
+          }
+        ],
+        [
+          2.358407,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          2.366887,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.367364,
+          {
+            "content": " end"
+          }
+        ],
+        [
+          2.367416,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          2.377556,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.377593,
+          {
+            "content": " sentence"
+          }
+        ],
+        [
+          2.377625,
+          {
+            "content": "—I"
+          }
+        ],
+        [
+          2.384268,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          2.391111,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.399809,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          2.399863,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.399904,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          2.4084,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          2.408552,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          2.408665,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.419083,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          2.419244,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          2.427224,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          2.427277,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          2.440027,
+          {
+            "content": " own"
+          }
+        ],
+        [
+          2.440072,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.449393,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.449433,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          2.457157,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          2.464156,
+          {
+            "content": " ends"
+          }
+        ],
+        [
+          2.472158,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.472307,
+          {
+            "content": " Static"
+          }
+        ],
+        [
+          2.480438,
+          {
+            "content": " his"
+          }
+        ],
+        [
+          2.489533,
+          {
+            "content": "ses"
+          }
+        ],
+        [
+          2.489569,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.489621,
+          {
+            "content": " Then"
+          }
+        ],
+        [
+          2.49701,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.497048,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          2.504705,
+          {
+            "content": " returns"
+          }
+        ],
+        [
+          2.512087,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.518717,
+          {
+            "content": " faint"
+          }
+        ],
+        [
+          2.526986,
+          {
+            "content": "er"
+          }
+        ],
+        [
+          2.52702,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.527032,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          2.534202,
+          {
+            "content": " if"
+          }
+        ],
+        [
+          2.53423,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.540587,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          2.54778,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.554391,
+          {
+            "content": " looping"
+          }
+        ],
+        [
+          2.563434,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.57213,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.572174,
+          {
+            "content": "\"—"
+          }
+        ],
+        [
+          2.572188,
+          {
+            "content": "tw"
+          }
+        ],
+        [
+          2.579978,
+          {
+            "content": "elve"
+          }
+        ],
+        [
+          2.587333,
+          {
+            "content": " hundred"
+          }
+        ],
+        [
+          2.594815,
+          {
+            "content": " hours"
+          }
+        ],
+        [
+          2.601753,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.608649,
+          {
+            "content": " visibility"
+          }
+        ],
+        [
+          2.615457,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          2.622872,
+          {
+            "content": " mile"
+          }
+        ],
+        [
+          2.630465,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.63049,
+          {
+            "content": " fog"
+          }
+        ],
+        [
+          2.637374,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.644106,
+          {
+            "content": " We"
+          }
+        ],
+        [
+          2.651912,
+          {
+            "content": "'ll"
+          }
+        ],
+        [
+          2.651987,
+          {
+            "content": " sound"
+          }
+        ],
+        [
+          2.658605,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.665758,
+          {
+            "content": " horn"
+          }
+        ],
+        [
+          2.665784,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          2.673186,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.673219,
+          {
+            "content": " buoy"
+          }
+        ],
+        [
+          2.679836,
+          {
+            "content": ".\""
+          }
+        ],
+        [
+          2.688073,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.68814,
+          {
+            "content": "That"
+          }
+        ],
+        [
+          2.695165,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          2.695298,
+          {
+            "content": " me"
+          }
+        ],
+        [
+          2.702534,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.702608,
+          {
+            "content": " That"
+          }
+        ],
+        [
+          2.709993,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          2.710085,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          2.717355,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          2.717554,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.725046,
+          {
+            "content": " Not"
+          }
+        ],
+        [
+          2.725087,
+          {
+            "content": " similar"
+          }
+        ],
+        [
+          2.733456,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.733662,
+          {
+            "content": " Not"
+          }
+        ],
+        [
+          2.733685,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.739804,
+          {
+            "content": " cousin"
+          }
+        ],
+        [
+          2.747514,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          2.755811,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.755836,
+          {
+            "content": " stranger"
+          }
+        ],
+        [
+          2.764289,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.764326,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          2.771768,
+          {
+            "content": " exact"
+          }
+        ],
+        [
+          2.771804,
+          {
+            "content": " grain"
+          }
+        ],
+        [
+          2.779023,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          2.779036,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          2.787406,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.787498,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.787513,
+          {
+            "content": " breath"
+          }
+        ],
+        [
+          2.794031,
+          {
+            "content": " catch"
+          }
+        ],
+        [
+          2.802563,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          2.809752,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          2.809806,
+          {
+            "content": "visibility"
+          }
+        ],
+        [
+          2.818291,
+          {
+            "content": ",\""
+          }
+        ],
+        [
+          2.818321,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.818335,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          2.824962,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          2.825103,
+          {
+            "content": " say"
+          }
+        ],
+        [
+          2.83268,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          2.832704,
+          {
+            "content": "bu"
+          }
+        ],
+        [
+          2.84234,
+          {
+            "content": "oy"
+          }
+        ],
+        [
+          2.842376,
+          {
+            "content": "\""
+          }
+        ],
+        [
+          2.842393,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          2.850134,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.856656,
+          {
+            "content": " vowel"
+          }
+        ],
+        [
+          2.863454,
+          {
+            "content": " rounded"
+          }
+        ],
+        [
+          2.871049,
+          {
+            "content": " almost"
+          }
+        ],
+        [
+          2.879089,
+          {
+            "content": " too"
+          }
+        ],
+        [
+          2.888392,
+          {
+            "content": " far"
+          }
+        ],
+        [
+          2.897843,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.905082,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          2.905115,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          2.912658,
+          {
+            "content": "'m"
+          }
+        ],
+        [
+          2.91269,
+          {
+            "content": " smiling"
+          }
+        ],
+        [
+          2.920234,
+          {
+            "content": " around"
+          }
+        ],
+        [
+          2.929177,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          2.929209,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.929222,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.929285,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          2.93614,
+          {
+            "content": " pull"
+          }
+        ],
+        [
+          2.936169,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.944809,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          2.952461,
+          {
+            "content": " off"
+          }
+        ],
+        [
+          2.960509,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          2.968346,
+          {
+            "content": " cr"
+          }
+        ],
+        [
+          2.97756,
+          {
+            "content": "adle"
+          }
+        ],
+        [
+          2.986353,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.986382,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          2.992799,
+          {
+            "content": " dial"
+          }
+        ],
+        [
+          3.000163,
+          {
+            "content": " reads"
+          }
+        ],
+        [
+          3.006648,
+          {
+            "content": " "
+          }
+        ],
+        [
+          3.017893,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.017921,
+          {
+            "content": "9"
+          }
+        ],
+        [
+          3.017928,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          3.025829,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          3.033449,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.033482,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          3.041302,
+          {
+            "content": " flip"
+          }
+        ],
+        [
+          3.049069,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          3.049098,
+          {
+            "content": " over"
+          }
+        ],
+        [
+          3.056244,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.056272,
+          {
+            "content": " There"
+          }
+        ],
+        [
+          3.06474,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          3.064772,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.064784,
+          {
+            "content": " cartridge"
+          }
+        ],
+        [
+          3.072431,
+          {
+            "content": " slot"
+          }
+        ],
+        [
+          3.080018,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.087472,
+          {
+            "content": " old"
+          }
+        ],
+        [
+          3.095013,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.095029,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.104047,
+          {
+            "content": " kind"
+          }
+        ],
+        [
+          3.104135,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.111065,
+          {
+            "content": " reel"
+          }
+        ],
+        [
+          3.117659,
+          {
+            "content": "-to"
+          }
+        ],
+        [
+          3.125568,
+          {
+            "content": "-re"
+          }
+        ],
+        [
+          3.125605,
+          {
+            "content": "el"
+          }
+        ],
+        [
+          3.13255,
+          {
+            "content": " adapter"
+          }
+        ],
+        [
+          3.140688,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.147409,
+          {
+            "content": " Coast"
+          }
+        ],
+        [
+          3.155527,
+          {
+            "content": " Guard"
+          }
+        ],
+        [
+          3.155617,
+          {
+            "content": " used"
+          }
+        ],
+        [
+          3.163764,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.163797,
+          {
+            "content": " require"
+          }
+        ],
+        [
+          3.171474,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          3.171506,
+          {
+            "content": " all"
+          }
+        ],
+        [
+          3.178409,
+          {
+            "content": " commercial"
+          }
+        ],
+        [
+          3.186147,
+          {
+            "content": " vessels"
+          }
+        ],
+        [
+          3.194051,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          3.203723,
+          {
+            "content": " they"
+          }
+        ],
+        [
+          3.210427,
+          {
+            "content": " switched"
+          }
+        ],
+        [
+          3.218968,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.219001,
+          {
+            "content": " digital"
+          }
+        ],
+        [
+          3.219014,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.226023,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.232584,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          3.239447,
+          {
+            "content": " inside"
+          }
+        ],
+        [
+          3.246682,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.253228,
+          {
+            "content": " brown"
+          }
+        ],
+        [
+          3.260789,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.260898,
+          {
+            "content": " brittle"
+          }
+        ],
+        [
+          3.268639,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.268677,
+          {
+            "content": " threaded"
+          }
+        ],
+        [
+          3.276143,
+          {
+            "content": " through"
+          }
+        ],
+        [
+          3.276186,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.284558,
+          {
+            "content": " mechanism"
+          }
+        ],
+        [
+          3.291816,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          3.291843,
+          {
+            "content": " hasn"
+          }
+        ],
+        [
+          3.299965,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          3.300011,
+          {
+            "content": " been"
+          }
+        ],
+        [
+          3.300044,
+          {
+            "content": " cleaned"
+          }
+        ],
+        [
+          3.307677,
+          {
+            "content": " since"
+          }
+        ],
+        [
+          3.307724,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.314871,
+          {
+            "content": " Eisenhower"
+          }
+        ],
+        [
+          3.324471,
+          {
+            "content": " administration"
+          }
+        ],
+        [
+          3.332576,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.332612,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          3.332701,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          3.339517,
+          {
+            "content": " shouldn"
+          }
+        ],
+        [
+          3.34779,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          3.347819,
+          {
+            "content": " have"
+          }
+        ],
+        [
+          3.347852,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.355555,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          3.355573,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.363494,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          3.363531,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          3.372242,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.372272,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.381471,
+          {
+            "content": " *"
+          }
+        ],
+        [
+          3.38151,
+          {
+            "content": "Marg"
+          }
+        ],
+        [
+          3.390823,
+          {
+            "content": "aret"
+          }
+        ],
+        [
+          3.390853,
+          {
+            "content": " Ellen"
+          }
+        ],
+        [
+          3.390861,
+          {
+            "content": "*"
+          }
+        ],
+        [
+          3.390905,
+          {
+            "content": " was"
+          }
+        ],
+        [
+          3.390927,
+          {
+            "content": " decom"
+          }
+        ],
+        [
+          3.404137,
+          {
+            "content": "mission"
+          }
+        ],
+        [
+          3.404174,
+          {
+            "content": "ed"
+          }
+        ],
+        [
+          3.404182,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          3.411442,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.41147,
+          {
+            "content": " patrol"
+          }
+        ],
+        [
+          3.419953,
+          {
+            "content": " boat"
+          }
+        ],
+        [
+          3.432171,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.432199,
+          {
+            "content": " '"
+          }
+        ],
+        [
+          3.440214,
+          {
+            "content": "6"
+          }
+        ],
+        [
+          3.440243,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.447733,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.456289,
+          {
+            "content": " sold"
+          }
+        ],
+        [
+          3.46408,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.464203,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.47229,
+          {
+            "content": " private"
+          }
+        ],
+        [
+          3.472376,
+          {
+            "content": " operator"
+          }
+        ],
+        [
+          3.479838,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.488299,
+          {
+            "content": " '"
+          }
+        ],
+        [
+          3.48835,
+          {
+            "content": "6"
+          }
+        ],
+        [
+          3.496117,
+          {
+            "content": "8"
+          }
+        ],
+        [
+          3.504306,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.504359,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.504423,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          3.511002,
+          {
+            "content": " bought"
+          }
+        ],
+        [
+          3.519862,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          3.526778,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          3.533583,
+          {
+            "content": " old"
+          }
+        ],
+        [
+          3.540071,
+          {
+            "content": " Har"
+          }
+        ],
+        [
+          3.54772,
+          {
+            "content": "lan"
+          }
+        ],
+        [
+          3.547744,
+          {
+            "content": " V"
+          }
+        ],
+        [
+          3.555604,
+          {
+            "content": "ann"
+          }
+        ],
+        [
+          3.562402,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.570463,
+          {
+            "content": " '"
+          }
+        ],
+        [
+          3.5705,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.577344,
+          {
+            "content": "6"
+          }
+        ],
+        [
+          3.585136,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.585181,
+          {
+            "content": " She"
+          }
+        ],
+        [
+          3.592099,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          3.592125,
+          {
+            "content": " been"
+          }
+        ],
+        [
+          3.600498,
+          {
+            "content": " mine"
+          }
+        ],
+        [
+          3.608307,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.615321,
+          {
+            "content": " eight"
+          }
+        ],
+        [
+          3.625062,
+          {
+            "content": " years"
+          }
+        ],
+        [
+          3.625128,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.625189,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          3.631403,
+          {
+            "content": "'ve"
+          }
+        ],
+        [
+          3.638086,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          3.644734,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          3.651353,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          3.657897,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          3.666109,
+          {
+            "content": " night"
+          }
+        ],
+        [
+          3.666151,
+          {
+            "content": " since"
+          }
+        ],
+        [
+          3.673653,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.673754,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          3.681872,
+          {
+            "content": "'ve"
+          }
+        ],
+        [
+          3.681898,
+          {
+            "content": " never"
+          }
+        ],
+        [
+          3.68199,
+          {
+            "content": " found"
+          }
+        ],
+        [
+          3.689254,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.698671,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          3.698708,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          3.707605,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.707792,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          3.707866,
+          {
+            "content": "But"
+          }
+        ],
+        [
+          3.716047,
+          {
+            "content": " there"
+          }
+        ],
+        [
+          3.724672,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          3.724757,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.724829,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.732021,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.732046,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          3.739615,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          3.739665,
+          {
+            "content": " playing"
+          }
+        ],
+        [
+          3.74786,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.747888,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.747964,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.755968,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          3.756171,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.756262,
+          {
+            "content": " mine"
+          }
+        ],
+        [
+          3.763782,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.771665,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          3.771764,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          3.771867,
+          {
+            "content": " let"
+          }
+        ],
+        [
+          3.779923,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          3.787371,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          3.787407,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.795061,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.795328,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          3.801726,
+          {
+            "content": " continues"
+          }
+        ],
+        [
+          3.809229,
+          {
+            "content": " through"
+          }
+        ],
+        [
+          3.816484,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.82396,
+          {
+            "content": " stretch"
+          }
+        ],
+        [
+          3.831191,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.831221,
+          {
+            "content": " silence"
+          }
+        ],
+        [
+          3.838853,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.838951,
+          {
+            "content": " then"
+          }
+        ],
+        [
+          3.846285,
+          {
+            "content": " picks"
+          }
+        ],
+        [
+          3.854307,
+          {
+            "content": " up"
+          }
+        ],
+        [
+          3.854363,
+          {
+            "content": " again"
+          }
+        ],
+        [
+          3.861818,
+          {
+            "content": "—"
+          }
+        ],
+        [
+          3.86942,
+          {
+            "content": "my"
+          }
+        ],
+        [
+          3.877481,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          3.877511,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.877549,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          3.885065,
+          {
+            "content": " something"
+          }
+        ],
+        [
+          3.892082,
+          {
+            "content": " im"
+          }
+        ],
+        [
+          3.900325,
+          {
+            "content": "possibly"
+          }
+        ],
+        [
+          3.907729,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          3.914379,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          3.923023,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.930422,
+          {
+            "content": " saying"
+          }
+        ],
+        [
+          3.930448,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          3.938332,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          3.94627,
+          {
+            "content": "This"
+          }
+        ],
+        [
+          3.946296,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.946306,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.956256,
+          {
+            "content": " *"
+          }
+        ],
+        [
+          3.956275,
+          {
+            "content": "Marg"
+          }
+        ],
+        [
+          3.956296,
+          {
+            "content": "aret"
+          }
+        ],
+        [
+          3.956398,
+          {
+            "content": " Ellen"
+          }
+        ],
+        [
+          3.956441,
+          {
+            "content": "*."
+          }
+        ],
+        [
+          3.963295,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          3.970881,
+          {
+            "content": "'m"
+          }
+        ],
+        [
+          3.970918,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.978985,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          3.979019,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          3.987081,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.987202,
+          {
+            "content": " wheel"
+          }
+        ],
+        [
+          3.987315,
+          {
+            "content": " tonight"
+          }
+        ],
+        [
+          3.994704,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.994746,
+          {
+            "content": " My"
+          }
+        ],
+        [
+          4.002793,
+          {
+            "content": " name"
+          }
+        ],
+        [
+          4.002829,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.002842,
+          {
+            "content": "—\""
+          }
+        ],
+        [
+          4.01051,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.010549,
+          {
+            "content": "A"
+          }
+        ],
+        [
+          4.018592,
+          {
+            "content": " pause"
+          }
+        ],
+        [
+          4.026702,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.026733,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.033714,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          4.033741,
+          {
+            "content": " war"
+          }
+        ],
+        [
+          4.042641,
+          {
+            "content": "ps"
+          }
+        ],
+        [
+          4.042679,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.042696,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.049921,
+          {
+            "content": " name"
+          }
+        ],
+        [
+          4.056682,
+          {
+            "content": " diss"
+          }
+        ],
+        [
+          4.063288,
+          {
+            "content": "olves"
+          }
+        ],
+        [
+          4.070792,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          4.070842,
+          {
+            "content": " hiss"
+          }
+        ],
+        [
+          4.079772,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.07983,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.079871,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          4.079909,
+          {
+            "content": " sit"
+          }
+        ],
+        [
+          4.086581,
+          {
+            "content": " there"
+          }
+        ],
+        [
+          4.094345,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          4.102213,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.102264,
+          {
+            "content": " dark"
+          }
+        ],
+        [
+          4.102296,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.109152,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.11715,
+          {
+            "content": " fog"
+          }
+        ],
+        [
+          4.117351,
+          {
+            "content": " pressing"
+          }
+        ],
+        [
+          4.125375,
+          {
+            "content": " against"
+          }
+        ],
+        [
+          4.125415,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.125463,
+          {
+            "content": " glass"
+          }
+        ],
+        [
+          4.13336,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.133398,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.133411,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.140759,
+          {
+            "content": " think"
+          }
+        ],
+        [
+          4.147972,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          4.147997,
+          {
+            "content": " Har"
+          }
+        ],
+        [
+          4.156794,
+          {
+            "content": "all"
+          }
+        ],
+        [
+          4.164971,
+          {
+            "content": " V"
+          }
+        ],
+        [
+          4.173122,
+          {
+            "content": "ann"
+          }
+        ],
+        [
+          4.173156,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.173164,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.181718,
+          {
+            "content": " think"
+          }
+        ],
+        [
+          4.181811,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          4.181908,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.181984,
+          {
+            "content": " day"
+          }
+        ],
+        [
+          4.188907,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.196889,
+          {
+            "content": " bought"
+          }
+        ],
+        [
+          4.196988,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          4.2044,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.204423,
+          {
+            "content": " how"
+          }
+        ],
+        [
+          4.211864,
+          {
+            "content": " he"
+          }
+        ],
+        [
+          4.219539,
+          {
+            "content": "'d"
+          }
+        ],
+        [
+          4.219576,
+          {
+            "content": " laughed"
+          }
+        ],
+        [
+          4.227134,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          4.234789,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.2423,
+          {
+            "content": " asked"
+          }
+        ],
+        [
+          4.242335,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          4.25054,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.250581,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          4.258073,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.265456,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          4.26549,
+          {
+            "content": "Leave"
+          }
+        ],
+        [
+          4.273577,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          4.27362,
+          {
+            "content": ",\""
+          }
+        ],
+        [
+          4.284041,
+          {
+            "content": " he"
+          }
+        ],
+        [
+          4.284084,
+          {
+            "content": "'d"
+          }
+        ],
+        [
+          4.292851,
+          {
+            "content": " said"
+          }
+        ],
+        [
+          4.292878,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.292893,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          4.292955,
+          {
+            "content": "Some"
+          }
+        ],
+        [
+          4.300625,
+          {
+            "content": " things"
+          }
+        ],
+        [
+          4.300652,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          4.307764,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.31605,
+          {
+            "content": " boat"
+          }
+        ],
+        [
+          4.316086,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          4.316098,
+          {
+            "content": " better"
+          }
+        ],
+        [
+          4.324204,
+          {
+            "content": " left"
+          }
+        ],
+        [
+          4.332451,
+          {
+            "content": " alone"
+          }
+        ],
+        [
+          4.340408,
+          {
+            "content": ".\""
+          }
+        ],
+        [
+          4.340475,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.348668,
+          {
+            "content": "'d"
+          }
+        ],
+        [
+          4.356293,
+          {
+            "content": " thought"
+          }
+        ],
+        [
+          4.356351,
+          {
+            "content": " he"
+          }
+        ],
+        [
+          4.364047,
+          {
+            "content": " meant"
+          }
+        ],
+        [
+          4.371613,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.37164,
+          {
+            "content": " leak"
+          }
+        ],
+        [
+          4.379428,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          4.387028,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.387056,
+          {
+            "content": " stern"
+          }
+        ],
+        [
+          4.395789,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.395824,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.404815,
+          {
+            "content": "'d"
+          }
+        ],
+        [
+          4.410734,
+          {
+            "content": " thought"
+          }
+        ],
+        [
+          4.410764,
+          {
+            "content": " he"
+          }
+        ],
+        [
+          4.410778,
+          {
+            "content": " was"
+          }
+        ],
+        [
+          4.419261,
+          {
+            "content": " talking"
+          }
+        ],
+        [
+          4.419291,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          4.419299,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.419379,
+          {
+            "content": " practical"
+          }
+        ],
+        [
+          4.426828,
+          {
+            "content": " things"
+          }
+        ],
+        [
+          4.435393,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.435427,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.435485,
+          {
+            "content": "Now"
+          }
+        ],
+        [
+          4.443549,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.451033,
+          {
+            "content": " understand"
+          }
+        ],
+        [
+          4.451057,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.458548,
+          {
+            "content": " He"
+          }
+        ],
+        [
+          4.458583,
+          {
+            "content": " knew"
+          }
+        ],
+        [
+          4.466293,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.466338,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.474518,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          4.47454,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          4.47462,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.481179,
+          {
+            "content": " going"
+          }
+        ],
+        [
+          4.489681,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          4.489704,
+          {
+            "content": " end"
+          }
+        ],
+        [
+          4.489751,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.49721,
+          {
+            "content": " In"
+          }
+        ],
+        [
+          4.504693,
+          {
+            "content": " maybe"
+          }
+        ],
+        [
+          4.512482,
+          {
+            "content": " thirty"
+          }
+        ],
+        [
+          4.520364,
+          {
+            "content": " seconds"
+          }
+        ],
+        [
+          4.520411,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.52831,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.528427,
+          {
+            "content": " reel"
+          }
+        ],
+        [
+          4.528559,
+          {
+            "content": " will"
+          }
+        ],
+        [
+          4.536336,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          4.536365,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          4.544598,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.54467,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.544714,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.551016,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          4.559045,
+          {
+            "content": " will"
+          }
+        ],
+        [
+          4.559189,
+          {
+            "content": " go"
+          }
+        ],
+        [
+          4.566484,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          4.566577,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          4.573658,
+          {
+            "content": " static"
+          }
+        ],
+        [
+          4.581738,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.581761,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.581826,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.589381,
+          {
+            "content": "'ll"
+          }
+        ],
+        [
+          4.58946,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          4.589557,
+          {
+            "content": " left"
+          }
+        ],
+        [
+          4.596784,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          4.604067,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.612396,
+          {
+            "content": " question"
+          }
+        ],
+        [
+          4.62034,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          4.620586,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          4.628214,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          4.628381,
+          {
+            "content": " un"
+          }
+        ],
+        [
+          4.635948,
+          {
+            "content": "-"
+          }
+        ],
+        [
+          4.636022,
+          {
+            "content": "ask"
+          }
+        ],
+        [
+          4.643907,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.64397,
+          {
+            "content": " Who"
+          }
+        ],
+        [
+          4.651187,
+          {
+            "content": " recorded"
+          }
+        ],
+        [
+          4.657644,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          4.666269,
+          {
+            "content": "?"
+          }
+        ],
+        [
+          4.673909,
+          {
+            "content": " How"
+          }
+        ],
+        [
+          4.681394,
+          {
+            "content": "?"
+          }
+        ],
+        [
+          4.681522,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.687884,
+          {
+            "content": " physics"
+          }
+        ],
+        [
+          4.695018,
+          {
+            "content": " don"
+          }
+        ],
+        [
+          4.70375,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          4.703777,
+          {
+            "content": " work"
+          }
+        ],
+        [
+          4.703788,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.711164,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.711372,
+          {
+            "content": " timeline"
+          }
+        ],
+        [
+          4.722116,
+          {
+            "content": " doesn"
+          }
+        ],
+        [
+          4.722226,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          4.72227,
+          {
+            "content": " work"
+          }
+        ],
+        [
+          4.722341,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.722395,
+          {
+            "content": " But"
+          }
+        ],
+        [
+          4.722501,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          4.73055,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          4.730677,
+          {
+            "content": " does"
+          }
+        ],
+        [
+          4.730733,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.738066,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.738168,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.745178,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          4.752436,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.760429,
+          {
+            "content": " mine"
+          }
+        ],
+        [
+          4.760476,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.760516,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.760564,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.766877,
+          {
+            "content": " only"
+          }
+        ],
+        [
+          4.774497,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          4.774523,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          4.781508,
+          {
+            "content": " makes"
+          }
+        ],
+        [
+          4.789667,
+          {
+            "content": " sense"
+          }
+        ],
+        [
+          4.789709,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.789722,
+          {
+            "content": " if"
+          }
+        ],
+        [
+          4.796902,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.796939,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          4.804268,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.804427,
+          {
+            "content": " still"
+          }
+        ],
+        [
+          4.811871,
+          {
+            "content": " playing"
+          }
+        ],
+        [
+          4.819457,
+          {
+            "content": " something"
+          }
+        ],
+        [
+          4.827128,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.827263,
+          {
+            "content": " hasn"
+          }
+        ],
+        [
+          4.836066,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          4.836283,
+          {
+            "content": " happened"
+          }
+        ],
+        [
+          4.836423,
+          {
+            "content": " yet"
+          }
+        ],
+        [
+          4.836602,
+          {
+            "content": "—or"
+          }
+        ],
+        [
+          4.843499,
+          {
+            "content": " hasn"
+          }
+        ],
+        [
+          4.851803,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          4.851834,
+          {
+            "content": " happened"
+          }
+        ],
+        [
+          4.851877,
+          {
+            "content": " yet"
+          }
+        ],
+        [
+          4.851911,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          4.859736,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.867966,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          4.868008,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.868089,
+          {
+            "content": " matters"
+          }
+        ],
+        [
+          4.876926,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.877135,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.877166,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          4.877249,
+          {
+            "content": " could"
+          }
+        ],
+        [
+          4.883647,
+          {
+            "content": " pull"
+          }
+        ],
+        [
+          4.891146,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.891171,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          4.898517,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          4.906587,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.906626,
+          {
+            "content": " File"
+          }
+        ],
+        [
+          4.914723,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          4.914764,
+          {
+            "content": " away"
+          }
+        ],
+        [
+          4.922769,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.92293,
+          {
+            "content": " Tell"
+          }
+        ],
+        [
+          4.931159,
+          {
+            "content": " myself"
+          }
+        ],
+        [
+          4.939209,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          4.93925,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          4.9465,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.946573,
+          {
+            "content": " trick"
+          }
+        ],
+        [
+          4.954599,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.963604,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.963719,
+          {
+            "content": " fog"
+          }
+        ],
+        [
+          4.971515,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.971543,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.978115,
+          {
+            "content": " resonance"
+          }
+        ],
+        [
+          4.986178,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.986203,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.986262,
+          {
+            "content": " coincidence"
+          }
+        ],
+        [
+          4.99386,
+          {
+            "content": " stacked"
+          }
+        ],
+        [
+          5.001345,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          5.009842,
+          {
+            "content": " high"
+          }
+        ],
+        [
+          5.009867,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.009913,
+          {
+            "content": " looks"
+          }
+        ],
+        [
+          5.017622,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          5.017668,
+          {
+            "content": " miracle"
+          }
+        ],
+        [
+          5.025212,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.025262,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.03288,
+          {
+            "content": " could"
+          }
+        ],
+        [
+          5.032918,
+          {
+            "content": " go"
+          }
+        ],
+        [
+          5.040905,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          5.048437,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.0485,
+          {
+            "content": " running"
+          }
+        ],
+        [
+          5.055876,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.055905,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          5.06318,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.063223,
+          {
+            "content": " midnight"
+          }
+        ],
+        [
+          5.071795,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.0803,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          5.08916,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.089189,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.096427,
+          {
+            "content": " same"
+          }
+        ],
+        [
+          5.104572,
+          {
+            "content": " twelve"
+          }
+        ],
+        [
+          5.104706,
+          {
+            "content": " miles"
+          }
+        ],
+        [
+          5.112685,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.112709,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.112762,
+          {
+            "content": " same"
+          }
+        ],
+        [
+          5.119129,
+          {
+            "content": " silence"
+          }
+        ],
+        [
+          5.126363,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.134375,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.134441,
+          {
+            "content": "Instead"
+          }
+        ],
+        [
+          5.141623,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.150362,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.150532,
+          {
+            "content": " reach"
+          }
+        ],
+        [
+          5.150612,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          5.157696,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.157893,
+          {
+            "content": " instrument"
+          }
+        ],
+        [
+          5.164947,
+          {
+            "content": " locker"
+          }
+        ],
+        [
+          5.172687,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.17281,
+          {
+            "content": " pull"
+          }
+        ],
+        [
+          5.180999,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          5.181127,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.181207,
+          {
+            "content": " emergency"
+          }
+        ],
+        [
+          5.18892,
+          {
+            "content": " flare"
+          }
+        ],
+        [
+          5.196052,
+          {
+            "content": " kit"
+          }
+        ],
+        [
+          5.205564,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.205726,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.212418,
+          {
+            "content": " carry"
+          }
+        ],
+        [
+          5.219973,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.227659,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.227832,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.234929,
+          {
+            "content": " bow"
+          }
+        ],
+        [
+          5.242505,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.242582,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          5.251168,
+          {
+            "content": " fog"
+          }
+        ],
+        [
+          5.251319,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.251447,
+          {
+            "content": " thick"
+          }
+        ],
+        [
+          5.259333,
+          {
+            "content": " enough"
+          }
+        ],
+        [
+          5.259367,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.259456,
+          {
+            "content": " chew"
+          }
+        ],
+        [
+          5.267035,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.26706,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.274521,
+          {
+            "content": " load"
+          }
+        ],
+        [
+          5.281907,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.290995,
+          {
+            "content": " red"
+          }
+        ],
+        [
+          5.299701,
+          {
+            "content": " star"
+          }
+        ],
+        [
+          5.307852,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          5.308006,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.308225,
+          {
+            "content": " launcher"
+          }
+        ],
+        [
+          5.315601,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.315765,
+          {
+            "content": " aim"
+          }
+        ],
+        [
+          5.323432,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.323549,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          5.331752,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.331852,
+          {
+            "content": " sky"
+          }
+        ],
+        [
+          5.331964,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.332013,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.340207,
+          {
+            "content": " pull"
+          }
+        ],
+        [
+          5.340256,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.349444,
+          {
+            "content": " trigger"
+          }
+        ],
+        [
+          5.349552,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.349735,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.349829,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          5.349855,
+          {
+            "content": " flare"
+          }
+        ],
+        [
+          5.356509,
+          {
+            "content": " arcs"
+          }
+        ],
+        [
+          5.3632,
+          {
+            "content": " up"
+          }
+        ],
+        [
+          5.370676,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.379225,
+          {
+            "content": " hangs"
+          }
+        ],
+        [
+          5.386858,
+          {
+            "content": " there"
+          }
+        ],
+        [
+          5.395305,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          5.403587,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.40363,
+          {
+            "content": " moment"
+          }
+        ],
+        [
+          5.404066,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.410687,
+          {
+            "content": " then"
+          }
+        ],
+        [
+          5.41927,
+          {
+            "content": " begins"
+          }
+        ],
+        [
+          5.427197,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.427235,
+          {
+            "content": " fall"
+          }
+        ],
+        [
+          5.435191,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.435234,
+          {
+            "content": " In"
+          }
+        ],
+        [
+          5.442481,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          5.449218,
+          {
+            "content": " light"
+          }
+        ],
+        [
+          5.456621,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.463844,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          5.470476,
+          {
+            "content": " just"
+          }
+        ],
+        [
+          5.481425,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.481488,
+          {
+            "content": " second"
+          }
+        ],
+        [
+          5.481509,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.481595,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.490723,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          5.490801,
+          {
+            "content": " see"
+          }
+        ],
+        [
+          5.490853,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.490945,
+          {
+            "content": " buoy"
+          }
+        ],
+        [
+          5.498012,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.498121,
+          {
+            "content": " And"
+          }
+        ],
+        [
+          5.505891,
+          {
+            "content": " beyond"
+          }
+        ],
+        [
+          5.514531,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.514573,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.514645,
+          {
+            "content": " nothing"
+          }
+        ],
+        [
+          5.52284,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.53477,
+          {
+            "content": " Nothing"
+          }
+        ],
+        [
+          5.541327,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          5.5498,
+          {
+            "content": " all"
+          }
+        ],
+        [
+          5.549849,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.549928,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.557047,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          5.557077,
+          {
+            "content": " fire"
+          }
+        ],
+        [
+          5.564606,
+          {
+            "content": " another"
+          }
+        ],
+        [
+          5.572124,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.572155,
+          {
+            "content": " And"
+          }
+        ],
+        [
+          5.580271,
+          {
+            "content": " another"
+          }
+        ],
+        [
+          5.580299,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.580327,
+          {
+            "content": " Each"
+          }
+        ],
+        [
+          5.588342,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          5.588509,
+          {
+            "content": " illumin"
+          }
+        ],
+        [
+          5.596264,
+          {
+            "content": "ates"
+          }
+        ],
+        [
+          5.596295,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.603759,
+          {
+            "content": " little"
+          }
+        ],
+        [
+          5.603839,
+          {
+            "content": " less"
+          }
+        ],
+        [
+          5.611501,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.611532,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          5.618967,
+          {
+            "content": " if"
+          }
+        ],
+        [
+          5.619175,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.619299,
+          {
+            "content": " light"
+          }
+        ],
+        [
+          5.626535,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.626672,
+          {
+            "content": " being"
+          }
+        ],
+        [
+          5.633497,
+          {
+            "content": " swallowed"
+          }
+        ],
+        [
+          5.641018,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          5.648477,
+          {
+            "content": " something"
+          }
+        ],
+        [
+          5.648598,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          5.656875,
+          {
+            "content": " wasn"
+          }
+        ],
+        [
+          5.66587,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          5.665947,
+          {
+            "content": " there"
+          }
+        ],
+        [
+          5.666053,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          5.674013,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.674135,
+          {
+            "content": " By"
+          }
+        ],
+        [
+          5.682111,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.682151,
+          {
+            "content": " fourth"
+          }
+        ],
+        [
+          5.69041,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.69046,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.698662,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          5.698718,
+          {
+            "content": " barely"
+          }
+        ],
+        [
+          5.708425,
+          {
+            "content": " see"
+          }
+        ],
+        [
+          5.708462,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.70847,
+          {
+            "content": " buoy"
+          }
+        ],
+        [
+          5.708588,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          5.716915,
+          {
+            "content": " all"
+          }
+        ],
+        [
+          5.716958,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.716966,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.723973,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          5.723999,
+          {
+            "content": " go"
+          }
+        ],
+        [
+          5.73169,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          5.731721,
+          {
+            "content": " inside"
+          }
+        ],
+        [
+          5.739035,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.739069,
+          {
+            "content": " take"
+          }
+        ],
+        [
+          5.746649,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.746673,
+          {
+            "content": " tape"
+          }
+        ],
+        [
+          5.746724,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          5.754588,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          5.754619,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.75463,
+          {
+            "content": " radio"
+          }
+        ],
+        [
+          5.762383,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.762433,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          5.770164,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          5.770208,
+          {
+            "content": " warm"
+          }
+        ],
+        [
+          5.770252,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          5.77823,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          5.778262,
+          {
+            "content": " hand"
+          }
+        ],
+        [
+          5.778328,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.785893,
+          {
+            "content": " warmer"
+          }
+        ],
+        [
+          5.793965,
+          {
+            "content": " than"
+          }
+        ],
+        [
+          5.793995,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.794056,
+          {
+            "content": " should"
+          }
+        ],
+        [
+          5.802988,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          5.803021,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.803032,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.803085,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.810616,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          5.810675,
+          {
+            "content": " still"
+          }
+        ],
+        [
+          5.810729,
+          {
+            "content": " playing"
+          }
+        ],
+        [
+          5.818417,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.825783,
+          {
+            "content": " though"
+          }
+        ],
+        [
+          5.825819,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.83388,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          5.833911,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          5.833962,
+          {
+            "content": " hear"
+          }
+        ],
+        [
+          5.833999,
+          {
+            "content": " anything"
+          }
+        ],
+        [
+          5.841224,
+          {
+            "content": " now"
+          }
+        ],
+        [
+          5.849848,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.849884,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.856251,
+          {
+            "content": " carry"
+          }
+        ],
+        [
+          5.864483,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.864511,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.864558,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.864583,
+          {
+            "content": " chart"
+          }
+        ],
+        [
+          5.872463,
+          {
+            "content": " table"
+          }
+        ],
+        [
+          5.880149,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.886683,
+          {
+            "content": " set"
+          }
+        ],
+        [
+          5.894036,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.894088,
+          {
+            "content": " next"
+          }
+        ],
+        [
+          5.902353,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.902393,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.902411,
+          {
+            "content": " log"
+          }
+        ],
+        [
+          5.911057,
+          {
+            "content": "book"
+          }
+        ],
+        [
+          5.911082,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.911114,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.911193,
+          {
+            "content": " write"
+          }
+        ],
+        [
+          5.918381,
+          {
+            "content": " tonight"
+          }
+        ],
+        [
+          5.92704,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          5.927066,
+          {
+            "content": " date"
+          }
+        ],
+        [
+          5.935074,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.942884,
+          {
+            "content": " time"
+          }
+        ],
+        [
+          5.950879,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.958624,
+          {
+            "content": " position"
+          }
+        ],
+        [
+          5.966569,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.974049,
+          {
+            "content": " Then"
+          }
+        ],
+        [
+          5.982272,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          5.982307,
+          {
+            "content": " open"
+          }
+        ],
+        [
+          5.990544,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.990579,
+          {
+            "content": " drawer"
+          }
+        ],
+        [
+          5.997369,
+          {
+            "content": " where"
+          }
+        ],
+        [
+          6.004527,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.00457,
+          {
+            "content": " keep"
+          }
+        ],
+        [
+          6.011923,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.011954,
+          {
+            "content": " spare"
+          }
+        ],
+        [
+          6.019539,
+          {
+            "content": " keys"
+          }
+        ],
+        [
+          6.027002,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.03442,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.034447,
+          {
+            "content": " dock"
+          }
+        ],
+        [
+          6.04287,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.042892,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.042915,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.042964,
+          {
+            "content": " take"
+          }
+        ],
+        [
+          6.050279,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          6.059165,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.059204,
+          {
+            "content": " key"
+          }
+        ],
+        [
+          6.067192,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.067225,
+          {
+            "content": " Har"
+          }
+        ],
+        [
+          6.075751,
+          {
+            "content": "lan"
+          }
+        ],
+        [
+          6.085045,
+          {
+            "content": " V"
+          }
+        ],
+        [
+          6.085079,
+          {
+            "content": "ann"
+          }
+        ],
+        [
+          6.085086,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          6.085094,
+          {
+            "content": " marina"
+          }
+        ],
+        [
+          6.092879,
+          {
+            "content": " office"
+          }
+        ],
+        [
+          6.10092,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.107912,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          6.107939,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          6.115531,
+          {
+            "content": " haven"
+          }
+        ],
+        [
+          6.122524,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          6.122549,
+          {
+            "content": " been"
+          }
+        ],
+        [
+          6.13014,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          6.137396,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          6.144111,
+          {
+            "content": " eight"
+          }
+        ],
+        [
+          6.151574,
+          {
+            "content": " years"
+          }
+        ],
+        [
+          6.151599,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.151658,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.159485,
+          {
+            "content": " don"
+          }
+        ],
+        [
+          6.167421,
+          {
+            "content": "'t"
+          }
+        ],
+        [
+          6.167529,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          6.167558,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          6.174956,
+          {
+            "content": " he"
+          }
+        ],
+        [
+          6.18216,
+          {
+            "content": " left"
+          }
+        ],
+        [
+          6.190488,
+          {
+            "content": " behind"
+          }
+        ],
+        [
+          6.190541,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.197764,
+          {
+            "content": " But"
+          }
+        ],
+        [
+          6.205796,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.205866,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          6.205897,
+          {
+            "content": " his"
+          }
+        ],
+        [
+          6.214105,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          6.214265,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.222661,
+          {
+            "content": " too"
+          }
+        ],
+        [
+          6.229349,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.236682,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.236717,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.243198,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          6.249174,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          6.255915,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          6.264152,
+          {
+            "content": " sounds"
+          }
+        ],
+        [
+          6.272087,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          6.272133,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          6.272247,
+          {
+            "content": " someone"
+          }
+        ],
+        [
+          6.278786,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          6.285645,
+          {
+            "content": " trying"
+          }
+        ],
+        [
+          6.2927,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.292889,
+          {
+            "content": " tell"
+          }
+        ],
+        [
+          6.301678,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          6.301738,
+          {
+            "content": " something"
+          }
+        ],
+        [
+          6.301836,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          6.308484,
+          {
+            "content": "'re"
+          }
+        ],
+        [
+          6.315766,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          6.315908,
+          {
+            "content": " ready"
+          }
+        ],
+        [
+          6.316102,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.325927,
+          {
+            "content": " hear"
+          }
+        ],
+        [
+          6.325948,
+          {
+            "content": " yet"
+          }
+        ],
+        [
+          6.334747,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.33487,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          6.334939,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          6.341046,
+          {
+            "content": " put"
+          }
+        ],
+        [
+          6.349483,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          6.357116,
+          {
+            "content": " coat"
+          }
+        ],
+        [
+          6.365258,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          6.365367,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.376752,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.38337,
+          {
+            "content": "'ll"
+          }
+        ],
+        [
+          6.390257,
+          {
+            "content": " start"
+          }
+        ],
+        [
+          6.397642,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.397811,
+          {
+            "content": " engine"
+          }
+        ],
+        [
+          6.404831,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.4108,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.41767,
+          {
+            "content": "'ll"
+          }
+        ],
+        [
+          6.417886,
+          {
+            "content": " run"
+          }
+        ],
+        [
+          6.424814,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.424911,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          6.431769,
+          {
+            "content": "."
+          }
+        ],
+        [
+          6.438276,
+          {
+            "content": " But"
+          }
+        ],
+        [
+          6.444598,
+          {
+            "content": " after"
+          }
+        ],
+        [
+          6.453134,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.461248,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.461291,
+          {
+            "content": "'m"
+          }
+        ],
+        [
+          6.469035,
+          {
+            "content": " going"
+          }
+        ],
+        [
+          6.469079,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.469086,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          6.477492,
+          {
+            "content": " marina"
+          }
+        ],
+        [
+          6.477538,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.485229,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.485264,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.485279,
+          {
+            "content": "'m"
+          }
+        ],
+        [
+          6.493577,
+          {
+            "content": " going"
+          }
+        ],
+        [
+          6.493654,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.493754,
+          {
+            "content": " ask"
+          }
+        ],
+        [
+          6.500221,
+          {
+            "content": " him"
+          }
+        ],
+        [
+          6.506934,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          6.514147,
+          {
+            "content": " he"
+          }
+        ],
+        [
+          6.514178,
+          {
+            "content": " knew"
+          }
+        ],
+        [
+          6.520956,
+          {
+            "content": ","
+          }
+        ],
+        [
+          6.52864,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          6.528669,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.53647,
+          {
+            "content": "'m"
+          }
+        ],
+        [
+          6.536496,
+          {
+            "content": " going"
+          }
+        ],
+        [
+          6.536549,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          6.536679,
+          {
+            "content": " find"
+          }
+        ],
+        [
+          6.543554,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          6.54358,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          6.550022,
+          {
+            "content": " my"
+          }
+        ],
+        [
+          6.557638,
+          {
+            "content": " name"
+          }
+        ],
+        [
+          6.557662,
+          {
+            "content": " was"
+          }
+        ],
+        [
+          6.565188,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          6.572624,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          6.572682,
+          {
+            "content": " chose"
+          }
+        ],
+        [
+          6.58012,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          6.590922,
+          {
+            "content": "."
+          }
+        ]
+      ]
+    }
+  ],
+  "wall": 6.591503100004047,
+  "calls": [],
+  "score": null,
+  "words": 1078,
+  "grams": 1074,
+  "unique": 1070
+}

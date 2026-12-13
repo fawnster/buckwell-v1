@@ -1,0 +1,1109 @@
+{
+  "name": "windows_config",
+  "kind": "agent",
+  "turns": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I'll start by reading the platform guide to find the necessary information.",
+        "tool_calls": [
+          {
+            "id": "call_8a8255550c3f4e7096659380",
+            "type": "function",
+            "function": {
+              "name": "read_doc",
+              "arguments": "{\"filename\":\"platforms.md\"}"
+            }
+          }
+        ]
+      },
+      "finish": "tool_calls",
+      "usage": {
+        "prompt_tokens": 274,
+        "completion_tokens": 42,
+        "total_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 274,
+        "prompt_ms": 402.1,
+        "prompt_per_token_ms": 1.468,
+        "prompt_per_second": 681.4,
+        "predicted_n": 42,
+        "predicted_ms": 202.4,
+        "predicted_per_token_ms": 4.819,
+        "predicted_per_second": 207.5,
+        "draft_n": 47,
+        "draft_n_accepted": 29
+      },
+      "wall": 0.6693950000917539,
+      "first_delta": 0.466679,
+      "events": [
+        [
+          0.466679,
+          {
+            "content": "I"
+          }
+        ],
+        [
+          0.474886,
+          {
+            "content": "'ll"
+          }
+        ],
+        [
+          0.486485,
+          {
+            "content": " start"
+          }
+        ],
+        [
+          0.498716,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          0.498753,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          0.498862,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.498903,
+          {
+            "content": " platform"
+          }
+        ],
+        [
+          0.498981,
+          {
+            "content": " guide"
+          }
+        ],
+        [
+          0.512212,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.525253,
+          {
+            "content": " find"
+          }
+        ],
+        [
+          0.525283,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.531759,
+          {
+            "content": " necessary"
+          }
+        ],
+        [
+          0.54046,
+          {
+            "content": " information"
+          }
+        ],
+        [
+          0.540605,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.589727,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_8a8255550c3f4e7096659380",
+                "type": "function",
+                "function": {
+                  "name": "read_doc",
+                  "arguments": ""
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.589767,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "{"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.63341,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\"filename\":"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.633454,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\""
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.633469,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "platform"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.633506,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "s"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.633541,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": ".md"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.669119,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\""
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.669141,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "}"
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Now let me read the building guide to find the architecture ID for Qwen4-35B-A3B.",
+        "tool_calls": [
+          {
+            "id": "call_2f5464eb71424973a0a40a10",
+            "type": "function",
+            "function": {
+              "name": "read_doc",
+              "arguments": "{\"filename\":\"building.md\"}"
+            }
+          }
+        ]
+      },
+      "finish": "tool_calls",
+      "usage": {
+        "prompt_tokens": 648,
+        "completion_tokens": 51,
+        "total_tokens": 699,
+        "prompt_tokens_details": {
+          "cached_tokens": 315
+        }
+      },
+      "timings": {
+        "cache_n": 315,
+        "prompt_n": 333,
+        "prompt_ms": 421.7,
+        "prompt_per_token_ms": 1.266,
+        "prompt_per_second": 789.7,
+        "predicted_n": 51,
+        "predicted_ms": 181.6,
+        "predicted_per_token_ms": 3.561,
+        "predicted_per_second": 280.8,
+        "draft_n": 62,
+        "draft_n_accepted": 37
+      },
+      "wall": 0.64798319991678,
+      "first_delta": 0.465163,
+      "events": [
+        [
+          0.465163,
+          {
+            "content": "Now"
+          }
+        ],
+        [
+          0.472926,
+          {
+            "content": " let"
+          }
+        ],
+        [
+          0.485904,
+          {
+            "content": " me"
+          }
+        ],
+        [
+          0.485924,
+          {
+            "content": " read"
+          }
+        ],
+        [
+          0.485931,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.485937,
+          {
+            "content": " building"
+          }
+        ],
+        [
+          0.497267,
+          {
+            "content": " guide"
+          }
+        ],
+        [
+          0.497297,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.497306,
+          {
+            "content": " find"
+          }
+        ],
+        [
+          0.497339,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.497411,
+          {
+            "content": " architecture"
+          }
+        ],
+        [
+          0.50997,
+          {
+            "content": " ID"
+          }
+        ],
+        [
+          0.509991,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          0.509998,
+          {
+            "content": " Q"
+          }
+        ],
+        [
+          0.510004,
+          {
+            "content": "wen"
+          }
+        ],
+        [
+          0.51001,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          0.527171,
+          {
+            "content": "-"
+          }
+        ],
+        [
+          0.527268,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          0.527274,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          0.527278,
+          {
+            "content": "B"
+          }
+        ],
+        [
+          0.527283,
+          {
+            "content": "-A"
+          }
+        ],
+        [
+          0.527286,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          0.527289,
+          {
+            "content": "B"
+          }
+        ],
+        [
+          0.527293,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.578986,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "id": "call_2f5464eb71424973a0a40a10",
+                "type": "function",
+                "function": {
+                  "name": "read_doc",
+                  "arguments": ""
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.579034,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "{"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.606316,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\"filename\":"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.606354,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\""
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.606367,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "building"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.621589,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": ".md"
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.647033,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\""
+                }
+              }
+            ]
+          }
+        ],
+        [
+          0.647356,
+          {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "}"
+                }
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "The architecture ID for Qwen4-35B-A3B is `qwen4exp`. Here is the CMake configure command from the Windows instructions, with the model list restricted to that architecture:\n\n```bat\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBASALT_MODELS=qwen4exp\n```"
+      },
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1882,
+        "completion_tokens": 84,
+        "total_tokens": 1966,
+        "prompt_tokens_details": {
+          "cached_tokens": 698
+        }
+      },
+      "timings": {
+        "cache_n": 698,
+        "prompt_n": 1184,
+        "prompt_ms": 673.4,
+        "prompt_per_token_ms": 0.569,
+        "prompt_per_second": 1758.2,
+        "predicted_n": 84,
+        "predicted_ms": 236.0,
+        "predicted_per_token_ms": 2.81,
+        "predicted_per_second": 355.9,
+        "draft_n": 83,
+        "draft_n_accepted": 70
+      },
+      "wall": 0.9896318999817595,
+      "first_delta": 0.753192,
+      "events": [
+        [
+          0.753192,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          0.763257,
+          {
+            "content": " architecture"
+          }
+        ],
+        [
+          0.77871,
+          {
+            "content": " ID"
+          }
+        ],
+        [
+          0.778746,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          0.778753,
+          {
+            "content": " Q"
+          }
+        ],
+        [
+          0.77876,
+          {
+            "content": "wen"
+          }
+        ],
+        [
+          0.778774,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          0.793311,
+          {
+            "content": "-"
+          }
+        ],
+        [
+          0.793348,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          0.793356,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          0.79337,
+          {
+            "content": "B"
+          }
+        ],
+        [
+          0.793427,
+          {
+            "content": "-A"
+          }
+        ],
+        [
+          0.793448,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          0.793458,
+          {
+            "content": "B"
+          }
+        ],
+        [
+          0.793495,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          0.809036,
+          {
+            "content": " `"
+          }
+        ],
+        [
+          0.809075,
+          {
+            "content": "q"
+          }
+        ],
+        [
+          0.809087,
+          {
+            "content": "wen"
+          }
+        ],
+        [
+          0.809134,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          0.809157,
+          {
+            "content": "exp"
+          }
+        ],
+        [
+          0.809168,
+          {
+            "content": "`."
+          }
+        ],
+        [
+          0.809203,
+          {
+            "content": " Here"
+          }
+        ],
+        [
+          0.824616,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          0.824666,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.824678,
+          {
+            "content": " C"
+          }
+        ],
+        [
+          0.836776,
+          {
+            "content": "Make"
+          }
+        ],
+        [
+          0.836812,
+          {
+            "content": " configure"
+          }
+        ],
+        [
+          0.836819,
+          {
+            "content": " command"
+          }
+        ],
+        [
+          0.836886,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          0.836941,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.846845,
+          {
+            "content": " Windows"
+          }
+        ],
+        [
+          0.846896,
+          {
+            "content": " instructions"
+          }
+        ],
+        [
+          0.856372,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.856403,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          0.869715,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.869731,
+          {
+            "content": " model"
+          }
+        ],
+        [
+          0.869737,
+          {
+            "content": " list"
+          }
+        ],
+        [
+          0.880677,
+          {
+            "content": " restricted"
+          }
+        ],
+        [
+          0.880822,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.880905,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          0.880945,
+          {
+            "content": " architecture"
+          }
+        ],
+        [
+          0.892541,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          0.892581,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          0.892589,
+          {
+            "content": "```"
+          }
+        ],
+        [
+          0.892599,
+          {
+            "content": "bat"
+          }
+        ],
+        [
+          0.910416,
+          {
+            "content": "\n"
+          }
+        ],
+        [
+          0.910457,
+          {
+            "content": "cm"
+          }
+        ],
+        [
+          0.910465,
+          {
+            "content": "ake"
+          }
+        ],
+        [
+          0.910476,
+          {
+            "content": " -"
+          }
+        ],
+        [
+          0.910486,
+          {
+            "content": "S"
+          }
+        ],
+        [
+          0.910534,
+          {
+            "content": " ."
+          }
+        ],
+        [
+          0.910557,
+          {
+            "content": " -"
+          }
+        ],
+        [
+          0.910564,
+          {
+            "content": "B"
+          }
+        ],
+        [
+          0.940265,
+          {
+            "content": " build"
+          }
+        ],
+        [
+          0.940343,
+          {
+            "content": " -"
+          }
+        ],
+        [
+          0.94038,
+          {
+            "content": "G"
+          }
+        ],
+        [
+          0.940399,
+          {
+            "content": " Ninja"
+          }
+        ],
+        [
+          0.940424,
+          {
+            "content": " -"
+          }
+        ],
+        [
+          0.940446,
+          {
+            "content": "DC"
+          }
+        ],
+        [
+          0.940465,
+          {
+            "content": "MAKE"
+          }
+        ],
+        [
+          0.940477,
+          {
+            "content": "_BUILD"
+          }
+        ],
+        [
+          0.940545,
+          {
+            "content": "_TYPE"
+          }
+        ],
+        [
+          0.940676,
+          {
+            "content": "="
+          }
+        ],
+        [
+          0.940755,
+          {
+            "content": "Release"
+          }
+        ],
+        [
+          0.940818,
+          {
+            "content": " -"
+          }
+        ],
+        [
+          0.940869,
+          {
+            "content": "DB"
+          }
+        ],
+        [
+          0.940917,
+          {
+            "content": "UILD"
+          }
+        ],
+        [
+          0.973611,
+          {
+            "content": "_TEST"
+          }
+        ],
+        [
+          0.973646,
+          {
+            "content": "ING"
+          }
+        ],
+        [
+          0.973656,
+          {
+            "content": "="
+          }
+        ],
+        [
+          0.973725,
+          {
+            "content": "ON"
+          }
+        ],
+        [
+          0.973754,
+          {
+            "content": " -"
+          }
+        ],
+        [
+          0.973761,
+          {
+            "content": "DB"
+          }
+        ],
+        [
+          0.973799,
+          {
+            "content": "AS"
+          }
+        ],
+        [
+          0.973818,
+          {
+            "content": "ALT"
+          }
+        ],
+        [
+          0.973844,
+          {
+            "content": "_MODE"
+          }
+        ],
+        [
+          0.973878,
+          {
+            "content": "LS"
+          }
+        ],
+        [
+          0.973907,
+          {
+            "content": "=q"
+          }
+        ],
+        [
+          0.989188,
+          {
+            "content": "wen"
+          }
+        ],
+        [
+          0.989223,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          0.989239,
+          {
+            "content": "exp"
+          }
+        ],
+        [
+          0.989277,
+          {
+            "content": "\n"
+          }
+        ],
+        [
+          0.989299,
+          {
+            "content": "```"
+          }
+        ]
+      ]
+    }
+  ],
+  "wall": 2.307335100020282,
+  "calls": [
+    {
+      "name": "read_doc",
+      "args": {
+        "filename": "platforms.md"
+      },
+      "result": "## Building on Windows\n\nFrom a Developer command prompt (or after `vcvarsall.bat x64`):\n\n```bat\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBASALT_MODELS=all\ncmake --build build -j\nctest --test-dir build -L cpu -j 8 --output-on-failure\n```\n\nThe executables land in `bin/` whatever the generator is (a Visual Studio generator would otherwise put them in `bin/Release`, away from `data/`).\n\n`-DBASALT_MODELS` is required here as everywhere: `all`, or the ids of the models you want ([building](building.md#building-only-some-models)).\n\nIf tests fail to create fixtures, point `TEMP` and `TMP` into the build tree. CUDA 13.2+ headers need `/Zc:preprocessor`; the CMakeLists\npasses it to nvcc's host compiler.\n\n## Numerics across the two builds\n\nThe CPU expert kernel is compiled by MSVC on Windows and GCC on Linux. On one commit, `expert_parity` and `pool_test` give 0 failures\non both, and the pool output matches the serial run bit for bit.\n\nGreedy tokens can differ across the builds. One build matches itself run to run, so the difference is the host compiler's CPU expert code. Quality of the Windows build has not been run ([quality](precision/quality-suite.md)).\n",
+      "turn": 1
+    },
+    {
+      "name": "read_doc",
+      "args": {
+        "filename": "building.md"
+      },
+      "result": "# Building and testing\n\nThe build commands are in the [README](../README.md). Windows: [platforms](platforms.md).\n\n## What is in the repository\n\n- `src/`, `include/`: the engine (`basalt`, `basalt-bench`, `basalt-probe`, `basalt-vision`).\n- `serve/`: the Python server with the OpenAI and Anthropic API and the stats page.\n- `tools/`: the converter (`tools/convert/convert.py`), the `.basalt` reader (`model_file.py`), the quality suite (`quality_suite/`), the wikitext KLD gate (`ppl_gate.py`), the\n  greedy-identity check and the tokenizer.\n- `tests/`: parity and unit tests. `data/`: expert profiles (`data/profiles`) and benchmark fixtures (`data/bench`).\n\nThe build fetches nothing. The ggml and llama.cpp parts Basalt uses (quantization formats, CPU dot products, MMQ) are in `src/` and\n`include/basalt/ggml/`, under the MIT licence in `THIRD_PARTY_LICENSES`.\n\n`-DWERROR=ON` makes project warnings errors (CI sets it on Linux).\n\n## Building only some models\n\n`-DBASALT_MODELS=<ids>` is a semicolon list of architecture ids, or `all`, which builds every model, including any added later. The option is required: a configure that leaves it out stops and says so. A model left out is not compiled at\nall: its C++ and CUDA sources, its kernels and its tests are skipped, which is most of the build time for DeepSeek.\n\n| Model | Id |\n| --- | --- |\n| Qwen3.8-Flash-Next, Qwen4-35B-A3B | `qwen4exp` |\n| DeepSeek-V4.1-Flash | `deepseek41` |\n| Qwen3.8-27B | `qwen35` |\n| Qwen3.6-35B-A3B | `qwen35moe` |\n| Hy4-flash | `hy4flash` |\n| Inkling 2 Mini | `inkling2` |\n| ERNIE-5.5-Flash | `ernie55` |\n| Gemma 4 | `gemma4` |\n| GLM-5.3-Flash | `glm5next` |\n\n```sh\ncmake -S . -B build -DBASALT_MODELS=qwen4exp                  # Flash-Next and Qwen4-35B-A3B only\ncmake -S . -B build -DBASALT_MODELS=deepseek41                # DeepSeek only\ncmake -S . -B build -DBASALT_MODELS=qwen35                    # the 27B only\ncmake -S . -B build -DBASALT_MODELS=hy4flash                  # Hy4-flash only\ncmake -S . -B build -DBASALT_MODELS=inkling2                  # Inkling 2 Mini only\ncmake -S . -B build -DBASALT_MODELS=ernie55                   # ERNIE-5.5-Flash only\ncmake -S . -B build \"-DBASALT_MODELS=qwen4exp;deepseek41\"     # a list; quote the semicolon\n```\n\nAn unknown id, an empty value or no value stops the configure and names the valid ids. A pack of a model the build left out fails at load with\n`architecture is 'deepseek41', a Basalt model this build left out (built with BASALT_MODELS=qwen4exp); rebuild with cmake\n-DBASALT_MODELS=\"qwen4exp;deepseek41;qwen35\" to load it`. The value is kept in the build folder's cache: to change it, pass the option again (`-DBASALT_MODELS=all` goes back to every\nmodel).\n\n## Tests\n\nConfigure with `-DBUILD_TESTING=ON`, build, and run `ctest --test-dir build`.\n\n- Kernel parity tests need the GPU. `expert_parity` and `pool_test` use a synthetic fixture; `--file experts.bin` checks real blobs.\n- Server tests: `python -m unittest discover -s serve/tests -t .` after `pip install -r requirements-test.txt`.\n- Tokenizer parity: register `tokenizer_parity` with `-DBASALT_TOKENIZER_DIR=<a pack's tokenizer/ directory>`.\n\nA tail over-read is a read past the last byte a tensor owns, and the driver hands out device memory in slabs, so a plain\n`compute-sanitizer --tool memcheck` misses one that lands in a neighbouring allocation's bytes. `tools/run_sanitizer.sh`\nruns a parity test under `--tool memcheck --padding 65536`, which puts a guard band after every allocation, and first\nruns two controls that plant an over-read and must fault: without them a green run proves nothing. The sanitizer returns\nthe target's own exit status, so the gate reads the error count the sanitizer prints as well: a target that trips an\nover-read and still exits 0 is not a pass.\n\n`basalt-bench` reads its prompts from `data/bench` (run from the repository root, or pass `--fixtures DIR`).\n",
+      "turn": 2
+    }
+  ],
+  "score": {
+    "pass": false,
+    "followed_link": true,
+    "configure": false,
+    "paths": true,
+    "generator": true,
+    "release": true,
+    "tests": true,
+    "model": true,
+    "stopped": true,
+    "multistep": true
+  },
+  "words": 40,
+  "grams": 36,
+  "unique": 36
+}

@@ -1,0 +1,82 @@
+{
+  "name": "b6_tpt12",
+  "ov": {
+    "pool_tpt": "12"
+  },
+  "mixed": 398.0,
+  "pass": "5/5",
+  "per": {
+    "code_lib": 456.3,
+    "code_svg": 407.7,
+    "json_struct": 504.9,
+    "math_reason": 350.3,
+    "prose_tech": 216.3
+  },
+  "rows": [
+    {
+      "name": "code_lib",
+      "tg": 1134,
+      "gen": 2.486000100034289,
+      "client_tps": 456.15444664879897,
+      "ok": true,
+      "tps": 456.3,
+      "acc": 85.0,
+      "dl": 6.0,
+      "hit": 93.5,
+      "tg_srv": 1134
+    },
+    {
+      "name": "code_svg",
+      "tg": 2518,
+      "gen": 6.176587300025858,
+      "client_tps": 407.6684870931005,
+      "ok": true,
+      "tps": 407.7,
+      "acc": 77.0,
+      "dl": 4.5,
+      "hit": 94.1,
+      "tg_srv": 2518
+    },
+    {
+      "name": "json_struct",
+      "tg": 1527,
+      "gen": 3.02553220000118,
+      "client_tps": 504.7045937899469,
+      "ok": true,
+      "tps": 504.9,
+      "acc": 86.0,
+      "dl": 5.8,
+      "hit": 94.8,
+      "tg_srv": 1527
+    },
+    {
+      "name": "math_reason",
+      "tg": 435,
+      "gen": 1.2424902999773622,
+      "client_tps": 350.1033368292095,
+      "ok": true,
+      "tps": 350.3,
+      "acc": 83.0,
+      "dl": 4.9,
+      "hit": 90.0,
+      "tg_srv": 435
+    },
+    {
+      "name": "prose_tech",
+      "tg": 559,
+      "gen": 2.584860800066963,
+      "client_tps": 216.25922757059826,
+      "ok": true,
+      "tps": 216.3,
+      "acc": 57.0,
+      "dl": 1.9,
+      "hit": 89.6,
+      "tg_srv": 559
+    }
+  ],
+  "pstates": [
+    "P0",
+    "P2"
+  ],
+  "mem_avg": 11759.0
+}

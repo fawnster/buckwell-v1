@@ -1,0 +1,133 @@
+{
+  "k6_strict": {
+    "tag": "val_k6_strict",
+    "mixed_mean": 473.2,
+    "mixed_pass": 5,
+    "mixed_per": {
+      "code_lib": 580.7,
+      "code_svg": 462.0,
+      "json_struct": 617.4,
+      "math_reason": 457.8,
+      "prose_tech": 248.1
+    },
+    "agents": {
+      "audit_rerun": {
+        "tps": 407.9,
+        "turns": 3,
+        "calls": 2,
+        "pass": true,
+        "score": {
+          "pass": true,
+          "used_log": true,
+          "tokens": true,
+          "rate": true,
+          "gap": true,
+          "direction": true,
+          "brief": true,
+          "stopped": true,
+          "multistep": true
+        }
+      },
+      "windows_config": {
+        "tps": 436.9,
+        "turns": 3,
+        "calls": 2,
+        "pass": false,
+        "score": {
+          "pass": false,
+          "followed_link": true,
+          "configure": false,
+          "paths": true,
+          "generator": true,
+          "release": true,
+          "tests": true,
+          "model": true,
+          "stopped": true,
+          "multistep": true
+        }
+      },
+      "shipping_repair": {
+        "tps": 408.9,
+        "turns": 4,
+        "calls": 3,
+        "pass": false,
+        "score": {
+          "pass": false,
+          "diagnosed": true,
+          "one_setting": true,
+          "tested_current": true,
+          "correct_totals": true,
+          "reported": false,
+          "stopped": true,
+          "multistep": true
+        }
+      }
+    }
+  },
+  "k6_mp400": {
+    "tag": "val_k6_mp400",
+    "mixed_mean": 489.84,
+    "mixed_pass": 4,
+    "mixed_per": {
+      "code_lib": 567.8,
+      "code_svg": 492.9,
+      "json_struct": 633.1,
+      "math_reason": 488.3,
+      "prose_tech": 267.1
+    },
+    "agents": {
+      "audit_rerun": {
+        "tps": 383.7,
+        "turns": 3,
+        "calls": 2,
+        "pass": false,
+        "score": {
+          "pass": false,
+          "used_log": true,
+          "tokens": true,
+          "rate": true,
+          "gap": false,
+          "direction": true,
+          "brief": true,
+          "stopped": true,
+          "multistep": true
+        }
+      },
+      "windows_config": {
+        "tps": 453.0,
+        "turns": 3,
+        "calls": 2,
+        "pass": false,
+        "score": {
+          "pass": false,
+          "followed_link": true,
+          "configure": false,
+          "paths": true,
+          "generator": true,
+          "release": true,
+          "tests": true,
+          "model": true,
+          "stopped": true,
+          "multistep": true
+        }
+      },
+      "shipping_repair": {
+        "tps": 424.0,
+        "turns": 4,
+        "calls": 3,
+        "pass": false,
+        "score": {
+          "pass": false,
+          "diagnosed": true,
+          "one_setting": true,
+          "tested_current": true,
+          "correct_totals": true,
+          "reported": false,
+          "stopped": true,
+          "multistep": true
+        }
+      }
+    }
+  },
+  "k6_strict_prose": 229.48
+}

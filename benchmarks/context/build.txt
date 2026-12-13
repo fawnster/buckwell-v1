@@ -1,0 +1,50 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Sep_01_08:45:21_PDT_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+{
+  "stock": {
+    "source_sha256": "62798183e3cc2b1a34851dcf912d765b414bca9e4f3640cc08ea9825b9e4f9aa",
+    "kernels": {
+      "cluster": {
+        "registers": 55,
+        "static_bytes": 4704,
+        "instruction_bytes": 25344,
+        "sha256": "7403beb90ffdc9f11abdeceeaab0bdfd02faaa1cf819b29f0ea49a2f6ae02b8d"
+      },
+      "wide": {
+        "registers": 64,
+        "static_bytes": 33040,
+        "instruction_bytes": 21120,
+        "sha256": "b75d41d0641345d244fc0d60c76a9aa12b3603cf941b56b1de978fae1c9eacb0"
+      }
+    }
+  },
+  "buckwell": {
+    "source_sha256": "1b407c2641e4a84c88db52efaeb505cbffd8a19f969d118c8b89a0939343722f",
+    "kernels": {
+      "cluster": {
+        "registers": 55,
+        "static_bytes": 4704,
+        "instruction_bytes": 25344,
+        "sha256": "7403beb90ffdc9f11abdeceeaab0bdfd02faaa1cf819b29f0ea49a2f6ae02b8d"
+      },
+      "wide": {
+        "registers": 64,
+        "static_bytes": 33040,
+        "instruction_bytes": 21120,
+        "sha256": "b75d41d0641345d244fc0d60c76a9aa12b3603cf941b56b1de978fae1c9eacb0"
+      }
+    }
+  },
+  "matching_resources_and_machine_code": true
+}
+capacity,max_blocks,cluster_keys_per_block,dynamic_bytes,static_bytes,total_bytes,can_fit_by_bytes,upper16_dynamic_bytes
+524288,131074,16385,65540,4704,70244,True,32770
+753664,188418,23553,94212,4704,98916,True,47106
+773371,193344,24168,96672,4704,101376,True,48336
+773372,193345,24169,96676,4704,101380,False,48338
+786432,196610,24577,98308,4704,103012,False,49154
+1000000,250002,31251,125004,4704,129708,False,62502
+1048576,262146,32769,131076,4704,135780,False,65538

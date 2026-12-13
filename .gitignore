@@ -1,0 +1,22 @@
+*.basalt
+*.exe
+*.dll
+*.pdb
+*.obj
+*.log
+anim_frames*/
+edge_*/
+__pycache__/
+*.pyc
+.DS_Store
+!logs/**/*.log
+
+# Generated Basalt checkout, engine and local Python environment
+/src/
+
+# Keep local captures and reruns out of the release tree.
+/audit-output/
+/qwen4_exact_ref.json
+/models/
+/engine/
+/gargantua_700_final_capture.json

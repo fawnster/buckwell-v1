@@ -1,0 +1,33 @@
+# CMD: C:\qwen4-basalt\engine\basalt-v0.7.0-windows-x64\bin\basalt.exe serve --model C:\qwen4-basalt\models\Qwen4-35B-A3B-NVFP4.basalt --python C:\qwen4-basalt\engine\basalt-v0.7.0-windows-x64\.venv\Scripts\python.exe --alias qwen4-35b-a3b --host 127.0.0.1 --port 8080 --gpu 0 --max-running 1 --max-context 524288 --kv nvfp4 --vram-reserve-mib 384 --ram-reserve-mib 2048 --checkpoint-pool-mib 256 --drafter dflash2 --ple-row-cache 2097152 --adapt-every 2 --adapt-swaps 256 --adapt-decay 0.70 --pool-workers 3 --prefill auto:8192 --prefill-cpu-share 0 --suffix-draft 15 --spec 16 --pool-affinity p-cores --exp pool_spin_us=0
+# CWD: C:\qwen4-basalt\engine\basalt-v0.7.0-windows-x64
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/
+[server] qwen4-35b-a3b  ctx=524288 kv=nvfp4 reserve=384MiB ram-reserve=2048MiB checkpoint-pool=256MiB drafter=dflash2 ple-row-cache=2097152 adapt-every=2 adapt-swaps=256 adapt-decay=0.70 pool=3 prefill=auto:8192 prefill-cpu-share=0 suffix-draft=15 pool-affinity=p-cores exp=pool_spin_us=0 max-running=1 spec=16 temp=1.0 top_p=0.95 top_k=20
+[server] engine log: %USERPROFILE%\.cache\basalt\<cache-id>\engine.log
+[server] warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+[server] planning weight allocation
+[server] auto     ram-experts=15.1GB
+[server] placed   cuda0 9.8GiB 5.4s
+[server] placed   ram 9.8GiB 11.8s
+[server] loaded   19.6GiB 12.7s  cuda0=9.8GiB ram=9.8GiB
+[server] kv       0.1/3.6GiB cuda0 elastic slots=1
+[server] slots    slots 1 × up to 524288 ctx, others queue
+[server] weights  loaded, ctx=524288 images=off
+[server] live | s1 tg=94/160 126.2t/s | total 126t/s
+[server] s1 done  pp=36/0c 0.2s  tg=160 154.2t/s acc=71% dl=4.4  ttft=0.3s  end=length  hit=80.4%  pcie=0.0%
+[server] live | s1 tg=474/1600 284.1t/s | total 284t/s
+[server] s1 done  pp=75/0c 0.3s  tg=786 291.1t/s acc=86% dl=6.4  ttft=0.4s  end=stop  hit=92.6%  pcie=0.0%
+[server] live | s1 tg=72/2600 127.3t/s | total 127t/s
+[server] live | s1 tg=560/2600 218.2t/s | total 218t/s
+[server] live | s1 tg=1109/2600 241.8t/s | total 242t/s
+[server] live | s1 tg=1659/2600 251.5t/s | total 251t/s
+[server] live | s1 tg=2092/2600 243.0t/s | total 243t/s
+[server] s1 done  pp=87/0c 0.4s  tg=2437 235.9t/s acc=77% dl=4.2  ttft=0.5s  end=stop  hit=93.9%  pcie=0.0%
+[server] live | s1 tg=112/2200 190.5t/s | total 190t/s
+[server] live | s1 tg=737/2200 281.4t/s | total 281t/s
+[server] live | s1 tg=1376/2200 296.2t/s | total 296t/s
+[server] s1 done  pp=90/0c 0.4s  tg=1530 293.3t/s acc=88% dl=5.6  ttft=0.4s  end=stop  hit=95.3%  pcie=0.0%
+[server] s1 done  pp=137/0c 0.4s  tg=255 226.2t/s acc=85% dl=5.1  ttft=0.4s  end=stop  hit=88.6%  pcie=0.0%
+[server] live | s1 tg=60/800 93.1t/s | total 93t/s
+[server] live | s1 tg=365/800 137.7t/s | total 138t/s
+[server] s1 done  pp=79/0c 0.3s  tg=600 142.3t/s acc=60% dl=2.0  ttft=0.4s  end=stop  hit=94.2%  pcie=0.0%

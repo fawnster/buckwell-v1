@@ -1,0 +1,21 @@
+{
+  "mean_mixed": 383.2,
+  "all_mixed": [
+    383.3,
+    382.8,
+    383.6
+  ],
+  "mean_per": {
+    "code_lib": 436.6,
+    "code_svg": 396.4,
+    "json_struct": 485.3,
+    "math_reason": 321.3,
+    "prose_tech": 210.3
+  },
+  "mean_mem": 11763.0,
+  "passes": [
+    "5/5",
+    "5/5",
+    "5/5"
+  ]
+}

@@ -1,0 +1,24 @@
+# CMD: C:\qwen4-basalt\engine\basalt-v0.7.0-windows-x64\bin\basalt.exe serve --model C:\qwen4-basalt\models\Qwen4-35B-A3B-NVFP4.basalt --python C:\qwen4-basalt\engine\basalt-v0.7.0-windows-x64\.venv\Scripts\python.exe --alias qwen4-35b-a3b --host 127.0.0.1 --port 8080 --gpu 0 --max-running 1 --max-context 524288 --kv nvfp4 --vram-reserve-mib 384 --ram-reserve-mib 2048 --checkpoint-pool-mib 256 --ple-row-cache 2097152 --adapt-every 2 --adapt-swaps 256 --adapt-decay 0.70 --pool-workers 3 --prefill auto:8192 --prefill-cpu-share 0 --suffix-draft 0 --spec 0 --pool-affinity p-cores --exp pool_spin_us=0
+# CWD: C:\qwen4-basalt\engine\basalt-v0.7.0-windows-x64
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/
+[server] qwen4-35b-a3b  ctx=524288 kv=nvfp4 reserve=384MiB ram-reserve=2048MiB checkpoint-pool=256MiB ple-row-cache=2097152 adapt-every=2 adapt-swaps=256 adapt-decay=0.70 pool=3 prefill=auto:8192 prefill-cpu-share=0 suffix-draft=0 pool-affinity=p-cores exp=pool_spin_us=0 max-running=1 spec=0 temp=1.0 top_p=0.95 top_k=20
+[server] engine log: %USERPROFILE%\.cache\basalt\<cache-id>\engine.log
+[server] warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+[server] planning weight allocation
+[server] auto     ram-experts=14.8GB
+[server] placed   cuda0 10.7GiB 5.8s
+[server] placed   ram 8.9GiB 12.0s
+[server] loaded   19.6GiB 12.8s  cuda0=10.7GiB ram=8.9GiB
+[server] kv       0.1/3.6GiB cuda0 elastic slots=1
+[server] slots    slots 1 × up to 524288 ctx, others queue
+[server] weights  loaded, ctx=524288 images=off
+[server] live | s1 tg=40/160 | total 0t/s
+[server] s1 done  pp=36/0c 0.5s  tg=160 94.4t/s  ttft=0.5s  end=length  hit=87.3%  pcie=0.0%
+[server] live | s1 tg=79/600 112.2t/s | total 112t/s
+[server] live | s1 tg=297/600 109.4t/s | total 109t/s
+[server] live | s1 tg=512/600 108.1t/s | total 108t/s
+[server] s1 done  pp=75/0c 0.2s  tg=600 108.8t/s  ttft=0.3s  end=length  hit=95.2%  pcie=0.0%
+[server] live | s1 tg=171/600 103.3t/s | total 103t/s
+[server] live | s1 tg=400/600 109.0t/s | total 109t/s
+[server] s1 done  pp=79/0c 0.3s  tg=600 111.1t/s  ttft=0.4s  end=length  hit=96.0%  pcie=0.0%

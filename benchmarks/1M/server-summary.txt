@@ -1,0 +1,26 @@
+stock
+[server] s1 done  pp=36/0c 0.0s  tg=3 238.1t/s acc=40% dl=1.5  ttft=0.0s  end=stop
+[server] s1 done  pp=137/0c 0.1s  tg=360 726.0t/s acc=83% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=116/0c 0.0s  tg=428 682.0t/s acc=78% dl=4.7  ttft=0.1s  end=stop
+[server] s1 done  pp=115/0c 0.0s  tg=303 643.6t/s acc=73% dl=4.3  ttft=0.0s  end=stop
+[server] s1 done  pp=115/0c 0.1s  tg=685 658.5t/s acc=75% dl=4.5  ttft=0.1s  end=stop
+[server] s1 done  pp=115/0c 0.1s  tg=451 767.1t/s acc=83% dl=5.3  ttft=0.1s  end=stop
+[server] s1 done  pp=116/0c 0.0s  tg=762 669.7t/s acc=75% dl=4.5  ttft=0.0s  end=stop
+[server] s1 done  pp=116/0c 0.0s  tg=399 704.2t/s acc=80% dl=4.6  ttft=0.0s  end=stop
+[server] s1 done  pp=116/0c 0.0s  tg=591 733.4t/s acc=78% dl=4.8  ttft=0.0s  end=stop
+[server] s1 done  pp=115/0c 0.0s  tg=567 746.2t/s acc=82% dl=4.9  ttft=0.0s  end=stop
+[server] s1 done  pp=1000000/0c 330.9s 3022t/s  tg=556 153.2t/s acc=53% dl=1.6  ttft=331.5s  end=stop
+[server] s1 done  pp=1000000/0c 319.0s 3135t/s  tg=561 141.7t/s acc=61% dl=1.8  ttft=319.1s  end=stop
+fast
+[server] s1 done  pp=36/0c 0.0s  tg=3 223.9t/s acc=50% dl=1.5  ttft=0.1s  end=stop
+[server] s1 done  pp=137/0c 0.1s  tg=380 770.6t/s acc=88% dl=5.5  ttft=0.1s  end=stop
+[server] s1 done  pp=116/0c 0.2s  tg=357 451.7t/s acc=90% dl=5.6  ttft=0.2s  end=stop
+[server] s1 done  pp=115/0c 0.1s  tg=320 882.5t/s acc=83% dl=5.3  ttft=0.1s  end=stop
+[server] s1 done  pp=115/0c 0.1s  tg=784 693.5t/s acc=80% dl=4.8  ttft=0.1s  end=stop
+[server] s1 done  pp=115/0c 0.1s  tg=617 894.5t/s acc=83% dl=4.9  ttft=0.1s  end=stop
+[server] s1 done  pp=116/0c 0.1s  tg=352 981.6t/s acc=87% dl=5.1  ttft=0.1s  end=stop
+[server] s1 done  pp=116/0c 0.1s  tg=286 1026.9t/s acc=87% dl=5.7  ttft=0.1s  end=stop
+[server] s1 done  pp=116/0c 0.1s  tg=473 834.7t/s acc=75% dl=4.5  ttft=0.1s  end=stop
+[server] s1 done  pp=115/0c 0.1s  tg=323 923.9t/s acc=87% dl=5.0  ttft=0.1s  end=stop
+[server] s1 done  pp=1000000/0c 335.0s 2985t/s  tg=808 200.9t/s acc=60% dl=1.8  ttft=335.5s  end=stop
+[server] s1 done  pp=1000000/0c 319.3s 3131t/s  tg=457 233.6t/s acc=71% dl=2.1  ttft=319.6s  end=stop

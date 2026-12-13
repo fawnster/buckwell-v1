@@ -1,0 +1,367 @@
+basalt: system: Windows, CUDA driver 13.3 / runtime 13.3
+basalt: gpus: RTX 5070 Ti Laptop GPU (nvidia-smi 0)
+basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot
+basalt generate: PCIe probe: 24.5 GB/s host->device (best of 24.5 24.5 24.5 24.4) -> pcie_frac 0.55 (default 0.55)
+basalt generate: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt load: planning
+basalt generate: C:\qwen4-basalt\models\Qwen4-35B-A3B-NVFP4.basalt experts (largest blob 1.77 MB), token embedding Q8_0 in mapped host memory (515 MiB, 0.1 s), its first 8192 rows in VRAM (17.0 MiB)
+basalt generate: profile C:\qwen4-basalt\src/data/profiles/qwen4exp-40x256.prof: 10240 ranked pairs, built for 10240 slots
+basalt generate: 124 MiB of weights from C:\qwen4-basalt\models\Qwen4-35B-A3B-NVFP4.basalt laid out in 0.2 s (252 tensors skipped: served from the source tensors)
+basalt generate: 0 native projection matrices, 0.00 MiB of weights, in 0.0 s
+basalt generate: dense_i8: 766 MiB of int8 projections
+basalt generate: the SSD is kept awake while rows are read: one page of the table after 40 ms without a read, until 60 s after the last request 
+basalt generate: PLE on, table 160003584 rows of C:\qwen4-basalt\models\Qwen4-35B-A3B-NVFP4.basalt
+basalt generate: slots: slot 0 on CUDA0 is the solo session (0.07 GiB)
+basalt generate: slots: 1 slot sessions on CUDA0 (0.00 GiB in all); 10.31 GiB free
+basalt load: kv slot cuda0 95546880 8192 120712704
+basalt generate: 1 slots: 0.06 GiB of KV cache and state per slot (8192 tokens), 0.06 GiB in all; the slots beyond the solo one take 0.00 GiB of VRAM on CUDA0 that the expert cache would otherwise hold
+basalt generate: native head: int8 rows, 509552640 bytes, in 0.0 s
+basalt generate: GPU 0: NVIDIA GeForce RTX 5070 Ti Laptop GPU, compute capability 12.0
+basalt generate: experts via mmap (--mmap-experts)
+basalt generate: expert cache auto: 9.47 GiB free, 384 MiB reserved (+0 MiB for the draft head, +158 MiB for what loads after) -> 5421 slots
+basalt generate: elastic KV: 4096 cells backed per session, the other 0.02 GiB of KV are the expert cache's last 15 slots until a request needs them
+basalt generate: expert cache 5421 slots, 8.93 GiB of VRAM; policy is
+basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality).
+                 PROFILE, ranked by routing frequency, no eviction.
+basalt generate: pre-filled 5421 of 5421 slots from the profile (9592 MB, read in the start's pass; slot 0 verified after it)
+basalt generate: R4 hit path ON - resident experts are computed on the GPU
+basalt generate: session is up (engine 0.7.0)
+basalt generate: token graph hit path: 5421 resident experts, decided on the device
+basalt: expert pool: 6 workers + host bound to 14 L3-backed cores (excluding 2 LP-E cores)
+basalt generate: hybrid CPU detected (6 P-cores / 6 threads, 10 E-cores), pool workers: 6, affinity: p-cores
+basalt generate: 6 expert-pool workers + the host thread
+basalt: FileExpertSource: allocating 11.54 GiB page-locked cache complement
+basalt: FileExpertSource: 1024 free places for the adaptive swaps (1 blob sizes, 1732 MiB)
+basalt load: total 19312762368
+basalt load: weights 0 19312762368
+basalt load: share cuda0 0 10245255376
+basalt load: share ram 0 9067506992
+basalt load: stages cuda0 ram
+basalt load: into cuda0
+basalt load: weights 204678656 19312762368
+basalt load: share cuda0 3352064 10245255376
+basalt load: weights 399259904 19312762368
+basalt load: share cuda0 46938368 10245255376
+basalt load: weights 592795648 19312762368
+basalt load: share cuda0 52451328 10245255376
+basalt load: weights 801093120 19312762368
+basalt load: share cuda0 260748800 10245255376
+basalt load: weights 1002419712 19312762368
+basalt load: share cuda0 462075392 10245255376
+basalt load: weights 1196744224 19312762368
+basalt load: share cuda0 656399904 10245255376
+basalt load: weights 1391387904 19312762368
+basalt load: share cuda0 851043584 10245255376
+basalt load: weights 1586031584 19312762368
+basalt load: share cuda0 1045687264 10245255376
+basalt load: weights 1780675264 19312762368
+basalt load: share cuda0 1240330944 10245255376
+basalt load: weights 1975318944 19312762368
+basalt load: share cuda0 1434974624 10245255376
+basalt load: weights 2169962624 19312762368
+basalt load: share cuda0 1629618304 10245255376
+basalt load: weights 2364606304 19312762368
+basalt load: share cuda0 1824261984 10245255376
+basalt load: weights 2559249984 19312762368
+basalt load: share cuda0 2018905664 10245255376
+basalt load: weights 2753893664 19312762368
+basalt load: share cuda0 2213549344 10245255376
+basalt load: weights 2948537344 19312762368
+basalt load: share cuda0 2408193024 10245255376
+basalt load: weights 3143181024 19312762368
+basalt load: share cuda0 2602836704 10245255376
+basalt load: weights 3337824704 19312762368
+basalt load: share cuda0 2797480384 10245255376
+basalt load: weights 3532468384 19312762368
+basalt load: share cuda0 2992124064 10245255376
+basalt load: weights 3727112064 19312762368
+basalt load: share cuda0 3186767744 10245255376
+basalt load: weights 3921755744 19312762368
+basalt load: share cuda0 3381411424 10245255376
+basalt load: weights 4116399424 19312762368
+basalt load: share cuda0 3576055104 10245255376
+basalt load: weights 4311043104 19312762368
+basalt load: share cuda0 3770698784 10245255376
+basalt load: weights 4505686784 19312762368
+basalt load: share cuda0 3965342464 10245255376
+basalt load: weights 4700330464 19312762368
+basalt load: share cuda0 4159986144 10245255376
+basalt load: weights 4894974144 19312762368
+basalt load: share cuda0 4354629824 10245255376
+basalt load: weights 5089617824 19312762368
+basalt load: share cuda0 4549273504 10245255376
+basalt load: weights 5284261504 19312762368
+basalt load: share cuda0 4743917184 10245255376
+basalt load: weights 5478905184 19312762368
+basalt load: share cuda0 4938560864 10245255376
+basalt load: weights 5673548864 19312762368
+basalt load: share cuda0 5133204544 10245255376
+basalt load: weights 5868192544 19312762368
+basalt load: share cuda0 5327848224 10245255376
+basalt load: weights 6062836224 19312762368
+basalt load: share cuda0 5522491904 10245255376
+basalt load: weights 6257479904 19312762368
+basalt load: share cuda0 5717135584 10245255376
+basalt load: weights 6452123584 19312762368
+basalt load: share cuda0 5911779264 10245255376
+basalt load: weights 6646767264 19312762368
+basalt load: share cuda0 6106422944 10245255376
+basalt load: weights 6841410944 19312762368
+basalt load: share cuda0 6301066624 10245255376
+basalt load: weights 7036054624 19312762368
+basalt load: share cuda0 6495710304 10245255376
+basalt load: weights 7230698304 19312762368
+basalt load: share cuda0 6690353984 10245255376
+basalt load: weights 7425341984 19312762368
+basalt load: share cuda0 6884997664 10245255376
+basalt load: weights 7619985664 19312762368
+basalt load: share cuda0 7079641344 10245255376
+basalt load: weights 7814629344 19312762368
+basalt load: share cuda0 7274285024 10245255376
+basalt load: weights 8009273024 19312762368
+basalt load: share cuda0 7468928704 10245255376
+basalt load: weights 8203916704 19312762368
+basalt load: share cuda0 7663572384 10245255376
+basalt load: weights 8398560384 19312762368
+basalt load: share cuda0 7858216064 10245255376
+basalt load: weights 8593204064 19312762368
+basalt load: share cuda0 8052859744 10245255376
+basalt load: weights 8787847744 19312762368
+basalt load: share cuda0 8247503424 10245255376
+basalt load: weights 8982491424 19312762368
+basalt load: share cuda0 8442147104 10245255376
+basalt load: weights 9177135104 19312762368
+basalt load: share cuda0 8636790784 10245255376
+basalt load: weights 9371778784 19312762368
+basalt load: share cuda0 8831434464 10245255376
+basalt load: weights 9566422464 19312762368
+basalt load: share cuda0 9026078144 10245255376
+basalt load: weights 9761066144 19312762368
+basalt load: share cuda0 9220721824 10245255376
+basalt load: weights 9955709824 19312762368
+basalt load: share cuda0 9415365504 10245255376
+basalt load: weights 10150353504 19312762368
+basalt load: share cuda0 9610009184 10245255376
+basalt load: weights 10344997184 19312762368
+basalt load: share cuda0 9804652864 10245255376
+basalt load: weights 10539640864 19312762368
+basalt load: share cuda0 9999296544 10245255376
+basalt load: weights 10734284544 19312762368
+basalt load: share cuda0 10193940224 10245255376
+basalt load: share cuda0 10245255376 10245255376
+basalt load: into ram
+basalt loader: the cards' share is read (9.54 GiB in 5.2 s); RAM next
+basalt load: weights 10928928224 19312762368
+basalt load: share ram 683672848 9067506992
+basalt load: weights 11123571904 19312762368
+basalt load: share ram 878316528 9067506992
+basalt load: weights 11318215584 19312762368
+basalt load: share ram 1072960208 9067506992
+basalt load: weights 11512859264 19312762368
+basalt load: share ram 1267603888 9067506992
+basalt load: weights 11707502944 19312762368
+basalt load: share ram 1462247568 9067506992
+basalt load: weights 11902146624 19312762368
+basalt load: share ram 1656891248 9067506992
+basalt load: weights 12096790304 19312762368
+basalt load: share ram 1851534928 9067506992
+basalt load: weights 12291433984 19312762368
+basalt load: share ram 2046178608 9067506992
+basalt load: weights 12486077664 19312762368
+basalt load: share ram 2240822288 9067506992
+basalt load: weights 12680721344 19312762368
+basalt load: share ram 2435465968 9067506992
+basalt load: weights 12875365024 19312762368
+basalt load: share ram 2630109648 9067506992
+basalt load: weights 13070008704 19312762368
+basalt load: share ram 2824753328 9067506992
+basalt load: weights 13264652384 19312762368
+basalt load: share ram 3019397008 9067506992
+basalt load: weights 13459296064 19312762368
+basalt load: share ram 3214040688 9067506992
+basalt load: weights 13653939744 19312762368
+basalt load: share ram 3408684368 9067506992
+basalt load: weights 13848583424 19312762368
+basalt load: share ram 3603328048 9067506992
+basalt load: weights 14043227104 19312762368
+basalt load: share ram 3797971728 9067506992
+basalt load: weights 14237870784 19312762368
+basalt load: share ram 3992615408 9067506992
+basalt load: weights 14432514464 19312762368
+basalt load: share ram 4187259088 9067506992
+basalt load: weights 14627158144 19312762368
+basalt load: share ram 4381902768 9067506992
+basalt load: weights 14821801824 19312762368
+basalt load: share ram 4576546448 9067506992
+basalt load: weights 15016445504 19312762368
+basalt load: share ram 4771190128 9067506992
+basalt load: weights 15211089184 19312762368
+basalt load: share ram 4965833808 9067506992
+basalt load: weights 15405732864 19312762368
+basalt load: share ram 5160477488 9067506992
+basalt load: weights 15600376544 19312762368
+basalt load: share ram 5355121168 9067506992
+basalt load: weights 15795020224 19312762368
+basalt load: share ram 5549764848 9067506992
+basalt load: weights 15989663904 19312762368
+basalt load: share ram 5744408528 9067506992
+basalt load: weights 16184307584 19312762368
+basalt load: share ram 5939052208 9067506992
+basalt load: weights 16378951264 19312762368
+basalt load: share ram 6133695888 9067506992
+basalt load: weights 16573594944 19312762368
+basalt load: share ram 6328339568 9067506992
+basalt load: weights 16768238624 19312762368
+basalt load: share ram 6522983248 9067506992
+basalt load: weights 16962882304 19312762368
+basalt load: share ram 6717626928 9067506992
+basalt load: weights 17157525984 19312762368
+basalt load: share ram 6912270608 9067506992
+basalt load: weights 17352169664 19312762368
+basalt load: share ram 7106914288 9067506992
+basalt load: weights 17546813344 19312762368
+basalt load: share ram 7301557968 9067506992
+basalt load: weights 17741457024 19312762368
+basalt load: share ram 7496201648 9067506992
+basalt load: weights 17936100704 19312762368
+basalt load: share ram 7690845328 9067506992
+basalt load: weights 18130744384 19312762368
+basalt load: share ram 7885489008 9067506992
+basalt load: weights 18325388064 19312762368
+basalt load: share ram 8080132688 9067506992
+basalt load: weights 18520031744 19312762368
+basalt load: share ram 8274776368 9067506992
+basalt load: weights 18714675424 19312762368
+basalt load: share ram 8469420048 9067506992
+basalt load: weights 18909319104 19312762368
+basalt load: share ram 8664063728 9067506992
+basalt load: weights 19103962784 19312762368
+basalt load: share ram 8858707408 9067506992
+basalt load: weights 19298606464 19312762368
+basalt load: share ram 9053351088 9067506992
+basalt load: share ram 9067506992 9067506992
+basalt: FileExpertSource: cache complement: allocation 3.2 s, registration 0.0 s, 10.55 GB read in the start's pass (unbuffered)
+basalt: FileExpertSource: mapped pinned cache complement ready: resident 11.54 GiB, pinned 11.54 GiB in 13 s; CUDA-pinned through host VMM
+basalt: FileExpertSource: 1141 of the prompt path's 1141 lendable slots keep their experts in RAM too
+basalt generate: resident RAM mode: 11.54 GiB of experts in RAM (page-locked), 5421 in the GPU cache; adaptive swaps exchange them with the GPU cache (no file reads)
+basalt generate: prompt path lends at most 85% of the cache (58% of the expert bytes pinned)
+basalt serve: prompt chunk auto: 8192 tokens, a 256-slot ring
+basalt serve: the prompt path borrows 1126 CUDA0 cache slots (1.86 GiB)
+basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card
+basalt verify: side branches at stream priority -5
+basalt verify: the MoE tail planned on the device
+basalt verify: the CPU pool warms its likeliest next-layer expert between doorbells
+basalt verify: router_fp8: 40 layers quantized to FP8 E4M3 (20.1 MiB)
+basalt verify: window up to 16 tokens, 153.1 MiB of device buffers
+basalt dflash2: draft head over 16384 listed tokens and 1024 context rows
+basalt dflash2: compact per-64 Q4 VRAM draft head: 17408 rows (18.1 MiB)
+basalt dflash2: VRAM selector hot cache: 16384 base rows (16.9 MiB, zero PCIe)
+basalt generate: experts live in VRAM 8.9 GiB (53%), peer GPU 0.0 GiB (0%), RAM 7.9 GiB (47%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all
+basalt serve: RAM 7.68 GiB free
+basalt serve: elastic KV: about 8192 cells fit in the 1 session (8192 at full context) before the expert cache reaches the 336 slots a prompt chunk needs
+basalt load: weights 19312762368 19312762368
+basalt serve: batch window graphs: +96 MiB, the expert cache 5421 -> 5364 slots, in 7.6 ms
+basalt ple: warning: device gather off: the table (IQ4_NL, read from the SSD) has no device decode
+basalt hc: nvfp4_fused_64: sms=46 blks_per_sm=3/2 up_tma=1 pf_w2=1 pf_up=2 active=1/1
+basalt verify: captured the 1-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 2-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 3-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 4-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 5-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 6-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 7-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt verify: captured the 8-token window (upload no error, sync no error), 339 programmatic dependent launches
+basalt: i8 gemm: CUDA0 (L2 36 MB) raster tokens fastest
+basalt verify: captured the 9-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 10-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 11-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 12-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 13-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 14-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 15-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt verify: captured the 16-token window (upload no error, sync no error), 317 programmatic dependent launches
+basalt serve: 282 MiB of VRAM free with everything loaded
+basalt serve: checkpoint pool: 3 checkpoints of 63.1 MiB and one for a save, 252 MiB page-locked
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.0 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 20 ms (98.9 tok/s), 4096 generated in 18966 ms (216.0 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 52.4% (686751 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 18 ms (108.4 tok/s), 4096 generated in 17062 ms (240.1 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 60.0% (783806 hits / 1306112 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (106.8 tok/s), 4096 generated in 16622 ms (246.4 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 63.2% (827826 hits / 1310080 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 22 ms (92.8 tok/s), 4096 generated in 16073 ms (254.8 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 67.1% (877134 hits / 1307776 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (105.7 tok/s), 4096 generated in 16640 ms (246.2 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 61.2% (802198 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 20 ms (100.6 tok/s), 4096 generated in 15486 ms (264.5 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 66.1% (862843 hits / 1305472 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 21 ms (94.0 tok/s), 4096 generated in 18027 ms (227.2 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 61.8% (809836 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 17 ms (117.8 tok/s), 4096 generated in 17431 ms (235.0 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 61.0% (799385 hits / 1310336 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 20 ms (101.4 tok/s), 4096 generated in 17728 ms (231.0 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 59.7% (782548 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (106.2 tok/s), 4096 generated in 20741 ms (197.5 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 53.0% (694512 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 17 ms (118.0 tok/s), 4096 generated in 20257 ms (202.2 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 54.5% (714689 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 17 ms (118.6 tok/s), 4096 generated in 20577 ms (199.1 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 52.9% (693796 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (104.6 tok/s), 4096 generated in 20167 ms (203.1 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 52.7% (691129 hits / 1310464 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (106.9 tok/s), 4096 generated in 17184 ms (238.4 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 62.5% (818819 hits / 1310592 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 20 ms (101.3 tok/s), 4096 generated in 16568 ms (247.2 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 66.5% (871997 hits / 1310592 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 20 ms (101.6 tok/s), 4096 generated in 15294 ms (267.8 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 69.9% (916113 hits / 1310592 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 18 ms (110.5 tok/s), 4096 generated in 16932 ms (241.9 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 60.9% (798262 hits / 1310592 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 16 ms (125.3 tok/s), 4096 generated in 17609 ms (232.6 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 62.2% (815227 hits / 1310592 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 18 ms (109.9 tok/s), 4096 generated in 18380 ms (222.9 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 60.6% (794192 hits / 1310720 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (103.6 tok/s), 4096 generated in 17069 ms (240.0 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 62.9% (823386 hits / 1310080 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 18 ms (112.9 tok/s), 4096 generated in 16697 ms (245.3 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 62.6% (820549 hits / 1310464 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.9 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (106.1 tok/s), 4096 generated in 16352 ms (250.5 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 64.8% (849668 hits / 1310464 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 17 ms (117.6 tok/s), 4096 generated in 16628 ms (246.3 tok/s), drafts accepted 3840 of 3840, 1 checkpoints
+basalt serve: decode expert cache hit rate: 64.4% (844526 hits / 1310464 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.8 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 16 ms (121.5 tok/s), 4096 generated in 19721 ms (207.7 tok/s), drafts accepted 3584 of 3584, 1 checkpoints
+basalt serve: decode expert cache hit rate: 65.3% (854029 hits / 1308032 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.7 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (106.7 tok/s), 4096 generated in 19451 ms (210.6 tok/s), drafts accepted 3584 of 3584, 1 checkpoints
+basalt serve: decode expert cache hit rate: 65.4% (855071 hits / 1306944 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.6 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 21 ms (94.9 tok/s), 2048 generated in 11863 ms (172.6 tok/s), drafts accepted 1536 of 1536, 1 checkpoints
+basalt serve: decode expert cache hit rate: 63.8% (413506 hits / 647680 lookups)
+basalt serve: elastic KV: 4368 -> 4368 cells backed, the expert cache 5364 -> 5364 slots, in 0.5 ms
+basalt serve: prompt 2 tokens = 0 reused + 2 read in 19 ms (107.6 tok/s), 512 generated in 5447 ms (94.0 tok/s), drafts accepted 0 of 0, 1 checkpoints
+basalt serve: decode expert cache hit rate: 63.7% (93947 hits / 147416 lookups)
+[w8v_audit] total=104987 mismatches=0 fallbacks=7422 max_mm_margin_thr=0.0000 max_mm_gap12=0.0000

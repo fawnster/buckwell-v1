@@ -1,0 +1,536 @@
+{
+  "stock": {
+    "sustained_mean": 237.7,
+    "sustained_median": 237.7,
+    "sustained_runs": [
+      238.4,
+      237.72,
+      237.0
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11203.3,
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 292.1,
+        "median": 291.4,
+        "runs": [
+          293.8,
+          291.1,
+          291.4
+        ]
+      },
+      "code_svg": {
+        "mean": 234.4,
+        "median": 235.3,
+        "runs": [
+          235.3,
+          235.9,
+          232.1
+        ]
+      },
+      "json_struct": {
+        "mean": 294.9,
+        "median": 294.9,
+        "runs": [
+          294.9,
+          293.3,
+          296.6
+        ]
+      },
+      "math_reason": {
+        "mean": 228.6,
+        "median": 228.4,
+        "runs": [
+          228.4,
+          226.2,
+          231.3
+        ]
+      },
+      "prose_tech": {
+        "mean": 142.8,
+        "median": 142.7,
+        "runs": [
+          143.3,
+          142.3,
+          142.7
+        ]
+      }
+    }
+  },
+  "default_full8": {
+    "sustained_mean": 381.8,
+    "sustained_median": 381.0,
+    "sustained_runs": [
+      385.12,
+      380.99,
+      379.43
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11855.7,
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 432.7,
+        "median": 432.1,
+        "runs": [
+          442.4,
+          432.1,
+          423.6
+        ]
+      },
+      "code_svg": {
+        "mean": 394.8,
+        "median": 393.6,
+        "runs": [
+          399.0,
+          393.6,
+          391.7
+        ]
+      },
+      "json_struct": {
+        "mean": 488.8,
+        "median": 488.8,
+        "runs": [
+          488.8,
+          488.4,
+          489.3
+        ]
+      },
+      "math_reason": {
+        "mean": 322.3,
+        "median": 322.3,
+        "runs": [
+          322.3,
+          321.3,
+          323.4
+        ]
+      },
+      "prose_tech": {
+        "mean": 207.6,
+        "median": 207.2,
+        "runs": [
+          208.5,
+          207.0,
+          207.2
+        ]
+      }
+    }
+  },
+  "a_dense_quant0": {
+    "sustained_mean": 293.8,
+    "sustained_median": 294.5,
+    "sustained_runs": [
+      294.54,
+      294.59,
+      292.4
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11661.6,
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 374.1,
+        "median": 374.5,
+        "runs": [
+          378.3,
+          374.5,
+          369.4
+        ]
+      },
+      "code_svg": {
+        "mean": 273.8,
+        "median": 274.4,
+        "runs": [
+          274.4,
+          274.5,
+          272.6
+        ]
+      },
+      "json_struct": {
+        "mean": 375.7,
+        "median": 375.4,
+        "runs": [
+          375.4,
+          377.3,
+          374.5
+        ]
+      },
+      "math_reason": {
+        "mean": 287.9,
+        "median": 285.9,
+        "runs": [
+          285.9,
+          293.4,
+          284.4
+        ]
+      },
+      "prose_tech": {
+        "mean": 176.2,
+        "median": 176.1,
+        "runs": [
+          176.7,
+          175.7,
+          176.1
+        ]
+      }
+    }
+  },
+  "b_w8v_1bit0": {
+    "sustained_mean": 367.2,
+    "sustained_median": 366.8,
+    "sustained_runs": [
+      369.1,
+      365.63,
+      366.81
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11573.9,
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 422.9,
+        "median": 422.8,
+        "runs": [
+          422.8,
+          426.3,
+          419.6
+        ]
+      },
+      "code_svg": {
+        "mean": 375.0,
+        "median": 374.6,
+        "runs": [
+          376.5,
+          374.6,
+          373.9
+        ]
+      },
+      "json_struct": {
+        "mean": 464.1,
+        "median": 462.4,
+        "runs": [
+          467.6,
+          462.2,
+          462.4
+        ]
+      },
+      "math_reason": {
+        "mean": 321.7,
+        "median": 318.8,
+        "runs": [
+          327.5,
+          318.8,
+          318.7
+        ]
+      },
+      "prose_tech": {
+        "mean": 203.0,
+        "median": 204.1,
+        "runs": [
+          204.1,
+          198.9,
+          205.9
+        ]
+      }
+    }
+  },
+  "b2_w8a8_vhead0": {
+    "sustained_mean": 352.1,
+    "sustained_median": 351.5,
+    "sustained_runs": [
+      351.48,
+      351.4,
+      353.34
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11645.1,
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 407.1,
+        "median": 406.9,
+        "runs": [
+          406.0,
+          406.9,
+          408.3
+        ]
+      },
+      "code_svg": {
+        "mean": 359.2,
+        "median": 360.5,
+        "runs": [
+          360.5,
+          355.4,
+          361.6
+        ]
+      },
+      "json_struct": {
+        "mean": 431.7,
+        "median": 432.6,
+        "runs": [
+          427.7,
+          434.9,
+          432.6
+        ]
+      },
+      "math_reason": {
+        "mean": 294.1,
+        "median": 294.1,
+        "runs": [
+          294.1,
+          295.3,
+          292.9
+        ]
+      },
+      "prose_tech": {
+        "mean": 194.3,
+        "median": 194.3,
+        "runs": [
+          193.4,
+          195.1,
+          194.3
+        ]
+      }
+    }
+  },
+  "c_w8v_k48_d40": {
+    "sustained_mean": 384.1,
+    "sustained_median": 384.0,
+    "sustained_runs": [
+      383.45,
+      384.76,
+      384.04
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11804.3,
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 437.1,
+        "median": 434.0,
+        "runs": [
+          433.6,
+          443.8,
+          434.0
+        ]
+      },
+      "code_svg": {
+        "mean": 395.4,
+        "median": 395.3,
+        "runs": [
+          395.3,
+          395.0,
+          395.8
+        ]
+      },
+      "json_struct": {
+        "mean": 487.1,
+        "median": 487.2,
+        "runs": [
+          487.3,
+          486.9,
+          487.2
+        ]
+      },
+      "math_reason": {
+        "mean": 330.5,
+        "median": 330.6,
+        "runs": [
+          330.7,
+          330.3,
+          330.6
+        ]
+      },
+      "prose_tech": {
+        "mean": 210.3,
+        "median": 210.1,
+        "runs": [
+          209.8,
+          210.1,
+          211.0
+        ]
+      }
+    }
+  },
+  "d_tc0_rm32_0": {
+    "sustained_mean": 364.9,
+    "sustained_median": 365.0,
+    "sustained_runs": [
+      366.88,
+      364.96,
+      362.95
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11764.4,
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 425.0,
+        "median": 425.4,
+        "runs": [
+          426.7,
+          422.9,
+          425.4
+        ]
+      },
+      "code_svg": {
+        "mean": 362.0,
+        "median": 363.8,
+        "runs": [
+          363.8,
+          364.1,
+          358.0
+        ]
+      },
+      "json_struct": {
+        "mean": 463.5,
+        "median": 464.7,
+        "runs": [
+          464.7,
+          458.9,
+          466.9
+        ]
+      },
+      "math_reason": {
+        "mean": 324.3,
+        "median": 326.1,
+        "runs": [
+          326.9,
+          319.8,
+          326.1
+        ]
+      },
+      "prose_tech": {
+        "mean": 211.9,
+        "median": 213.1,
+        "runs": [
+          213.9,
+          213.1,
+          208.6
+        ]
+      }
+    }
+  },
+  "e_all_off": {
+    "sustained_mean": 270.3,
+    "sustained_median": 267.4,
+    "sustained_runs": [
+      277.3,
+      266.36,
+      267.35
+    ],
+    "passes": [
+      5,
+      5,
+      5
+    ],
+    "mem_avg_mhz": 11739.9,
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "categories": {
+      "code_lib": {
+        "mean": 329.7,
+        "median": 324.8,
+        "runs": [
+          343.7,
+          320.6,
+          324.8
+        ]
+      },
+      "code_svg": {
+        "mean": 268.2,
+        "median": 264.6,
+        "runs": [
+          276.0,
+          264.1,
+          264.6
+        ]
+      },
+      "json_struct": {
+        "mean": 331.1,
+        "median": 329.3,
+        "runs": [
+          334.7,
+          329.2,
+          329.3
+        ]
+      },
+      "math_reason": {
+        "mean": 248.0,
+        "median": 243.5,
+        "runs": [
+          265.5,
+          234.9,
+          243.5
+        ]
+      },
+      "prose_tech": {
+        "mean": 157.4,
+        "median": 156.6,
+        "runs": [
+          159.6,
+          156.6,
+          156.1
+        ]
+      }
+    }
+  }
+}

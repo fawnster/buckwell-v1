@@ -1,0 +1,5 @@
+total=104987
+mismatches=0
+fallbacks=40750
+max_mm_margin_thr=0.000000
+max_mm_gap12=0.000000

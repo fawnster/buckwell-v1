@@ -1,0 +1,7118 @@
+{
+  "name": "explanation",
+  "kind": "prose",
+  "turns": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "**The Road to Nowhere (But Mostly Traffic)**\n\nOn a Tuesday morning in late September, Dana Okafor pulls out of her driveway in Evanston, Illinois, at 7:12 a.m. She has a 28-minute commute to her office in downtown Chicago, give or take a few minutes, and her navigation app has promised her 31 minutes today. She trusts the number the way most people trust a weather forecast: enough to choose a jacket, not enough to bet on. What the app does not tell her is that the number is a guess built on a model that, by design, cannot account for the single most disruptive force in her morning drive—other people using the same app.\n\nThis is not a bug. It is a paradox baked into the mathematics of navigation itself, and understanding it reveals something surprising about how maps work, why traffic predictions fail, and what cities might do about it.\n\nStart with the map itself, because the map is the easy part. A digital road network is, at its core, a graph: a collection of nodes (intersections, ramps, road endpoints) connected by edges (the road segments between them). Each edge carries attributes—length, speed limit, number of lanes, whether it is one-way. These attributes are gathered from municipal records, satellite imagery, and periodic field surveys. A city like Chicago maintains a geographic information system with millions of such segments, each one measured to within a few meters. The geometry is accurate. The topology is accurate. If you printed every road in Cook County on a single sheet, the lines would match the pavement.\n\nThe problem is not the map. The problem is the number the app puts on top of the map, and that number depends on a concept called traffic speed estimation. Navigation apps like Google Maps, Waze, and Apple Maps calculate travel time by dividing the length of each road segment by an estimated speed. Those estimated speeds come from aggregated historical data: the app knows that on a Tuesday between 7 and 8 a.m., Sheridan Road between Chicago Avenue and Central Street typically moves at 22 miles per hour, not the posted 35. It layers live data on top—cars reporting their current speed via GPS, incidents reported by other users, construction schedules. The result is a prediction that feels precise, often accurate to within a minute or two.\n\nBut here is where the paradox begins.\n\nImagine a simplified version of Dana's route: three segments, each one mile long. Under free-flow conditions, each segment takes two minutes at 30 miles per hour, for a total of six minutes. The app's baseline estimate might be 12 minutes, accounting for typical morning slowdowns. Now introduce a bottleneck. The third segment narrows to a single lane because of an accident. Its speed drops to 8 miles per hour, so that segment alone takes 7.5 minutes. Total travel time: 11.5 minutes. The app updates. Dana sees 14 minutes (with some buffer for uncertainty). She adjusts her departure time accordingly.\n\nThe trouble is that Dana is not the only driver. Suppose fifty other drivers, all using navigation apps, are also heading downtown. The app, seeing congestion on the main route, reroutes some of them through residential side streets to \"distribute\" traffic. Those side streets were designed for two-way neighborhood traffic, not for a sudden influx of commuters. Their speeds plummet. The app now sees congestion on the alternate routes and reroutes more drivers, perhaps back onto the main road, perhaps onto a third route. Each rerouting decision is locally rational—the app is optimizing for the individual driver it serves—but collectively the effect is a phenomenon traffic engineers call Braess's paradox: adding information can degrade the system for everyone.\n\nDana arrives in 22 minutes instead of the promised 14. She is not alone. Studies of navigation app usage in cities like Barcelona and London have found that when a large share of drivers follow real-time rerouting suggestions, total network travel time can increase by 10 to 30 percent compared to a scenario where drivers simply use their habitual routes. The app is solving for each driver individually while making the whole system worse. It is a coordination failure disguised as a convenience.\n\nThe deeper issue is that travel-time predictions are inherently self-defeating. They assume the future will resemble the data, but the prediction itself changes the data. When an app tells ten thousand drivers that Route A takes 15 minutes and Route B takes 18, some fraction of those drivers switch to Route B. Now Route B takes 22 minutes and Route A, relieved of some traffic, takes 13. The original prediction was accurate only because most people ignored it. The moment everyone acts on it, it becomes wrong.\n\nThis is not a flaw unique to any one company or algorithm. It is a structural tension between individual optimization and collective outcomes, played out millions of times per day on roads that were designed for a world before real-time navigation existed.\n\nWhat could a city do? One measurable intervention is straightforward: track the ratio of app-rerouted vehicles to habitual-route vehicles on key corridors, and compare average corridor travel times across days with different rerouting rates. If a city like San Francisco, which has robust traffic data from sensors and connected vehicles, began experimenting with coordinated signal timing that accounts for predicted rerouting patterns, it could measure whether smoothing traffic flow at the infrastructure level reduces the variance between predicted and actual travel times. The metric would be simple: the gap between what the app promises and what the driver experiences. Closing that gap, even slightly, would mean the map is finally telling the truth—not just about the roads, but about the people on them."
+      },
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 105,
+        "completion_tokens": 1180,
+        "total_tokens": 1285,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 105,
+        "prompt_ms": 314.1,
+        "prompt_per_token_ms": 2.991,
+        "prompt_per_second": 334.3,
+        "predicted_n": 1180,
+        "predicted_ms": 5647.9,
+        "predicted_per_token_ms": 4.786,
+        "predicted_per_second": 208.9,
+        "draft_n": 846,
+        "draft_n_accepted": 482
+      },
+      "wall": 6.0167039999505505,
+      "first_delta": 0.368217,
+      "events": [
+        [
+          0.368217,
+          {
+            "content": "**"
+          }
+        ],
+        [
+          0.376478,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          0.39302,
+          {
+            "content": " Road"
+          }
+        ],
+        [
+          0.401295,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.408123,
+          {
+            "content": " Now"
+          }
+        ],
+        [
+          0.416768,
+          {
+            "content": "here"
+          }
+        ],
+        [
+          0.425064,
+          {
+            "content": " ("
+          }
+        ],
+        [
+          0.432861,
+          {
+            "content": "But"
+          }
+        ],
+        [
+          0.440178,
+          {
+            "content": " Mostly"
+          }
+        ],
+        [
+          0.447573,
+          {
+            "content": " Traffic"
+          }
+        ],
+        [
+          0.455318,
+          {
+            "content": ")**"
+          }
+        ],
+        [
+          0.46332,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          0.463336,
+          {
+            "content": "On"
+          }
+        ],
+        [
+          0.470546,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.470572,
+          {
+            "content": " Tuesday"
+          }
+        ],
+        [
+          0.479554,
+          {
+            "content": " morning"
+          }
+        ],
+        [
+          0.489415,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.489441,
+          {
+            "content": " late"
+          }
+        ],
+        [
+          0.501464,
+          {
+            "content": " September"
+          }
+        ],
+        [
+          0.509529,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.509559,
+          {
+            "content": " Dana"
+          }
+        ],
+        [
+          0.517447,
+          {
+            "content": " O"
+          }
+        ],
+        [
+          0.530026,
+          {
+            "content": "ka"
+          }
+        ],
+        [
+          0.530063,
+          {
+            "content": "for"
+          }
+        ],
+        [
+          0.53906,
+          {
+            "content": " pulls"
+          }
+        ],
+        [
+          0.545546,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          0.553232,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          0.553263,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.56289,
+          {
+            "content": " driveway"
+          }
+        ],
+        [
+          0.572556,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.572577,
+          {
+            "content": " Evan"
+          }
+        ],
+        [
+          0.580857,
+          {
+            "content": "ston"
+          }
+        ],
+        [
+          0.580888,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.589038,
+          {
+            "content": " Illinois"
+          }
+        ],
+        [
+          0.59784,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.597877,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          0.606816,
+          {
+            "content": " "
+          }
+        ],
+        [
+          0.606854,
+          {
+            "content": "7"
+          }
+        ],
+        [
+          0.617556,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          0.61759,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          0.617596,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          0.626401,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.626438,
+          {
+            "content": ".m"
+          }
+        ],
+        [
+          0.626446,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.636061,
+          {
+            "content": " She"
+          }
+        ],
+        [
+          0.636139,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          0.643591,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.643615,
+          {
+            "content": " "
+          }
+        ],
+        [
+          0.651702,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          0.659366,
+          {
+            "content": "8"
+          }
+        ],
+        [
+          0.667968,
+          {
+            "content": "-minute"
+          }
+        ],
+        [
+          0.676177,
+          {
+            "content": " commute"
+          }
+        ],
+        [
+          0.68266,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.690034,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.690075,
+          {
+            "content": " office"
+          }
+        ],
+        [
+          0.699105,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.699133,
+          {
+            "content": " downtown"
+          }
+        ],
+        [
+          0.708378,
+          {
+            "content": " Chicago"
+          }
+        ],
+        [
+          0.708414,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.708428,
+          {
+            "content": " give"
+          }
+        ],
+        [
+          0.716218,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          0.72404,
+          {
+            "content": " take"
+          }
+        ],
+        [
+          0.724075,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.732723,
+          {
+            "content": " few"
+          }
+        ],
+        [
+          0.732754,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          0.732763,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.740175,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          0.740212,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.748305,
+          {
+            "content": " navigation"
+          }
+        ],
+        [
+          0.755881,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          0.756066,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          0.763445,
+          {
+            "content": " promised"
+          }
+        ],
+        [
+          0.770208,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.77763,
+          {
+            "content": " "
+          }
+        ],
+        [
+          0.786217,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          0.79458,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          0.794613,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          0.802808,
+          {
+            "content": " today"
+          }
+        ],
+        [
+          0.810391,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.810422,
+          {
+            "content": " She"
+          }
+        ],
+        [
+          0.816541,
+          {
+            "content": " trusts"
+          }
+        ],
+        [
+          0.824189,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.824203,
+          {
+            "content": " number"
+          }
+        ],
+        [
+          0.831749,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.838998,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          0.839071,
+          {
+            "content": " most"
+          }
+        ],
+        [
+          0.848295,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          0.848327,
+          {
+            "content": " trust"
+          }
+        ],
+        [
+          0.848335,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.848352,
+          {
+            "content": " weather"
+          }
+        ],
+        [
+          0.856953,
+          {
+            "content": " forecast"
+          }
+        ],
+        [
+          0.864434,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          0.864469,
+          {
+            "content": " enough"
+          }
+        ],
+        [
+          0.871547,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.871579,
+          {
+            "content": " choose"
+          }
+        ],
+        [
+          0.879668,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.879778,
+          {
+            "content": " jacket"
+          }
+        ],
+        [
+          0.887593,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.88761,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          0.895434,
+          {
+            "content": " enough"
+          }
+        ],
+        [
+          0.895467,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.895473,
+          {
+            "content": " bet"
+          }
+        ],
+        [
+          0.905017,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          0.905051,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.911124,
+          {
+            "content": " What"
+          }
+        ],
+        [
+          0.918778,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.926561,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          0.934119,
+          {
+            "content": " does"
+          }
+        ],
+        [
+          0.934153,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          0.942745,
+          {
+            "content": " tell"
+          }
+        ],
+        [
+          0.942778,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          0.952189,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          0.952224,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          0.952232,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.960101,
+          {
+            "content": " number"
+          }
+        ],
+        [
+          0.960134,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          0.9675,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.96753,
+          {
+            "content": " guess"
+          }
+        ],
+        [
+          0.974685,
+          {
+            "content": " built"
+          }
+        ],
+        [
+          0.983785,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          0.991721,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.991754,
+          {
+            "content": " model"
+          }
+        ],
+        [
+          0.999422,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          0.999458,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.006482,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          1.0065,
+          {
+            "content": " design"
+          }
+        ],
+        [
+          1.014306,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.014357,
+          {
+            "content": " cannot"
+          }
+        ],
+        [
+          1.021882,
+          {
+            "content": " account"
+          }
+        ],
+        [
+          1.02987,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          1.029905,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.029916,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          1.037248,
+          {
+            "content": " most"
+          }
+        ],
+        [
+          1.037347,
+          {
+            "content": " disruptive"
+          }
+        ],
+        [
+          1.045306,
+          {
+            "content": " force"
+          }
+        ],
+        [
+          1.052779,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.052812,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          1.059152,
+          {
+            "content": " morning"
+          }
+        ],
+        [
+          1.067368,
+          {
+            "content": " drive"
+          }
+        ],
+        [
+          1.075425,
+          {
+            "content": "—"
+          }
+        ],
+        [
+          1.083571,
+          {
+            "content": "other"
+          }
+        ],
+        [
+          1.091058,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          1.091085,
+          {
+            "content": " using"
+          }
+        ],
+        [
+          1.099116,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.099143,
+          {
+            "content": " same"
+          }
+        ],
+        [
+          1.099154,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          1.107747,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.115919,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.11595,
+          {
+            "content": "This"
+          }
+        ],
+        [
+          1.12318,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.123211,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          1.130091,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.130116,
+          {
+            "content": " bug"
+          }
+        ],
+        [
+          1.13701,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.145931,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          1.145962,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.14597,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.152013,
+          {
+            "content": " paradox"
+          }
+        ],
+        [
+          1.159728,
+          {
+            "content": " baked"
+          }
+        ],
+        [
+          1.167971,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          1.168005,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.168073,
+          {
+            "content": " mathematics"
+          }
+        ],
+        [
+          1.175814,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          1.175975,
+          {
+            "content": " navigation"
+          }
+        ],
+        [
+          1.184179,
+          {
+            "content": " itself"
+          }
+        ],
+        [
+          1.192411,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.192663,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.192783,
+          {
+            "content": " understanding"
+          }
+        ],
+        [
+          1.200795,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          1.200897,
+          {
+            "content": " reveals"
+          }
+        ],
+        [
+          1.208499,
+          {
+            "content": " something"
+          }
+        ],
+        [
+          1.208531,
+          {
+            "content": " surprising"
+          }
+        ],
+        [
+          1.216814,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          1.216847,
+          {
+            "content": " how"
+          }
+        ],
+        [
+          1.216863,
+          {
+            "content": " maps"
+          }
+        ],
+        [
+          1.223925,
+          {
+            "content": " work"
+          }
+        ],
+        [
+          1.23121,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.238425,
+          {
+            "content": " why"
+          }
+        ],
+        [
+          1.246717,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          1.25472,
+          {
+            "content": " predictions"
+          }
+        ],
+        [
+          1.26276,
+          {
+            "content": " fail"
+          }
+        ],
+        [
+          1.271508,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.271541,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.27155,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          1.278886,
+          {
+            "content": " cities"
+          }
+        ],
+        [
+          1.286658,
+          {
+            "content": " might"
+          }
+        ],
+        [
+          1.294847,
+          {
+            "content": " do"
+          }
+        ],
+        [
+          1.295073,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          1.304219,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          1.304337,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.304431,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.304537,
+          {
+            "content": "Start"
+          }
+        ],
+        [
+          1.312832,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          1.312909,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.320724,
+          {
+            "content": " map"
+          }
+        ],
+        [
+          1.320751,
+          {
+            "content": " itself"
+          }
+        ],
+        [
+          1.330863,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.338283,
+          {
+            "content": " because"
+          }
+        ],
+        [
+          1.338352,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.347642,
+          {
+            "content": " map"
+          }
+        ],
+        [
+          1.347678,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.347705,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.347765,
+          {
+            "content": " easy"
+          }
+        ],
+        [
+          1.356272,
+          {
+            "content": " part"
+          }
+        ],
+        [
+          1.356488,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.356626,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          1.366689,
+          {
+            "content": " digital"
+          }
+        ],
+        [
+          1.366771,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          1.377209,
+          {
+            "content": " network"
+          }
+        ],
+        [
+          1.385398,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.385431,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.39282,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          1.392847,
+          {
+            "content": " its"
+          }
+        ],
+        [
+          1.405471,
+          {
+            "content": " core"
+          }
+        ],
+        [
+          1.405504,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.405583,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.405622,
+          {
+            "content": " graph"
+          }
+        ],
+        [
+          1.41549,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          1.415524,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.426315,
+          {
+            "content": " collection"
+          }
+        ],
+        [
+          1.438044,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          1.43808,
+          {
+            "content": " nodes"
+          }
+        ],
+        [
+          1.438155,
+          {
+            "content": " ("
+          }
+        ],
+        [
+          1.452342,
+          {
+            "content": "inter"
+          }
+        ],
+        [
+          1.465749,
+          {
+            "content": "sections"
+          }
+        ],
+        [
+          1.478907,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.486617,
+          {
+            "content": " ramps"
+          }
+        ],
+        [
+          1.496451,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.496489,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          1.510338,
+          {
+            "content": " endpoints"
+          }
+        ],
+        [
+          1.522106,
+          {
+            "content": ")"
+          }
+        ],
+        [
+          1.522142,
+          {
+            "content": " connected"
+          }
+        ],
+        [
+          1.522176,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          1.522275,
+          {
+            "content": " edges"
+          }
+        ],
+        [
+          1.52243,
+          {
+            "content": " ("
+          }
+        ],
+        [
+          1.529718,
+          {
+            "content": "the"
+          }
+        ],
+        [
+          1.529843,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          1.540933,
+          {
+            "content": " segments"
+          }
+        ],
+        [
+          1.551964,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          1.551996,
+          {
+            "content": " them"
+          }
+        ],
+        [
+          1.552008,
+          {
+            "content": ")."
+          }
+        ],
+        [
+          1.552036,
+          {
+            "content": " Each"
+          }
+        ],
+        [
+          1.560001,
+          {
+            "content": " edge"
+          }
+        ],
+        [
+          1.560037,
+          {
+            "content": " carries"
+          }
+        ],
+        [
+          1.56898,
+          {
+            "content": " attributes"
+          }
+        ],
+        [
+          1.578343,
+          {
+            "content": "—"
+          }
+        ],
+        [
+          1.578377,
+          {
+            "content": "length"
+          }
+        ],
+        [
+          1.593086,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.593338,
+          {
+            "content": " speed"
+          }
+        ],
+        [
+          1.593715,
+          {
+            "content": " limit"
+          }
+        ],
+        [
+          1.60275,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.602785,
+          {
+            "content": " number"
+          }
+        ],
+        [
+          1.602793,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          1.602822,
+          {
+            "content": " lanes"
+          }
+        ],
+        [
+          1.61107,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.6111,
+          {
+            "content": " whether"
+          }
+        ],
+        [
+          1.624681,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          1.624713,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.633644,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          1.643462,
+          {
+            "content": "-way"
+          }
+        ],
+        [
+          1.651525,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.651619,
+          {
+            "content": " These"
+          }
+        ],
+        [
+          1.65989,
+          {
+            "content": " attributes"
+          }
+        ],
+        [
+          1.669841,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          1.676554,
+          {
+            "content": " gathered"
+          }
+        ],
+        [
+          1.683173,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          1.691611,
+          {
+            "content": " municipal"
+          }
+        ],
+        [
+          1.699485,
+          {
+            "content": " records"
+          }
+        ],
+        [
+          1.708725,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.708772,
+          {
+            "content": " satellite"
+          }
+        ],
+        [
+          1.71635,
+          {
+            "content": " imagery"
+          }
+        ],
+        [
+          1.725717,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.725759,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.725838,
+          {
+            "content": " periodic"
+          }
+        ],
+        [
+          1.73371,
+          {
+            "content": " field"
+          }
+        ],
+        [
+          1.74281,
+          {
+            "content": " surveys"
+          }
+        ],
+        [
+          1.750626,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.75066,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          1.758086,
+          {
+            "content": " city"
+          }
+        ],
+        [
+          1.764952,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          1.774704,
+          {
+            "content": " Chicago"
+          }
+        ],
+        [
+          1.782039,
+          {
+            "content": " maintains"
+          }
+        ],
+        [
+          1.789408,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.796725,
+          {
+            "content": " geographic"
+          }
+        ],
+        [
+          1.803744,
+          {
+            "content": " information"
+          }
+        ],
+        [
+          1.812638,
+          {
+            "content": " system"
+          }
+        ],
+        [
+          1.812674,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          1.820228,
+          {
+            "content": " millions"
+          }
+        ],
+        [
+          1.827898,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          1.827932,
+          {
+            "content": " such"
+          }
+        ],
+        [
+          1.834894,
+          {
+            "content": " segments"
+          }
+        ],
+        [
+          1.843219,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.843253,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          1.850067,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          1.85678,
+          {
+            "content": " measured"
+          }
+        ],
+        [
+          1.863321,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.870428,
+          {
+            "content": " within"
+          }
+        ],
+        [
+          1.870459,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.878089,
+          {
+            "content": " few"
+          }
+        ],
+        [
+          1.878175,
+          {
+            "content": " meters"
+          }
+        ],
+        [
+          1.886023,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.886048,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          1.894385,
+          {
+            "content": " geometry"
+          }
+        ],
+        [
+          1.900922,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.90734,
+          {
+            "content": " accurate"
+          }
+        ],
+        [
+          1.915668,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.915692,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          1.915753,
+          {
+            "content": " topology"
+          }
+        ],
+        [
+          1.924721,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.924757,
+          {
+            "content": " accurate"
+          }
+        ],
+        [
+          1.92481,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.924835,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          1.932484,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          1.932515,
+          {
+            "content": " printed"
+          }
+        ],
+        [
+          1.940045,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          1.947899,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          1.955198,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.962032,
+          {
+            "content": " Cook"
+          }
+        ],
+        [
+          1.970335,
+          {
+            "content": " County"
+          }
+        ],
+        [
+          1.970364,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          1.977357,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.985837,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          1.985869,
+          {
+            "content": " sheet"
+          }
+        ],
+        [
+          1.985915,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.992745,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.999975,
+          {
+            "content": " lines"
+          }
+        ],
+        [
+          2.007757,
+          {
+            "content": " would"
+          }
+        ],
+        [
+          2.007793,
+          {
+            "content": " match"
+          }
+        ],
+        [
+          2.014373,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.020737,
+          {
+            "content": " pavement"
+          }
+        ],
+        [
+          2.027701,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.035367,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.0354,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          2.043464,
+          {
+            "content": " problem"
+          }
+        ],
+        [
+          2.043498,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.043506,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          2.050654,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.050685,
+          {
+            "content": " map"
+          }
+        ],
+        [
+          2.059788,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.05982,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          2.068549,
+          {
+            "content": " problem"
+          }
+        ],
+        [
+          2.068579,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.068616,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.068658,
+          {
+            "content": " number"
+          }
+        ],
+        [
+          2.074973,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.082377,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          2.082407,
+          {
+            "content": " puts"
+          }
+        ],
+        [
+          2.090621,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.090655,
+          {
+            "content": " top"
+          }
+        ],
+        [
+          2.101727,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          2.101764,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.111368,
+          {
+            "content": " map"
+          }
+        ],
+        [
+          2.111404,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.118614,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.118646,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.128473,
+          {
+            "content": " number"
+          }
+        ],
+        [
+          2.128733,
+          {
+            "content": " depends"
+          }
+        ],
+        [
+          2.136459,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.136491,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.143113,
+          {
+            "content": " concept"
+          }
+        ],
+        [
+          2.149992,
+          {
+            "content": " called"
+          }
+        ],
+        [
+          2.157543,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          2.164241,
+          {
+            "content": " speed"
+          }
+        ],
+        [
+          2.172093,
+          {
+            "content": " estimation"
+          }
+        ],
+        [
+          2.179937,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.179967,
+          {
+            "content": " Navigation"
+          }
+        ],
+        [
+          2.187798,
+          {
+            "content": " apps"
+          }
+        ],
+        [
+          2.187834,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          2.198313,
+          {
+            "content": " Google"
+          }
+        ],
+        [
+          2.198346,
+          {
+            "content": " Maps"
+          }
+        ],
+        [
+          2.207787,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.207819,
+          {
+            "content": " W"
+          }
+        ],
+        [
+          2.207857,
+          {
+            "content": "aze"
+          }
+        ],
+        [
+          2.218959,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.218994,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.219006,
+          {
+            "content": " Apple"
+          }
+        ],
+        [
+          2.219067,
+          {
+            "content": " Maps"
+          }
+        ],
+        [
+          2.228402,
+          {
+            "content": " calculate"
+          }
+        ],
+        [
+          2.236719,
+          {
+            "content": " travel"
+          }
+        ],
+        [
+          2.244201,
+          {
+            "content": " time"
+          }
+        ],
+        [
+          2.251633,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          2.251689,
+          {
+            "content": " dividing"
+          }
+        ],
+        [
+          2.259431,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.268649,
+          {
+            "content": " length"
+          }
+        ],
+        [
+          2.268678,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          2.268691,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          2.280613,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          2.280641,
+          {
+            "content": " segment"
+          }
+        ],
+        [
+          2.280651,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          2.280677,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          2.287326,
+          {
+            "content": " estimated"
+          }
+        ],
+        [
+          2.296022,
+          {
+            "content": " speed"
+          }
+        ],
+        [
+          2.305196,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.314063,
+          {
+            "content": " Those"
+          }
+        ],
+        [
+          2.321863,
+          {
+            "content": " estimated"
+          }
+        ],
+        [
+          2.32923,
+          {
+            "content": " speeds"
+          }
+        ],
+        [
+          2.337587,
+          {
+            "content": " come"
+          }
+        ],
+        [
+          2.337665,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          2.337823,
+          {
+            "content": " aggregated"
+          }
+        ],
+        [
+          2.344625,
+          {
+            "content": " historical"
+          }
+        ],
+        [
+          2.354155,
+          {
+            "content": " data"
+          }
+        ],
+        [
+          2.354225,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          2.354282,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.362435,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          2.369948,
+          {
+            "content": " knows"
+          }
+        ],
+        [
+          2.376421,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.383599,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.390305,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.398605,
+          {
+            "content": " Tuesday"
+          }
+        ],
+        [
+          2.398644,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          2.407009,
+          {
+            "content": " "
+          }
+        ],
+        [
+          2.407093,
+          {
+            "content": "7"
+          }
+        ],
+        [
+          2.417381,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.428346,
+          {
+            "content": " "
+          }
+        ],
+        [
+          2.428377,
+          {
+            "content": "8"
+          }
+        ],
+        [
+          2.438554,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.438588,
+          {
+            "content": ".m"
+          }
+        ],
+        [
+          2.438595,
+          {
+            "content": ".,"
+          }
+        ],
+        [
+          2.43863,
+          {
+            "content": " Sheridan"
+          }
+        ],
+        [
+          2.446641,
+          {
+            "content": " Road"
+          }
+        ],
+        [
+          2.453647,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          2.461645,
+          {
+            "content": " Chicago"
+          }
+        ],
+        [
+          2.470394,
+          {
+            "content": " Avenue"
+          }
+        ],
+        [
+          2.479994,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.480039,
+          {
+            "content": " Central"
+          }
+        ],
+        [
+          2.488146,
+          {
+            "content": " Street"
+          }
+        ],
+        [
+          2.496439,
+          {
+            "content": " typically"
+          }
+        ],
+        [
+          2.503246,
+          {
+            "content": " moves"
+          }
+        ],
+        [
+          2.510819,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          2.510847,
+          {
+            "content": " "
+          }
+        ],
+        [
+          2.518924,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          2.526302,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          2.533845,
+          {
+            "content": " miles"
+          }
+        ],
+        [
+          2.544277,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          2.544377,
+          {
+            "content": " hour"
+          }
+        ],
+        [
+          2.544421,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.550598,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          2.559705,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.569652,
+          {
+            "content": " posted"
+          }
+        ],
+        [
+          2.577827,
+          {
+            "content": " "
+          }
+        ],
+        [
+          2.57786,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          2.586725,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          2.586752,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.586822,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          2.595078,
+          {
+            "content": " layers"
+          }
+        ],
+        [
+          2.601832,
+          {
+            "content": " live"
+          }
+        ],
+        [
+          2.609455,
+          {
+            "content": " data"
+          }
+        ],
+        [
+          2.609476,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.617545,
+          {
+            "content": " top"
+          }
+        ],
+        [
+          2.617605,
+          {
+            "content": "—"
+          }
+        ],
+        [
+          2.624225,
+          {
+            "content": "cars"
+          }
+        ],
+        [
+          2.630926,
+          {
+            "content": " reporting"
+          }
+        ],
+        [
+          2.637333,
+          {
+            "content": " their"
+          }
+        ],
+        [
+          2.644743,
+          {
+            "content": " current"
+          }
+        ],
+        [
+          2.644889,
+          {
+            "content": " speed"
+          }
+        ],
+        [
+          2.651551,
+          {
+            "content": " via"
+          }
+        ],
+        [
+          2.659311,
+          {
+            "content": " GPS"
+          }
+        ],
+        [
+          2.668183,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.668218,
+          {
+            "content": " incidents"
+          }
+        ],
+        [
+          2.674913,
+          {
+            "content": " reported"
+          }
+        ],
+        [
+          2.682916,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          2.682945,
+          {
+            "content": " other"
+          }
+        ],
+        [
+          2.690838,
+          {
+            "content": " users"
+          }
+        ],
+        [
+          2.690876,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.697277,
+          {
+            "content": " construction"
+          }
+        ],
+        [
+          2.703913,
+          {
+            "content": " schedules"
+          }
+        ],
+        [
+          2.711746,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.711805,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          2.720167,
+          {
+            "content": " result"
+          }
+        ],
+        [
+          2.720203,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.720213,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.729705,
+          {
+            "content": " prediction"
+          }
+        ],
+        [
+          2.737351,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.737634,
+          {
+            "content": " feels"
+          }
+        ],
+        [
+          2.744241,
+          {
+            "content": " precise"
+          }
+        ],
+        [
+          2.750842,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.757475,
+          {
+            "content": " often"
+          }
+        ],
+        [
+          2.764138,
+          {
+            "content": " accurate"
+          }
+        ],
+        [
+          2.771869,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          2.771895,
+          {
+            "content": " within"
+          }
+        ],
+        [
+          2.779848,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.788079,
+          {
+            "content": " minute"
+          }
+        ],
+        [
+          2.797126,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          2.797204,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          2.797275,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.805327,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.805439,
+          {
+            "content": "But"
+          }
+        ],
+        [
+          2.805952,
+          {
+            "content": " here"
+          }
+        ],
+        [
+          2.813589,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.813688,
+          {
+            "content": " where"
+          }
+        ],
+        [
+          2.820783,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.820833,
+          {
+            "content": " paradox"
+          }
+        ],
+        [
+          2.827571,
+          {
+            "content": " begins"
+          }
+        ],
+        [
+          2.835179,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.835228,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.841895,
+          {
+            "content": "Imagine"
+          }
+        ],
+        [
+          2.849353,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.849409,
+          {
+            "content": " simplified"
+          }
+        ],
+        [
+          2.856048,
+          {
+            "content": " version"
+          }
+        ],
+        [
+          2.864682,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          2.864712,
+          {
+            "content": " Dana"
+          }
+        ],
+        [
+          2.872288,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          2.872337,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          2.879739,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          2.886788,
+          {
+            "content": " three"
+          }
+        ],
+        [
+          2.894618,
+          {
+            "content": " segments"
+          }
+        ],
+        [
+          2.894679,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.902006,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          2.902067,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          2.911224,
+          {
+            "content": " mile"
+          }
+        ],
+        [
+          2.911291,
+          {
+            "content": " long"
+          }
+        ],
+        [
+          2.911304,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.911311,
+          {
+            "content": " Under"
+          }
+        ],
+        [
+          2.91896,
+          {
+            "content": " free"
+          }
+        ],
+        [
+          2.928595,
+          {
+            "content": "-flow"
+          }
+        ],
+        [
+          2.938872,
+          {
+            "content": " conditions"
+          }
+        ],
+        [
+          2.938907,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.938914,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          2.945619,
+          {
+            "content": " segment"
+          }
+        ],
+        [
+          2.954703,
+          {
+            "content": " takes"
+          }
+        ],
+        [
+          2.954745,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          2.963504,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          2.963558,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          2.974246,
+          {
+            "content": " "
+          }
+        ],
+        [
+          2.974281,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          2.974304,
+          {
+            "content": "0"
+          }
+        ],
+        [
+          2.986032,
+          {
+            "content": " miles"
+          }
+        ],
+        [
+          2.986079,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          2.986089,
+          {
+            "content": " hour"
+          }
+        ],
+        [
+          2.986124,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.994108,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.005705,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.005741,
+          {
+            "content": " total"
+          }
+        ],
+        [
+          3.005754,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.005791,
+          {
+            "content": " six"
+          }
+        ],
+        [
+          3.015322,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          3.015355,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.015437,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.015481,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          3.022676,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          3.022709,
+          {
+            "content": " baseline"
+          }
+        ],
+        [
+          3.030051,
+          {
+            "content": " estimate"
+          }
+        ],
+        [
+          3.030083,
+          {
+            "content": " might"
+          }
+        ],
+        [
+          3.038671,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          3.039252,
+          {
+            "content": " "
+          }
+        ],
+        [
+          3.047754,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.047784,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          3.055713,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          3.055745,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.063138,
+          {
+            "content": " accounting"
+          }
+        ],
+        [
+          3.071725,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.071752,
+          {
+            "content": " typical"
+          }
+        ],
+        [
+          3.078446,
+          {
+            "content": " morning"
+          }
+        ],
+        [
+          3.085076,
+          {
+            "content": " slowdown"
+          }
+        ],
+        [
+          3.093614,
+          {
+            "content": "s"
+          }
+        ],
+        [
+          3.093725,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.093796,
+          {
+            "content": " Now"
+          }
+        ],
+        [
+          3.100288,
+          {
+            "content": " introduce"
+          }
+        ],
+        [
+          3.10845,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.108521,
+          {
+            "content": " bottleneck"
+          }
+        ],
+        [
+          3.108556,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.116106,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.124645,
+          {
+            "content": " third"
+          }
+        ],
+        [
+          3.133259,
+          {
+            "content": " segment"
+          }
+        ],
+        [
+          3.133307,
+          {
+            "content": " nar"
+          }
+        ],
+        [
+          3.141782,
+          {
+            "content": "rows"
+          }
+        ],
+        [
+          3.141807,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.141819,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.141858,
+          {
+            "content": " single"
+          }
+        ],
+        [
+          3.149214,
+          {
+            "content": " lane"
+          }
+        ],
+        [
+          3.155675,
+          {
+            "content": " because"
+          }
+        ],
+        [
+          3.163721,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.163844,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          3.171427,
+          {
+            "content": " accident"
+          }
+        ],
+        [
+          3.17831,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.185693,
+          {
+            "content": " Its"
+          }
+        ],
+        [
+          3.193852,
+          {
+            "content": " speed"
+          }
+        ],
+        [
+          3.194108,
+          {
+            "content": " drops"
+          }
+        ],
+        [
+          3.203969,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.21255,
+          {
+            "content": " "
+          }
+        ],
+        [
+          3.21269,
+          {
+            "content": "8"
+          }
+        ],
+        [
+          3.222403,
+          {
+            "content": " miles"
+          }
+        ],
+        [
+          3.222445,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          3.222527,
+          {
+            "content": " hour"
+          }
+        ],
+        [
+          3.222568,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.23188,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          3.239926,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          3.248856,
+          {
+            "content": " segment"
+          }
+        ],
+        [
+          3.248891,
+          {
+            "content": " alone"
+          }
+        ],
+        [
+          3.2567,
+          {
+            "content": " takes"
+          }
+        ],
+        [
+          3.256739,
+          {
+            "content": " "
+          }
+        ],
+        [
+          3.268936,
+          {
+            "content": "7"
+          }
+        ],
+        [
+          3.268973,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.269043,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          3.269057,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          3.269099,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.269126,
+          {
+            "content": " Total"
+          }
+        ],
+        [
+          3.277238,
+          {
+            "content": " travel"
+          }
+        ],
+        [
+          3.277295,
+          {
+            "content": " time"
+          }
+        ],
+        [
+          3.277317,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          3.287107,
+          {
+            "content": " "
+          }
+        ],
+        [
+          3.287144,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.287152,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.29734,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.29738,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          3.297387,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          3.297398,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.297455,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.30693,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          3.306981,
+          {
+            "content": " updates"
+          }
+        ],
+        [
+          3.315337,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.322909,
+          {
+            "content": " Dana"
+          }
+        ],
+        [
+          3.330557,
+          {
+            "content": " sees"
+          }
+        ],
+        [
+          3.338072,
+          {
+            "content": " "
+          }
+        ],
+        [
+          3.348054,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          3.348137,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          3.355756,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          3.355781,
+          {
+            "content": " ("
+          }
+        ],
+        [
+          3.363208,
+          {
+            "content": "with"
+          }
+        ],
+        [
+          3.370813,
+          {
+            "content": " some"
+          }
+        ],
+        [
+          3.370853,
+          {
+            "content": " buffer"
+          }
+        ],
+        [
+          3.378679,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.378824,
+          {
+            "content": " uncertainty"
+          }
+        ],
+        [
+          3.387007,
+          {
+            "content": ")."
+          }
+        ],
+        [
+          3.387087,
+          {
+            "content": " She"
+          }
+        ],
+        [
+          3.39361,
+          {
+            "content": " adjusts"
+          }
+        ],
+        [
+          3.401933,
+          {
+            "content": " her"
+          }
+        ],
+        [
+          3.409791,
+          {
+            "content": " departure"
+          }
+        ],
+        [
+          3.417523,
+          {
+            "content": " time"
+          }
+        ],
+        [
+          3.425061,
+          {
+            "content": " accordingly"
+          }
+        ],
+        [
+          3.43347,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.433536,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          3.433597,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          3.440274,
+          {
+            "content": " trouble"
+          }
+        ],
+        [
+          3.448495,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.448512,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          3.448532,
+          {
+            "content": " Dana"
+          }
+        ],
+        [
+          3.45517,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.462714,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          3.462742,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.470438,
+          {
+            "content": " only"
+          }
+        ],
+        [
+          3.470502,
+          {
+            "content": " driver"
+          }
+        ],
+        [
+          3.478161,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.478189,
+          {
+            "content": " Suppose"
+          }
+        ],
+        [
+          3.486647,
+          {
+            "content": " fifty"
+          }
+        ],
+        [
+          3.4944,
+          {
+            "content": " other"
+          }
+        ],
+        [
+          3.502148,
+          {
+            "content": " drivers"
+          }
+        ],
+        [
+          3.502182,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.509933,
+          {
+            "content": " all"
+          }
+        ],
+        [
+          3.517713,
+          {
+            "content": " using"
+          }
+        ],
+        [
+          3.517756,
+          {
+            "content": " navigation"
+          }
+        ],
+        [
+          3.526393,
+          {
+            "content": " apps"
+          }
+        ],
+        [
+          3.526423,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.526433,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          3.533076,
+          {
+            "content": " also"
+          }
+        ],
+        [
+          3.540696,
+          {
+            "content": " heading"
+          }
+        ],
+        [
+          3.540727,
+          {
+            "content": " downtown"
+          }
+        ],
+        [
+          3.548576,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.548632,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.556319,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          3.556343,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.564242,
+          {
+            "content": " seeing"
+          }
+        ],
+        [
+          3.564308,
+          {
+            "content": " congestion"
+          }
+        ],
+        [
+          3.571914,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          3.581436,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.581475,
+          {
+            "content": " main"
+          }
+        ],
+        [
+          3.590308,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          3.590343,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.590388,
+          {
+            "content": " rer"
+          }
+        ],
+        [
+          3.598995,
+          {
+            "content": "outes"
+          }
+        ],
+        [
+          3.599032,
+          {
+            "content": " some"
+          }
+        ],
+        [
+          3.607391,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.607428,
+          {
+            "content": " them"
+          }
+        ],
+        [
+          3.607448,
+          {
+            "content": " through"
+          }
+        ],
+        [
+          3.616158,
+          {
+            "content": " residential"
+          }
+        ],
+        [
+          3.62445,
+          {
+            "content": " side"
+          }
+        ],
+        [
+          3.633229,
+          {
+            "content": " streets"
+          }
+        ],
+        [
+          3.633263,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.640172,
+          {
+            "content": " \""
+          }
+        ],
+        [
+          3.647907,
+          {
+            "content": "d"
+          }
+        ],
+        [
+          3.657372,
+          {
+            "content": "istribute"
+          }
+        ],
+        [
+          3.66462,
+          {
+            "content": "\""
+          }
+        ],
+        [
+          3.671958,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          3.679588,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.679632,
+          {
+            "content": " Those"
+          }
+        ],
+        [
+          3.687813,
+          {
+            "content": " side"
+          }
+        ],
+        [
+          3.695574,
+          {
+            "content": " streets"
+          }
+        ],
+        [
+          3.69563,
+          {
+            "content": " were"
+          }
+        ],
+        [
+          3.70205,
+          {
+            "content": " designed"
+          }
+        ],
+        [
+          3.708844,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.715287,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          3.721808,
+          {
+            "content": "-way"
+          }
+        ],
+        [
+          3.728675,
+          {
+            "content": " neighborhood"
+          }
+        ],
+        [
+          3.736303,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          3.736345,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.743981,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          3.744204,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.751325,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.751346,
+          {
+            "content": " sudden"
+          }
+        ],
+        [
+          3.758355,
+          {
+            "content": " influx"
+          }
+        ],
+        [
+          3.766178,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.766225,
+          {
+            "content": " commuters"
+          }
+        ],
+        [
+          3.772769,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.779578,
+          {
+            "content": " Their"
+          }
+        ],
+        [
+          3.787796,
+          {
+            "content": " speeds"
+          }
+        ],
+        [
+          3.795576,
+          {
+            "content": " plummet"
+          }
+        ],
+        [
+          3.804162,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.804189,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          3.804249,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          3.81146,
+          {
+            "content": " now"
+          }
+        ],
+        [
+          3.819066,
+          {
+            "content": " sees"
+          }
+        ],
+        [
+          3.819146,
+          {
+            "content": " congestion"
+          }
+        ],
+        [
+          3.82696,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          3.826983,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.833578,
+          {
+            "content": " alternate"
+          }
+        ],
+        [
+          3.841519,
+          {
+            "content": " routes"
+          }
+        ],
+        [
+          3.84154,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.849937,
+          {
+            "content": " rer"
+          }
+        ],
+        [
+          3.849986,
+          {
+            "content": "outes"
+          }
+        ],
+        [
+          3.850005,
+          {
+            "content": " more"
+          }
+        ],
+        [
+          3.858118,
+          {
+            "content": " drivers"
+          }
+        ],
+        [
+          3.86609,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.872772,
+          {
+            "content": " perhaps"
+          }
+        ],
+        [
+          3.879601,
+          {
+            "content": " back"
+          }
+        ],
+        [
+          3.886239,
+          {
+            "content": " onto"
+          }
+        ],
+        [
+          3.89535,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.895361,
+          {
+            "content": " main"
+          }
+        ],
+        [
+          3.895373,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          3.901562,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.908852,
+          {
+            "content": " perhaps"
+          }
+        ],
+        [
+          3.908923,
+          {
+            "content": " onto"
+          }
+        ],
+        [
+          3.916148,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.916293,
+          {
+            "content": " third"
+          }
+        ],
+        [
+          3.923199,
+          {
+            "content": " route"
+          }
+        ],
+        [
+          3.930524,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.938728,
+          {
+            "content": " Each"
+          }
+        ],
+        [
+          3.944986,
+          {
+            "content": " rer"
+          }
+        ],
+        [
+          3.953241,
+          {
+            "content": "outing"
+          }
+        ],
+        [
+          3.953332,
+          {
+            "content": " decision"
+          }
+        ],
+        [
+          3.961604,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.96991,
+          {
+            "content": " locally"
+          }
+        ],
+        [
+          3.976695,
+          {
+            "content": " rational"
+          }
+        ],
+        [
+          3.983701,
+          {
+            "content": "—the"
+          }
+        ],
+        [
+          3.992627,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          3.992654,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.000954,
+          {
+            "content": " optimizing"
+          }
+        ],
+        [
+          4.007697,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          4.014222,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.020574,
+          {
+            "content": " individual"
+          }
+        ],
+        [
+          4.027851,
+          {
+            "content": " driver"
+          }
+        ],
+        [
+          4.02788,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          4.03475,
+          {
+            "content": " serves"
+          }
+        ],
+        [
+          4.043059,
+          {
+            "content": "—but"
+          }
+        ],
+        [
+          4.05048,
+          {
+            "content": " collectively"
+          }
+        ],
+        [
+          4.057113,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.063773,
+          {
+            "content": " effect"
+          }
+        ],
+        [
+          4.071761,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.071805,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.078953,
+          {
+            "content": " phenomenon"
+          }
+        ],
+        [
+          4.086815,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          4.096426,
+          {
+            "content": " engineers"
+          }
+        ],
+        [
+          4.105359,
+          {
+            "content": " call"
+          }
+        ],
+        [
+          4.105396,
+          {
+            "content": " Bra"
+          }
+        ],
+        [
+          4.115248,
+          {
+            "content": "ess"
+          }
+        ],
+        [
+          4.115281,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          4.123835,
+          {
+            "content": " paradox"
+          }
+        ],
+        [
+          4.123868,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          4.123881,
+          {
+            "content": " adding"
+          }
+        ],
+        [
+          4.130662,
+          {
+            "content": " information"
+          }
+        ],
+        [
+          4.138795,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          4.146539,
+          {
+            "content": " degrade"
+          }
+        ],
+        [
+          4.153729,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.153758,
+          {
+            "content": " system"
+          }
+        ],
+        [
+          4.160199,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          4.169757,
+          {
+            "content": " everyone"
+          }
+        ],
+        [
+          4.169819,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.169905,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.169969,
+          {
+            "content": "D"
+          }
+        ],
+        [
+          4.177868,
+          {
+            "content": "ana"
+          }
+        ],
+        [
+          4.177909,
+          {
+            "content": " arrives"
+          }
+        ],
+        [
+          4.186805,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          4.195901,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.195929,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          4.20297,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          4.211003,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          4.21105,
+          {
+            "content": " instead"
+          }
+        ],
+        [
+          4.22104,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.221156,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.228393,
+          {
+            "content": " promised"
+          }
+        ],
+        [
+          4.237955,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.238013,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          4.238136,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          4.245359,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.245437,
+          {
+            "content": " She"
+          }
+        ],
+        [
+          4.252056,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.25906,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          4.259097,
+          {
+            "content": " alone"
+          }
+        ],
+        [
+          4.265908,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.272629,
+          {
+            "content": " Studies"
+          }
+        ],
+        [
+          4.279748,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.287277,
+          {
+            "content": " navigation"
+          }
+        ],
+        [
+          4.294262,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          4.301149,
+          {
+            "content": " usage"
+          }
+        ],
+        [
+          4.309115,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          4.315734,
+          {
+            "content": " cities"
+          }
+        ],
+        [
+          4.323435,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          4.330507,
+          {
+            "content": " Barcelona"
+          }
+        ],
+        [
+          4.338727,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.338825,
+          {
+            "content": " London"
+          }
+        ],
+        [
+          4.347111,
+          {
+            "content": " have"
+          }
+        ],
+        [
+          4.347347,
+          {
+            "content": " found"
+          }
+        ],
+        [
+          4.355311,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.355332,
+          {
+            "content": " when"
+          }
+        ],
+        [
+          4.363423,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.372207,
+          {
+            "content": " large"
+          }
+        ],
+        [
+          4.372235,
+          {
+            "content": " share"
+          }
+        ],
+        [
+          4.372242,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.372282,
+          {
+            "content": " drivers"
+          }
+        ],
+        [
+          4.381332,
+          {
+            "content": " follow"
+          }
+        ],
+        [
+          4.389613,
+          {
+            "content": " real"
+          }
+        ],
+        [
+          4.397312,
+          {
+            "content": "-time"
+          }
+        ],
+        [
+          4.397365,
+          {
+            "content": " rer"
+          }
+        ],
+        [
+          4.405892,
+          {
+            "content": "outing"
+          }
+        ],
+        [
+          4.405921,
+          {
+            "content": " suggestions"
+          }
+        ],
+        [
+          4.413195,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.413218,
+          {
+            "content": " total"
+          }
+        ],
+        [
+          4.421433,
+          {
+            "content": " network"
+          }
+        ],
+        [
+          4.428269,
+          {
+            "content": " travel"
+          }
+        ],
+        [
+          4.436528,
+          {
+            "content": " time"
+          }
+        ],
+        [
+          4.436656,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          4.436773,
+          {
+            "content": " increase"
+          }
+        ],
+        [
+          4.444095,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          4.444166,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.452353,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          4.460676,
+          {
+            "content": "0"
+          }
+        ],
+        [
+          4.460706,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          4.469998,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.470039,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          4.479989,
+          {
+            "content": "0"
+          }
+        ],
+        [
+          4.480143,
+          {
+            "content": " percent"
+          }
+        ],
+        [
+          4.480245,
+          {
+            "content": " compared"
+          }
+        ],
+        [
+          4.480312,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          4.480379,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.489001,
+          {
+            "content": " scenario"
+          }
+        ],
+        [
+          4.497784,
+          {
+            "content": " where"
+          }
+        ],
+        [
+          4.49782,
+          {
+            "content": " drivers"
+          }
+        ],
+        [
+          4.497828,
+          {
+            "content": " simply"
+          }
+        ],
+        [
+          4.497868,
+          {
+            "content": " use"
+          }
+        ],
+        [
+          4.505622,
+          {
+            "content": " their"
+          }
+        ],
+        [
+          4.505668,
+          {
+            "content": " habitual"
+          }
+        ],
+        [
+          4.515529,
+          {
+            "content": " routes"
+          }
+        ],
+        [
+          4.515564,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.515573,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.51563,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          4.521731,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.529049,
+          {
+            "content": " solving"
+          }
+        ],
+        [
+          4.535717,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          4.542891,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          4.551158,
+          {
+            "content": " driver"
+          }
+        ],
+        [
+          4.551251,
+          {
+            "content": " individually"
+          }
+        ],
+        [
+          4.558795,
+          {
+            "content": " while"
+          }
+        ],
+        [
+          4.56624,
+          {
+            "content": " making"
+          }
+        ],
+        [
+          4.573609,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.573649,
+          {
+            "content": " whole"
+          }
+        ],
+        [
+          4.582449,
+          {
+            "content": " system"
+          }
+        ],
+        [
+          4.592072,
+          {
+            "content": " worse"
+          }
+        ],
+        [
+          4.592118,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.592178,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          4.599065,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.599126,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.605522,
+          {
+            "content": " coordination"
+          }
+        ],
+        [
+          4.613539,
+          {
+            "content": " failure"
+          }
+        ],
+        [
+          4.621049,
+          {
+            "content": " disguised"
+          }
+        ],
+        [
+          4.629294,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          4.629318,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.629356,
+          {
+            "content": " convenience"
+          }
+        ],
+        [
+          4.63877,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.638802,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.638856,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          4.639004,
+          {
+            "content": " deeper"
+          }
+        ],
+        [
+          4.645543,
+          {
+            "content": " issue"
+          }
+        ],
+        [
+          4.653833,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.653865,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.661941,
+          {
+            "content": " travel"
+          }
+        ],
+        [
+          4.668465,
+          {
+            "content": "-time"
+          }
+        ],
+        [
+          4.677046,
+          {
+            "content": " predictions"
+          }
+        ],
+        [
+          4.684431,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          4.684465,
+          {
+            "content": " inherently"
+          }
+        ],
+        [
+          4.693234,
+          {
+            "content": " self"
+          }
+        ],
+        [
+          4.693263,
+          {
+            "content": "-def"
+          }
+        ],
+        [
+          4.701945,
+          {
+            "content": "eating"
+          }
+        ],
+        [
+          4.70997,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.710001,
+          {
+            "content": " They"
+          }
+        ],
+        [
+          4.717867,
+          {
+            "content": " assume"
+          }
+        ],
+        [
+          4.717896,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.724428,
+          {
+            "content": " future"
+          }
+        ],
+        [
+          4.731676,
+          {
+            "content": " will"
+          }
+        ],
+        [
+          4.731701,
+          {
+            "content": " resemble"
+          }
+        ],
+        [
+          4.740101,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.74017,
+          {
+            "content": " data"
+          }
+        ],
+        [
+          4.746733,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.753513,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          4.761057,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.761088,
+          {
+            "content": " prediction"
+          }
+        ],
+        [
+          4.77003,
+          {
+            "content": " itself"
+          }
+        ],
+        [
+          4.770087,
+          {
+            "content": " changes"
+          }
+        ],
+        [
+          4.770155,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.770181,
+          {
+            "content": " data"
+          }
+        ],
+        [
+          4.777647,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.777798,
+          {
+            "content": " When"
+          }
+        ],
+        [
+          4.784301,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          4.791751,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          4.791783,
+          {
+            "content": " tells"
+          }
+        ],
+        [
+          4.799623,
+          {
+            "content": " ten"
+          }
+        ],
+        [
+          4.807758,
+          {
+            "content": " thousand"
+          }
+        ],
+        [
+          4.807787,
+          {
+            "content": " drivers"
+          }
+        ],
+        [
+          4.807812,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.81525,
+          {
+            "content": " Route"
+          }
+        ],
+        [
+          4.822585,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          4.830489,
+          {
+            "content": " takes"
+          }
+        ],
+        [
+          4.83754,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.843965,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          4.85227,
+          {
+            "content": "5"
+          }
+        ],
+        [
+          4.852316,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          4.852353,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.864315,
+          {
+            "content": " Route"
+          }
+        ],
+        [
+          4.864365,
+          {
+            "content": " B"
+          }
+        ],
+        [
+          4.864418,
+          {
+            "content": " takes"
+          }
+        ],
+        [
+          4.864442,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.864475,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          4.873463,
+          {
+            "content": "8"
+          }
+        ],
+        [
+          4.8735,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.873509,
+          {
+            "content": " some"
+          }
+        ],
+        [
+          4.881333,
+          {
+            "content": " fraction"
+          }
+        ],
+        [
+          4.889546,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.88966,
+          {
+            "content": " those"
+          }
+        ],
+        [
+          4.889728,
+          {
+            "content": " drivers"
+          }
+        ],
+        [
+          4.899151,
+          {
+            "content": " switch"
+          }
+        ],
+        [
+          4.908172,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          4.908204,
+          {
+            "content": " Route"
+          }
+        ],
+        [
+          4.908242,
+          {
+            "content": " B"
+          }
+        ],
+        [
+          4.908297,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.916057,
+          {
+            "content": " Now"
+          }
+        ],
+        [
+          4.924471,
+          {
+            "content": " Route"
+          }
+        ],
+        [
+          4.924524,
+          {
+            "content": " B"
+          }
+        ],
+        [
+          4.924592,
+          {
+            "content": " takes"
+          }
+        ],
+        [
+          4.933592,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.933653,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          4.941493,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          4.948613,
+          {
+            "content": " minutes"
+          }
+        ],
+        [
+          4.948657,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.960419,
+          {
+            "content": " Route"
+          }
+        ],
+        [
+          4.960524,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          4.960667,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.967531,
+          {
+            "content": " relieved"
+          }
+        ],
+        [
+          4.975298,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.982115,
+          {
+            "content": " some"
+          }
+        ],
+        [
+          4.988736,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          4.999244,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.999282,
+          {
+            "content": " takes"
+          }
+        ],
+        [
+          4.999293,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.999308,
+          {
+            "content": "1"
+          }
+        ],
+        [
+          4.999321,
+          {
+            "content": "3"
+          }
+        ],
+        [
+          5.007913,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.008123,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          5.008237,
+          {
+            "content": " original"
+          }
+        ],
+        [
+          5.014753,
+          {
+            "content": " prediction"
+          }
+        ],
+        [
+          5.023221,
+          {
+            "content": " was"
+          }
+        ],
+        [
+          5.023269,
+          {
+            "content": " accurate"
+          }
+        ],
+        [
+          5.029838,
+          {
+            "content": " only"
+          }
+        ],
+        [
+          5.03659,
+          {
+            "content": " because"
+          }
+        ],
+        [
+          5.044529,
+          {
+            "content": " most"
+          }
+        ],
+        [
+          5.051704,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          5.059661,
+          {
+            "content": " ignored"
+          }
+        ],
+        [
+          5.068095,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.068136,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.068149,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          5.075732,
+          {
+            "content": " moment"
+          }
+        ],
+        [
+          5.075793,
+          {
+            "content": " everyone"
+          }
+        ],
+        [
+          5.083299,
+          {
+            "content": " acts"
+          }
+        ],
+        [
+          5.083451,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          5.091784,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.09185,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.091957,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.099434,
+          {
+            "content": " becomes"
+          }
+        ],
+        [
+          5.099603,
+          {
+            "content": " wrong"
+          }
+        ],
+        [
+          5.108159,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.108333,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.108434,
+          {
+            "content": "This"
+          }
+        ],
+        [
+          5.115514,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.115648,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          5.115735,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.122655,
+          {
+            "content": " flaw"
+          }
+        ],
+        [
+          5.130087,
+          {
+            "content": " unique"
+          }
+        ],
+        [
+          5.138244,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.138311,
+          {
+            "content": " any"
+          }
+        ],
+        [
+          5.145624,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          5.145729,
+          {
+            "content": " company"
+          }
+        ],
+        [
+          5.155089,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          5.161912,
+          {
+            "content": " algorithm"
+          }
+        ],
+        [
+          5.170787,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.170809,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          5.170889,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.170936,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.178956,
+          {
+            "content": " structural"
+          }
+        ],
+        [
+          5.18724,
+          {
+            "content": " tension"
+          }
+        ],
+        [
+          5.194949,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          5.202502,
+          {
+            "content": " individual"
+          }
+        ],
+        [
+          5.209408,
+          {
+            "content": " optimization"
+          }
+        ],
+        [
+          5.218907,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.21895,
+          {
+            "content": " collective"
+          }
+        ],
+        [
+          5.225736,
+          {
+            "content": " outcomes"
+          }
+        ],
+        [
+          5.233264,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.241279,
+          {
+            "content": " played"
+          }
+        ],
+        [
+          5.249611,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          5.24964,
+          {
+            "content": " millions"
+          }
+        ],
+        [
+          5.258559,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          5.258589,
+          {
+            "content": " times"
+          }
+        ],
+        [
+          5.258602,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          5.266213,
+          {
+            "content": " day"
+          }
+        ],
+        [
+          5.272996,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          5.281221,
+          {
+            "content": " roads"
+          }
+        ],
+        [
+          5.289,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          5.289031,
+          {
+            "content": " were"
+          }
+        ],
+        [
+          5.296759,
+          {
+            "content": " designed"
+          }
+        ],
+        [
+          5.304106,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          5.304142,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.31123,
+          {
+            "content": " world"
+          }
+        ],
+        [
+          5.317644,
+          {
+            "content": " before"
+          }
+        ],
+        [
+          5.324206,
+          {
+            "content": " real"
+          }
+        ],
+        [
+          5.336203,
+          {
+            "content": "-time"
+          }
+        ],
+        [
+          5.336235,
+          {
+            "content": " navigation"
+          }
+        ],
+        [
+          5.336271,
+          {
+            "content": " existed"
+          }
+        ],
+        [
+          5.345792,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.345833,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          5.345874,
+          {
+            "content": "What"
+          }
+        ],
+        [
+          5.345906,
+          {
+            "content": " could"
+          }
+        ],
+        [
+          5.355752,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.355789,
+          {
+            "content": " city"
+          }
+        ],
+        [
+          5.355797,
+          {
+            "content": " do"
+          }
+        ],
+        [
+          5.355809,
+          {
+            "content": "?"
+          }
+        ],
+        [
+          5.36361,
+          {
+            "content": " One"
+          }
+        ],
+        [
+          5.370563,
+          {
+            "content": " measurable"
+          }
+        ],
+        [
+          5.380087,
+          {
+            "content": " intervention"
+          }
+        ],
+        [
+          5.389271,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.389307,
+          {
+            "content": " straightforward"
+          }
+        ],
+        [
+          5.398343,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          5.39844,
+          {
+            "content": " track"
+          }
+        ],
+        [
+          5.405165,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.412169,
+          {
+            "content": " ratio"
+          }
+        ],
+        [
+          5.421643,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          5.421663,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          5.428233,
+          {
+            "content": "-r"
+          }
+        ],
+        [
+          5.437533,
+          {
+            "content": "er"
+          }
+        ],
+        [
+          5.437574,
+          {
+            "content": "outed"
+          }
+        ],
+        [
+          5.447656,
+          {
+            "content": " vehicles"
+          }
+        ],
+        [
+          5.455501,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          5.455542,
+          {
+            "content": " habitual"
+          }
+        ],
+        [
+          5.464002,
+          {
+            "content": "-route"
+          }
+        ],
+        [
+          5.473118,
+          {
+            "content": " vehicles"
+          }
+        ],
+        [
+          5.479676,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          5.487166,
+          {
+            "content": " key"
+          }
+        ],
+        [
+          5.49397,
+          {
+            "content": " corridors"
+          }
+        ],
+        [
+          5.502296,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.502326,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.502338,
+          {
+            "content": " compare"
+          }
+        ],
+        [
+          5.510357,
+          {
+            "content": " average"
+          }
+        ],
+        [
+          5.517721,
+          {
+            "content": " corridor"
+          }
+        ],
+        [
+          5.525715,
+          {
+            "content": " travel"
+          }
+        ],
+        [
+          5.525805,
+          {
+            "content": " times"
+          }
+        ],
+        [
+          5.525826,
+          {
+            "content": " across"
+          }
+        ],
+        [
+          5.53225,
+          {
+            "content": " days"
+          }
+        ],
+        [
+          5.539192,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          5.545737,
+          {
+            "content": " different"
+          }
+        ],
+        [
+          5.554821,
+          {
+            "content": " rer"
+          }
+        ],
+        [
+          5.55485,
+          {
+            "content": "outing"
+          }
+        ],
+        [
+          5.554884,
+          {
+            "content": " rates"
+          }
+        ],
+        [
+          5.554924,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.561276,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          5.567727,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          5.577099,
+          {
+            "content": " city"
+          }
+        ],
+        [
+          5.577158,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          5.584684,
+          {
+            "content": " San"
+          }
+        ],
+        [
+          5.592503,
+          {
+            "content": " Francisco"
+          }
+        ],
+        [
+          5.592554,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.598973,
+          {
+            "content": " which"
+          }
+        ],
+        [
+          5.606868,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          5.606897,
+          {
+            "content": " robust"
+          }
+        ],
+        [
+          5.616393,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          5.624115,
+          {
+            "content": " data"
+          }
+        ],
+        [
+          5.624152,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          5.633427,
+          {
+            "content": " sensors"
+          }
+        ],
+        [
+          5.64144,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.641495,
+          {
+            "content": " connected"
+          }
+        ],
+        [
+          5.648055,
+          {
+            "content": " vehicles"
+          }
+        ],
+        [
+          5.656495,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.656524,
+          {
+            "content": " began"
+          }
+        ],
+        [
+          5.663657,
+          {
+            "content": " experimenting"
+          }
+        ],
+        [
+          5.671619,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          5.671653,
+          {
+            "content": " coordinated"
+          }
+        ],
+        [
+          5.679838,
+          {
+            "content": " signal"
+          }
+        ],
+        [
+          5.686574,
+          {
+            "content": " timing"
+          }
+        ],
+        [
+          5.693453,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          5.701249,
+          {
+            "content": " accounts"
+          }
+        ],
+        [
+          5.709349,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          5.709381,
+          {
+            "content": " predicted"
+          }
+        ],
+        [
+          5.716236,
+          {
+            "content": " rer"
+          }
+        ],
+        [
+          5.723417,
+          {
+            "content": "outing"
+          }
+        ],
+        [
+          5.723457,
+          {
+            "content": " patterns"
+          }
+        ],
+        [
+          5.731418,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.731458,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          5.739398,
+          {
+            "content": " could"
+          }
+        ],
+        [
+          5.739449,
+          {
+            "content": " measure"
+          }
+        ],
+        [
+          5.739463,
+          {
+            "content": " whether"
+          }
+        ],
+        [
+          5.747133,
+          {
+            "content": " smoothing"
+          }
+        ],
+        [
+          5.754471,
+          {
+            "content": " traffic"
+          }
+        ],
+        [
+          5.761353,
+          {
+            "content": " flow"
+          }
+        ],
+        [
+          5.767802,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          5.77493,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.77496,
+          {
+            "content": " infrastructure"
+          }
+        ],
+        [
+          5.782539,
+          {
+            "content": " level"
+          }
+        ],
+        [
+          5.782667,
+          {
+            "content": " reduces"
+          }
+        ],
+        [
+          5.789966,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.790018,
+          {
+            "content": " variance"
+          }
+        ],
+        [
+          5.796794,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          5.803218,
+          {
+            "content": " predicted"
+          }
+        ],
+        [
+          5.812884,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.812941,
+          {
+            "content": " actual"
+          }
+        ],
+        [
+          5.813043,
+          {
+            "content": " travel"
+          }
+        ],
+        [
+          5.813063,
+          {
+            "content": " times"
+          }
+        ],
+        [
+          5.820201,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.820319,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          5.827899,
+          {
+            "content": " metric"
+          }
+        ],
+        [
+          5.834325,
+          {
+            "content": " would"
+          }
+        ],
+        [
+          5.843533,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          5.843554,
+          {
+            "content": " simple"
+          }
+        ],
+        [
+          5.843697,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          5.843709,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.850152,
+          {
+            "content": " gap"
+          }
+        ],
+        [
+          5.858995,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          5.859026,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          5.867221,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.86724,
+          {
+            "content": " app"
+          }
+        ],
+        [
+          5.867301,
+          {
+            "content": " promises"
+          }
+        ],
+        [
+          5.876145,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          5.876181,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          5.876198,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.876247,
+          {
+            "content": " driver"
+          }
+        ],
+        [
+          5.883819,
+          {
+            "content": " experiences"
+          }
+        ],
+        [
+          5.89191,
+          {
+            "content": "."
+          }
+        ],
+        [
+          5.891944,
+          {
+            "content": " Closing"
+          }
+        ],
+        [
+          5.900329,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          5.900382,
+          {
+            "content": " gap"
+          }
+        ],
+        [
+          5.900389,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.907289,
+          {
+            "content": " even"
+          }
+        ],
+        [
+          5.914606,
+          {
+            "content": " slightly"
+          }
+        ],
+        [
+          5.92213,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.922162,
+          {
+            "content": " would"
+          }
+        ],
+        [
+          5.929539,
+          {
+            "content": " mean"
+          }
+        ],
+        [
+          5.929569,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.936069,
+          {
+            "content": " map"
+          }
+        ],
+        [
+          5.94248,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          5.949423,
+          {
+            "content": " finally"
+          }
+        ],
+        [
+          5.949521,
+          {
+            "content": " telling"
+          }
+        ],
+        [
+          5.957677,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.957699,
+          {
+            "content": " truth"
+          }
+        ],
+        [
+          5.957766,
+          {
+            "content": "—not"
+          }
+        ],
+        [
+          5.964991,
+          {
+            "content": " just"
+          }
+        ],
+        [
+          5.965014,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          5.972445,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.982175,
+          {
+            "content": " roads"
+          }
+        ],
+        [
+          5.991342,
+          {
+            "content": ","
+          }
+        ],
+        [
+          5.991379,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          5.991471,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          5.991478,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          5.991488,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          5.999185,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          6.016214,
+          {
+            "content": " them"
+          }
+        ],
+        [
+          6.016303,
+          {
+            "content": "."
+          }
+        ]
+      ]
+    }
+  ],
+  "wall": 6.016809100052342,
+  "calls": [],
+  "score": null,
+  "words": 974,
+  "grams": 970,
+  "unique": 970
+}

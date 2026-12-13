@@ -1,0 +1,742 @@
+[
+  {
+    "name": "b6_base_tpt8",
+    "ov": {},
+    "mixed": 389.0,
+    "pass": "5/5",
+    "per": {
+      "code_lib": 442.2,
+      "code_svg": 400.0,
+      "json_struct": 499.0,
+      "math_reason": 342.0,
+      "prose_tech": 208.8
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.5654435000615194,
+        "client_tps": 442.02883438002306,
+        "ok": true,
+        "tps": 442.2,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2518,
+        "gen": 6.2965428999159485,
+        "client_tps": 399.9019843148551,
+        "ok": true,
+        "tps": 400.0,
+        "acc": 77.0,
+        "dl": 4.5,
+        "hit": 94.1,
+        "tg_srv": 2518
+      },
+      {
+        "name": "json_struct",
+        "tg": 1527,
+        "gen": 3.061278500012122,
+        "client_tps": 498.811199305765,
+        "ok": true,
+        "tps": 499.0,
+        "acc": 86.0,
+        "dl": 5.8,
+        "hit": 94.8,
+        "tg_srv": 1527
+      },
+      {
+        "name": "math_reason",
+        "tg": 435,
+        "gen": 1.2727344000013545,
+        "client_tps": 341.7838002960689,
+        "ok": true,
+        "tps": 342.0,
+        "acc": 83.0,
+        "dl": 4.9,
+        "hit": 90.0,
+        "tg_srv": 435
+      },
+      {
+        "name": "prose_tech",
+        "tg": 559,
+        "gen": 2.6782167999772355,
+        "client_tps": 208.72096687794334,
+        "ok": true,
+        "tps": 208.8,
+        "acc": 57.0,
+        "dl": 1.9,
+        "hit": 89.6,
+        "tg_srv": 559
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 11751.0
+  },
+  {
+    "name": "b6_tpt12",
+    "ov": {
+      "pool_tpt": "12"
+    },
+    "mixed": 398.0,
+    "pass": "5/5",
+    "per": {
+      "code_lib": 456.3,
+      "code_svg": 407.7,
+      "json_struct": 504.9,
+      "math_reason": 350.3,
+      "prose_tech": 216.3
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.486000100034289,
+        "client_tps": 456.15444664879897,
+        "ok": true,
+        "tps": 456.3,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2518,
+        "gen": 6.176587300025858,
+        "client_tps": 407.6684870931005,
+        "ok": true,
+        "tps": 407.7,
+        "acc": 77.0,
+        "dl": 4.5,
+        "hit": 94.1,
+        "tg_srv": 2518
+      },
+      {
+        "name": "json_struct",
+        "tg": 1527,
+        "gen": 3.02553220000118,
+        "client_tps": 504.7045937899469,
+        "ok": true,
+        "tps": 504.9,
+        "acc": 86.0,
+        "dl": 5.8,
+        "hit": 94.8,
+        "tg_srv": 1527
+      },
+      {
+        "name": "math_reason",
+        "tg": 435,
+        "gen": 1.2424902999773622,
+        "client_tps": 350.1033368292095,
+        "ok": true,
+        "tps": 350.3,
+        "acc": 83.0,
+        "dl": 4.9,
+        "hit": 90.0,
+        "tg_srv": 435
+      },
+      {
+        "name": "prose_tech",
+        "tg": 559,
+        "gen": 2.584860800066963,
+        "client_tps": 216.25922757059826,
+        "ok": true,
+        "tps": 216.3,
+        "acc": 57.0,
+        "dl": 1.9,
+        "hit": 89.6,
+        "tg_srv": 559
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 11759.0
+  },
+  {
+    "name": "b6_tpt16",
+    "ov": {
+      "pool_tpt": "16"
+    },
+    "mixed": 387.9,
+    "pass": "5/5",
+    "per": {
+      "code_lib": 451.7,
+      "code_svg": 398.8,
+      "json_struct": 483.6,
+      "math_reason": 327.3,
+      "prose_tech": 214.7
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.511036299983971,
+        "client_tps": 451.6063746299641,
+        "ok": true,
+        "tps": 451.7,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2518,
+        "gen": 6.314962400007062,
+        "client_tps": 398.7355490821583,
+        "ok": true,
+        "tps": 398.8,
+        "acc": 77.0,
+        "dl": 4.5,
+        "hit": 94.1,
+        "tg_srv": 2518
+      },
+      {
+        "name": "json_struct",
+        "tg": 1527,
+        "gen": 3.158681800006889,
+        "client_tps": 483.42951163889626,
+        "ok": true,
+        "tps": 483.6,
+        "acc": 86.0,
+        "dl": 5.8,
+        "hit": 94.8,
+        "tg_srv": 1527
+      },
+      {
+        "name": "math_reason",
+        "tg": 435,
+        "gen": 1.3295964000280946,
+        "client_tps": 327.1669508061306,
+        "ok": true,
+        "tps": 327.3,
+        "acc": 83.0,
+        "dl": 4.9,
+        "hit": 90.0,
+        "tg_srv": 435
+      },
+      {
+        "name": "prose_tech",
+        "tg": 559,
+        "gen": 2.60490610008128,
+        "client_tps": 214.59506735484928,
+        "ok": true,
+        "tps": 214.7,
+        "acc": 57.0,
+        "dl": 1.9,
+        "hit": 89.6,
+        "tg_srv": 559
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 11651.0
+  },
+  {
+    "name": "b6_tpt20",
+    "ov": {
+      "pool_tpt": "20"
+    },
+    "mixed": 387.9,
+    "pass": "5/5",
+    "per": {
+      "code_lib": 447.6,
+      "code_svg": 397.6,
+      "json_struct": 493.0,
+      "math_reason": 342.9,
+      "prose_tech": 208.5
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.534057000069879,
+        "client_tps": 447.5037459570676,
+        "ok": true,
+        "tps": 447.6,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2518,
+        "gen": 6.335282500018366,
+        "client_tps": 397.456624861275,
+        "ok": true,
+        "tps": 397.6,
+        "acc": 77.0,
+        "dl": 4.5,
+        "hit": 94.1,
+        "tg_srv": 2518
+      },
+      {
+        "name": "json_struct",
+        "tg": 1527,
+        "gen": 3.098190800053999,
+        "client_tps": 492.8682894460166,
+        "ok": true,
+        "tps": 493.0,
+        "acc": 86.0,
+        "dl": 5.8,
+        "hit": 94.8,
+        "tg_srv": 1527
+      },
+      {
+        "name": "math_reason",
+        "tg": 435,
+        "gen": 1.2692360000219196,
+        "client_tps": 342.7258602753842,
+        "ok": true,
+        "tps": 342.9,
+        "acc": 83.0,
+        "dl": 4.9,
+        "hit": 90.0,
+        "tg_srv": 435
+      },
+      {
+        "name": "prose_tech",
+        "tg": 559,
+        "gen": 2.681497599929571,
+        "client_tps": 208.4655977371309,
+        "ok": true,
+        "tps": 208.5,
+        "acc": 57.0,
+        "dl": 1.9,
+        "hit": 89.6,
+        "tg_srv": 559
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 11851.0
+  },
+  {
+    "name": "b6_slope80",
+    "ov": {
+      "spec_row_slope_milli": "80"
+    },
+    "mixed": 369.6,
+    "pass": "4/5",
+    "per": {
+      "code_lib": 424.4,
+      "code_svg": 389.6,
+      "json_struct": 422.5,
+      "math_reason": 323.9,
+      "prose_tech": 212.7
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.673192400019616,
+        "client_tps": 424.2118898705827,
+        "ok": true,
+        "tps": 424.4,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2600,
+        "gen": 6.675485899904743,
+        "client_tps": 389.48475646351096,
+        "ok": false,
+        "tps": 389.6,
+        "acc": 76.0,
+        "dl": 4.4,
+        "hit": 93.9,
+        "tg_srv": 2600
+      },
+      {
+        "name": "json_struct",
+        "tg": 1215,
+        "gen": 2.8763584000989795,
+        "client_tps": 422.40911284149786,
+        "ok": true,
+        "tps": 422.5,
+        "acc": 80.0,
+        "dl": 4.7,
+        "hit": 94.2,
+        "tg_srv": 1215
+      },
+      {
+        "name": "math_reason",
+        "tg": 242,
+        "gen": 0.7477303000632674,
+        "client_tps": 323.64610606193673,
+        "ok": true,
+        "tps": 323.9,
+        "acc": 78.0,
+        "dl": 4.7,
+        "hit": 88.5,
+        "tg_srv": 242
+      },
+      {
+        "name": "prose_tech",
+        "tg": 539,
+        "gen": 2.534419099916704,
+        "client_tps": 212.67200835793682,
+        "ok": true,
+        "tps": 212.7,
+        "acc": 61.0,
+        "dl": 1.8,
+        "hit": 90.2,
+        "tg_srv": 539
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "mem_avg": 11755.0
+  },
+  {
+    "name": "b6_slope160",
+    "ov": {
+      "spec_row_slope_milli": "160"
+    },
+    "mixed": 384.7,
+    "pass": "4/5",
+    "per": {
+      "code_lib": 451.4,
+      "code_svg": 388.4,
+      "json_struct": 465.7,
+      "math_reason": 326.3,
+      "prose_tech": 224.3
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.513615000061691,
+        "client_tps": 451.14307480348765,
+        "ok": true,
+        "tps": 451.4,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2600,
+        "gen": 6.694608199992217,
+        "client_tps": 388.37224260607553,
+        "ok": false,
+        "tps": 388.4,
+        "acc": 76.0,
+        "dl": 4.4,
+        "hit": 93.9,
+        "tg_srv": 2600
+      },
+      {
+        "name": "json_struct",
+        "tg": 1554,
+        "gen": 3.337921099970117,
+        "client_tps": 465.5592368597065,
+        "ok": true,
+        "tps": 465.7,
+        "acc": 87.0,
+        "dl": 5.2,
+        "hit": 94.5,
+        "tg_srv": 1554
+      },
+      {
+        "name": "math_reason",
+        "tg": 292,
+        "gen": 0.8955471999943256,
+        "client_tps": 326.0576326985894,
+        "ok": true,
+        "tps": 326.3,
+        "acc": 78.0,
+        "dl": 4.6,
+        "hit": 89.3,
+        "tg_srv": 292
+      },
+      {
+        "name": "prose_tech",
+        "tg": 573,
+        "gen": 2.5550147000467405,
+        "client_tps": 224.26485451904358,
+        "ok": true,
+        "tps": 224.3,
+        "acc": 61.0,
+        "dl": 2.0,
+        "hit": 89.9,
+        "tg_srv": 573
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 11990.0
+  },
+  {
+    "name": "b6_slope200",
+    "ov": {
+      "spec_row_slope_milli": "200"
+    },
+    "mixed": 379.6,
+    "pass": "5/5",
+    "per": {
+      "code_lib": 438.7,
+      "code_svg": 410.1,
+      "json_struct": 441.9,
+      "math_reason": 350.9,
+      "prose_tech": 203.1
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.5858159000054,
+        "client_tps": 438.54630176789914,
+        "ok": true,
+        "tps": 438.7,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2570,
+        "gen": 6.266609500045888,
+        "client_tps": 410.1101241398847,
+        "ok": true,
+        "tps": 410.1,
+        "acc": 78.0,
+        "dl": 4.6,
+        "hit": 94.2,
+        "tg_srv": 2570
+      },
+      {
+        "name": "json_struct",
+        "tg": 1368,
+        "gen": 3.0964207000797614,
+        "client_tps": 441.80043104761614,
+        "ok": true,
+        "tps": 441.9,
+        "acc": 80.0,
+        "dl": 4.7,
+        "hit": 94.5,
+        "tg_srv": 1368
+      },
+      {
+        "name": "math_reason",
+        "tg": 371,
+        "gen": 1.0586254999507219,
+        "client_tps": 350.45443361913135,
+        "ok": true,
+        "tps": 350.9,
+        "acc": 79.0,
+        "dl": 4.7,
+        "hit": 90.2,
+        "tg_srv": 371
+      },
+      {
+        "name": "prose_tech",
+        "tg": 583,
+        "gen": 2.871469400008209,
+        "client_tps": 203.03193897811806,
+        "ok": true,
+        "tps": 203.1,
+        "acc": 55.0,
+        "dl": 1.7,
+        "hit": 90.0,
+        "tg_srv": 583
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2",
+      "P4"
+    ],
+    "mem_avg": 11824.0
+  },
+  {
+    "name": "b6_tpt12_s160",
+    "ov": {
+      "pool_tpt": "12",
+      "spec_row_slope_milli": "160"
+    },
+    "mixed": 380.6,
+    "pass": "4/5",
+    "per": {
+      "code_lib": 434.9,
+      "code_svg": 388.8,
+      "json_struct": 467.2,
+      "math_reason": 333.3,
+      "prose_tech": 214.6
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.6080594999948516,
+        "client_tps": 434.8060310749193,
+        "ok": true,
+        "tps": 434.9,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2600,
+        "gen": 6.689289500005543,
+        "client_tps": 388.68104004137444,
+        "ok": false,
+        "tps": 388.8,
+        "acc": 76.0,
+        "dl": 4.4,
+        "hit": 93.9,
+        "tg_srv": 2600
+      },
+      {
+        "name": "json_struct",
+        "tg": 1554,
+        "gen": 3.3270500999642536,
+        "client_tps": 467.08043260806215,
+        "ok": true,
+        "tps": 467.2,
+        "acc": 87.0,
+        "dl": 5.2,
+        "hit": 94.5,
+        "tg_srv": 1554
+      },
+      {
+        "name": "math_reason",
+        "tg": 292,
+        "gen": 0.8769522000802681,
+        "client_tps": 332.97139795449857,
+        "ok": true,
+        "tps": 333.3,
+        "acc": 78.0,
+        "dl": 4.6,
+        "hit": 89.3,
+        "tg_srv": 292
+      },
+      {
+        "name": "prose_tech",
+        "tg": 573,
+        "gen": 2.6709337000502273,
+        "client_tps": 214.53171974625377,
+        "ok": true,
+        "tps": 214.6,
+        "acc": 61.0,
+        "dl": 2.0,
+        "hit": 89.9,
+        "tg_srv": 573
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 12039.0
+  },
+  {
+    "name": "b6_tpt16_s200",
+    "ov": {
+      "pool_tpt": "16",
+      "spec_row_slope_milli": "200"
+    },
+    "mixed": 378.5,
+    "pass": "5/5",
+    "per": {
+      "code_lib": 443.9,
+      "code_svg": 406.0,
+      "json_struct": 433.2,
+      "math_reason": 353.7,
+      "prose_tech": 206.0
+    },
+    "rows": [
+      {
+        "name": "code_lib",
+        "tg": 1134,
+        "gen": 2.555343299987726,
+        "client_tps": 443.77598892698563,
+        "ok": true,
+        "tps": 443.9,
+        "acc": 85.0,
+        "dl": 6.0,
+        "hit": 93.5,
+        "tg_srv": 1134
+      },
+      {
+        "name": "code_svg",
+        "tg": 2570,
+        "gen": 6.33050300006289,
+        "client_tps": 405.97089993867286,
+        "ok": true,
+        "tps": 406.0,
+        "acc": 78.0,
+        "dl": 4.6,
+        "hit": 94.2,
+        "tg_srv": 2570
+      },
+      {
+        "name": "json_struct",
+        "tg": 1368,
+        "gen": 3.158731200033799,
+        "client_tps": 433.08528436524205,
+        "ok": true,
+        "tps": 433.2,
+        "acc": 80.0,
+        "dl": 4.7,
+        "hit": 94.5,
+        "tg_srv": 1368
+      },
+      {
+        "name": "math_reason",
+        "tg": 371,
+        "gen": 1.0498827000847086,
+        "client_tps": 353.3728100958957,
+        "ok": true,
+        "tps": 353.7,
+        "acc": 79.0,
+        "dl": 4.7,
+        "hit": 90.2,
+        "tg_srv": 371
+      },
+      {
+        "name": "prose_tech",
+        "tg": 583,
+        "gen": 2.8307758000446483,
+        "client_tps": 205.95060901354486,
+        "ok": true,
+        "tps": 206.0,
+        "acc": 55.0,
+        "dl": 1.7,
+        "hit": 90.0,
+        "tg_srv": 583
+      }
+    ],
+    "pstates": [
+      "P0",
+      "P2"
+    ],
+    "mem_avg": 11940.0
+  }
+]

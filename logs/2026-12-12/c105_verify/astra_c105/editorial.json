@@ -1,0 +1,5528 @@
+{
+  "name": "editorial",
+  "kind": "prose",
+  "turns": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "**One Room, One Choice: Why Our Library Should Build a Recording Studio**\n\nThe last uncommitted room in our public library is about to get a purpose, and the community deserves a say in what that purpose will be. Two proposals are on the table: convert the space into a free recording studio or turn it into a quiet reading room. I believe the recording studio is the better choice, and I want to explain why, acknowledge the real appeal of the alternative, and suggest a fair way to judge the outcome down the road.\n\nStart with what a library already does well. Quiet reading rooms exist in every branch, in every school, in every coffee shop with a corner sofa. A library that adds another silent room is optimizing for the least distinctive thing it could offer. Meanwhile, the demand for creative production space in our neighborhood is growing and underserved. Local musicians, podcasters, oral historians, language learners, and kids who want to experiment with sound have almost no free or low-cost place to do the work. A recording studio in the library would fill a gap that no other institution in our community is addressing.\n\nThe case for a quiet reading room is not weak, and pretending otherwise would be dishonest. Many residents, especially older patrons and those who use the library as a refuge from noise and chaos at home, value the calm. A reading room requires no specialized equipment, no maintenance schedule, no booking system. It is simple, cheap, and immediately useful. For someone who has relied on the library as a quiet sanctuary for years, the idea of replacing that with a room that buzzes with microphones and headphone cables is genuinely unwelcome. That concern deserves respect, not dismissal.\n\nBut the concern can be addressed without abandoning the studio idea. The library has other spaces. If a quiet reading room is what some patrons need, the existing rooms can be reprogrammed to serve that function more intentionally, perhaps by designating one as a permanent no-talking zone with comfortable seating and a curated collection. The last room, however, represents a unique opportunity that no other space can replicate. A recording studio requires controlled acoustics, specific equipment, and a dedicated environment. You cannot set one up in a hallway or a corner of an already-busy branch. This room, or nothing.\n\nSo what happens in six months? How do we know if the studio was the right call?\n\nThe simplest honest measure is usage data, paired with a brief community check-in. Track how many people book the studio each week, what they use it for, and whether demand outpaces capacity. If the studio is booked solid every available hour and people are turning away, the choice is clearly validated. If bookings are sparse after the first two months, that is a signal worth acting on. Alongside the numbers, distribute a short anonymous survey to library visitors at the three-month and six-month marks, asking one question: do you feel the library is better for this room's purpose, or would you prefer a different use? Keep the question open-ended enough that people can suggest alternatives without feeling boxed in.\n\nSet a clear threshold in advance so the review is not a debate but a decision. If the studio is used by fewer than a reasonable number of people per week by month six, and the survey shows a clear preference for a quiet space, the library board should be willing to revisit the decision. Committing to a check-in point like this is not a lack of confidence in the studio. It is good governance. It tells the community that the library is paying attention, not just building things and hoping for the best.\n\nThere is also a middle path worth keeping in mind. If the studio underperforms, the room does not have to sit empty. A second review at the one-year mark could explore hybrid uses, a part-studio, part-reading nook, or a flexible space that shifts between purposes depending on the time of day. The point is not that the studio is the only correct answer. The point is that it is the most interesting one, the one that serves people the library is not already serving, and the one that turns a passive room into an active resource.\n\nEvery community library makes trade-offs. This one has a chance to make a bold one. A recording studio says something about what a public library can be in 2024: not just a place that stores books, but a place that helps people make things, tell stories, and find their voice, literally."
+      },
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 103,
+        "completion_tokens": 915,
+        "total_tokens": 1018,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 103,
+        "prompt_ms": 308.1,
+        "prompt_per_token_ms": 2.991,
+        "prompt_per_second": 334.3,
+        "predicted_n": 915,
+        "predicted_ms": 4104.5,
+        "predicted_per_token_ms": 4.486,
+        "predicted_per_second": 222.9,
+        "draft_n": 666,
+        "draft_n_accepted": 389
+      },
+      "wall": 4.481601000064984,
+      "first_delta": 0.376463,
+      "events": [
+        [
+          0.376463,
+          {
+            "content": "**"
+          }
+        ],
+        [
+          0.385102,
+          {
+            "content": "One"
+          }
+        ],
+        [
+          0.396782,
+          {
+            "content": " Room"
+          }
+        ],
+        [
+          0.396818,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.396825,
+          {
+            "content": " One"
+          }
+        ],
+        [
+          0.405302,
+          {
+            "content": " Choice"
+          }
+        ],
+        [
+          0.414886,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          0.422182,
+          {
+            "content": " Why"
+          }
+        ],
+        [
+          0.43182,
+          {
+            "content": " Our"
+          }
+        ],
+        [
+          0.438801,
+          {
+            "content": " Library"
+          }
+        ],
+        [
+          0.446253,
+          {
+            "content": " Should"
+          }
+        ],
+        [
+          0.446267,
+          {
+            "content": " Build"
+          }
+        ],
+        [
+          0.453413,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.45345,
+          {
+            "content": " Recording"
+          }
+        ],
+        [
+          0.461813,
+          {
+            "content": " Studio"
+          }
+        ],
+        [
+          0.469184,
+          {
+            "content": "**"
+          }
+        ],
+        [
+          0.476723,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          0.476754,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          0.482944,
+          {
+            "content": " last"
+          }
+        ],
+        [
+          0.491311,
+          {
+            "content": " un"
+          }
+        ],
+        [
+          0.500145,
+          {
+            "content": "committed"
+          }
+        ],
+        [
+          0.508665,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          0.508693,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.5087,
+          {
+            "content": " our"
+          }
+        ],
+        [
+          0.51536,
+          {
+            "content": " public"
+          }
+        ],
+        [
+          0.52431,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          0.524338,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          0.524345,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          0.531805,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.531892,
+          {
+            "content": " get"
+          }
+        ],
+        [
+          0.538335,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.544616,
+          {
+            "content": " purpose"
+          }
+        ],
+        [
+          0.552623,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.552654,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          0.552666,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.560219,
+          {
+            "content": " community"
+          }
+        ],
+        [
+          0.560343,
+          {
+            "content": " deserves"
+          }
+        ],
+        [
+          0.56777,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.567807,
+          {
+            "content": " say"
+          }
+        ],
+        [
+          0.574494,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.582801,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          0.582843,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          0.591422,
+          {
+            "content": " purpose"
+          }
+        ],
+        [
+          0.591455,
+          {
+            "content": " will"
+          }
+        ],
+        [
+          0.600131,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          0.600165,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.600197,
+          {
+            "content": " Two"
+          }
+        ],
+        [
+          0.607635,
+          {
+            "content": " proposals"
+          }
+        ],
+        [
+          0.615197,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          0.625118,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          0.625151,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.625177,
+          {
+            "content": " table"
+          }
+        ],
+        [
+          0.625189,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          0.625236,
+          {
+            "content": " convert"
+          }
+        ],
+        [
+          0.631764,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.641324,
+          {
+            "content": " space"
+          }
+        ],
+        [
+          0.641353,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          0.641364,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.641407,
+          {
+            "content": " free"
+          }
+        ],
+        [
+          0.641427,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          0.651323,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          0.651359,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          0.660997,
+          {
+            "content": " turn"
+          }
+        ],
+        [
+          0.661034,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          0.661164,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          0.672383,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.672419,
+          {
+            "content": " quiet"
+          }
+        ],
+        [
+          0.672427,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          0.672437,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          0.672447,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.672489,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          0.678923,
+          {
+            "content": " believe"
+          }
+        ],
+        [
+          0.690489,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.690527,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          0.690539,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          0.690577,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          0.700905,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.700946,
+          {
+            "content": " better"
+          }
+        ],
+        [
+          0.709288,
+          {
+            "content": " choice"
+          }
+        ],
+        [
+          0.709321,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.709329,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          0.717179,
+          {
+            "content": " I"
+          }
+        ],
+        [
+          0.717212,
+          {
+            "content": " want"
+          }
+        ],
+        [
+          0.717273,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.717295,
+          {
+            "content": " explain"
+          }
+        ],
+        [
+          0.726254,
+          {
+            "content": " why"
+          }
+        ],
+        [
+          0.726285,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.733567,
+          {
+            "content": " acknowledge"
+          }
+        ],
+        [
+          0.741578,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.741595,
+          {
+            "content": " real"
+          }
+        ],
+        [
+          0.750501,
+          {
+            "content": " appeal"
+          }
+        ],
+        [
+          0.759295,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          0.759323,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.759338,
+          {
+            "content": " alternative"
+          }
+        ],
+        [
+          0.768229,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.768254,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          0.768287,
+          {
+            "content": " suggest"
+          }
+        ],
+        [
+          0.775449,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.775474,
+          {
+            "content": " fair"
+          }
+        ],
+        [
+          0.783476,
+          {
+            "content": " way"
+          }
+        ],
+        [
+          0.783617,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          0.783639,
+          {
+            "content": " judge"
+          }
+        ],
+        [
+          0.792082,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.799813,
+          {
+            "content": " outcome"
+          }
+        ],
+        [
+          0.799859,
+          {
+            "content": " down"
+          }
+        ],
+        [
+          0.807526,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          0.817408,
+          {
+            "content": " road"
+          }
+        ],
+        [
+          0.817434,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.817495,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          0.817524,
+          {
+            "content": "Start"
+          }
+        ],
+        [
+          0.825243,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          0.825267,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          0.833507,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.841131,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          0.841251,
+          {
+            "content": " already"
+          }
+        ],
+        [
+          0.847524,
+          {
+            "content": " does"
+          }
+        ],
+        [
+          0.855377,
+          {
+            "content": " well"
+          }
+        ],
+        [
+          0.864494,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.864522,
+          {
+            "content": " Quiet"
+          }
+        ],
+        [
+          0.872098,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          0.872158,
+          {
+            "content": " rooms"
+          }
+        ],
+        [
+          0.87968,
+          {
+            "content": " exist"
+          }
+        ],
+        [
+          0.887365,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.88739,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          0.894917,
+          {
+            "content": " branch"
+          }
+        ],
+        [
+          0.90246,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.902487,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.909263,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          0.909314,
+          {
+            "content": " school"
+          }
+        ],
+        [
+          0.917856,
+          {
+            "content": ","
+          }
+        ],
+        [
+          0.917891,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          0.917899,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          0.92411,
+          {
+            "content": " coffee"
+          }
+        ],
+        [
+          0.932491,
+          {
+            "content": " shop"
+          }
+        ],
+        [
+          0.932523,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          0.939454,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          0.939482,
+          {
+            "content": " corner"
+          }
+        ],
+        [
+          0.947753,
+          {
+            "content": " sofa"
+          }
+        ],
+        [
+          0.955756,
+          {
+            "content": "."
+          }
+        ],
+        [
+          0.955793,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          0.963301,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          0.963337,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          0.969788,
+          {
+            "content": " adds"
+          }
+        ],
+        [
+          0.978406,
+          {
+            "content": " another"
+          }
+        ],
+        [
+          0.986397,
+          {
+            "content": " silent"
+          }
+        ],
+        [
+          0.993682,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          0.993716,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.000996,
+          {
+            "content": " optimizing"
+          }
+        ],
+        [
+          1.009226,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          1.009262,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.016525,
+          {
+            "content": " least"
+          }
+        ],
+        [
+          1.016558,
+          {
+            "content": " distinctive"
+          }
+        ],
+        [
+          1.022881,
+          {
+            "content": " thing"
+          }
+        ],
+        [
+          1.030044,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          1.030073,
+          {
+            "content": " could"
+          }
+        ],
+        [
+          1.038549,
+          {
+            "content": " offer"
+          }
+        ],
+        [
+          1.038579,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.038588,
+          {
+            "content": " Meanwhile"
+          }
+        ],
+        [
+          1.04637,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.046396,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.046549,
+          {
+            "content": " demand"
+          }
+        ],
+        [
+          1.053756,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          1.053779,
+          {
+            "content": " creative"
+          }
+        ],
+        [
+          1.061222,
+          {
+            "content": " production"
+          }
+        ],
+        [
+          1.068069,
+          {
+            "content": " space"
+          }
+        ],
+        [
+          1.076019,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.083595,
+          {
+            "content": " our"
+          }
+        ],
+        [
+          1.090732,
+          {
+            "content": " neighborhood"
+          }
+        ],
+        [
+          1.098868,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.098893,
+          {
+            "content": " growing"
+          }
+        ],
+        [
+          1.10552,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.112173,
+          {
+            "content": " unders"
+          }
+        ],
+        [
+          1.12038,
+          {
+            "content": "erved"
+          }
+        ],
+        [
+          1.120405,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.120454,
+          {
+            "content": " Local"
+          }
+        ],
+        [
+          1.127849,
+          {
+            "content": " musicians"
+          }
+        ],
+        [
+          1.135251,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.135278,
+          {
+            "content": " podcast"
+          }
+        ],
+        [
+          1.14393,
+          {
+            "content": "ers"
+          }
+        ],
+        [
+          1.143963,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.143976,
+          {
+            "content": " oral"
+          }
+        ],
+        [
+          1.151216,
+          {
+            "content": " historians"
+          }
+        ],
+        [
+          1.159037,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.159069,
+          {
+            "content": " language"
+          }
+        ],
+        [
+          1.167518,
+          {
+            "content": " learners"
+          }
+        ],
+        [
+          1.17501,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.175038,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.182643,
+          {
+            "content": " kids"
+          }
+        ],
+        [
+          1.190301,
+          {
+            "content": " who"
+          }
+        ],
+        [
+          1.190339,
+          {
+            "content": " want"
+          }
+        ],
+        [
+          1.199654,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.199691,
+          {
+            "content": " experiment"
+          }
+        ],
+        [
+          1.207538,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          1.207573,
+          {
+            "content": " sound"
+          }
+        ],
+        [
+          1.21638,
+          {
+            "content": " have"
+          }
+        ],
+        [
+          1.22428,
+          {
+            "content": " almost"
+          }
+        ],
+        [
+          1.233479,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          1.233535,
+          {
+            "content": " free"
+          }
+        ],
+        [
+          1.240956,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          1.251826,
+          {
+            "content": " low"
+          }
+        ],
+        [
+          1.25923,
+          {
+            "content": "-cost"
+          }
+        ],
+        [
+          1.267612,
+          {
+            "content": " place"
+          }
+        ],
+        [
+          1.275085,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          1.27511,
+          {
+            "content": " do"
+          }
+        ],
+        [
+          1.284596,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.294365,
+          {
+            "content": " work"
+          }
+        ],
+        [
+          1.294479,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.29453,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          1.306065,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          1.3061,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          1.306108,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.314827,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.314864,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          1.314877,
+          {
+            "content": " would"
+          }
+        ],
+        [
+          1.32222,
+          {
+            "content": " fill"
+          }
+        ],
+        [
+          1.330538,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.33888,
+          {
+            "content": " gap"
+          }
+        ],
+        [
+          1.338916,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          1.338923,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          1.347266,
+          {
+            "content": " other"
+          }
+        ],
+        [
+          1.354876,
+          {
+            "content": " institution"
+          }
+        ],
+        [
+          1.354946,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          1.363553,
+          {
+            "content": " our"
+          }
+        ],
+        [
+          1.371032,
+          {
+            "content": " community"
+          }
+        ],
+        [
+          1.371057,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.378319,
+          {
+            "content": " addressing"
+          }
+        ],
+        [
+          1.387254,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.387379,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.395671,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          1.395733,
+          {
+            "content": " case"
+          }
+        ],
+        [
+          1.403057,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          1.403123,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.412655,
+          {
+            "content": " quiet"
+          }
+        ],
+        [
+          1.412701,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          1.412722,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          1.412758,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.412795,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          1.419912,
+          {
+            "content": " weak"
+          }
+        ],
+        [
+          1.429027,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.429089,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.429174,
+          {
+            "content": " pretending"
+          }
+        ],
+        [
+          1.43669,
+          {
+            "content": " otherwise"
+          }
+        ],
+        [
+          1.436739,
+          {
+            "content": " would"
+          }
+        ],
+        [
+          1.446124,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          1.446174,
+          {
+            "content": " dishonest"
+          }
+        ],
+        [
+          1.453588,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.45368,
+          {
+            "content": " Many"
+          }
+        ],
+        [
+          1.461203,
+          {
+            "content": " residents"
+          }
+        ],
+        [
+          1.468054,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.475422,
+          {
+            "content": " especially"
+          }
+        ],
+        [
+          1.475465,
+          {
+            "content": " older"
+          }
+        ],
+        [
+          1.483735,
+          {
+            "content": " patrons"
+          }
+        ],
+        [
+          1.49116,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.491647,
+          {
+            "content": " those"
+          }
+        ],
+        [
+          1.499184,
+          {
+            "content": " who"
+          }
+        ],
+        [
+          1.499208,
+          {
+            "content": " use"
+          }
+        ],
+        [
+          1.507705,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.507734,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          1.507745,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          1.515279,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.515307,
+          {
+            "content": " refuge"
+          }
+        ],
+        [
+          1.515379,
+          {
+            "content": " from"
+          }
+        ],
+        [
+          1.522341,
+          {
+            "content": " noise"
+          }
+        ],
+        [
+          1.53057,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.538723,
+          {
+            "content": " chaos"
+          }
+        ],
+        [
+          1.546216,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          1.555627,
+          {
+            "content": " home"
+          }
+        ],
+        [
+          1.555661,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.555673,
+          {
+            "content": " value"
+          }
+        ],
+        [
+          1.562854,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.56293,
+          {
+            "content": " calm"
+          }
+        ],
+        [
+          1.570412,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.570454,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          1.577459,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          1.584819,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          1.584902,
+          {
+            "content": " requires"
+          }
+        ],
+        [
+          1.592148,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          1.592272,
+          {
+            "content": " specialized"
+          }
+        ],
+        [
+          1.601463,
+          {
+            "content": " equipment"
+          }
+        ],
+        [
+          1.601512,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.601581,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          1.601655,
+          {
+            "content": " maintenance"
+          }
+        ],
+        [
+          1.610246,
+          {
+            "content": " schedule"
+          }
+        ],
+        [
+          1.610287,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.610322,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          1.616628,
+          {
+            "content": " booking"
+          }
+        ],
+        [
+          1.624129,
+          {
+            "content": " system"
+          }
+        ],
+        [
+          1.632356,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.639617,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          1.639678,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.647772,
+          {
+            "content": " simple"
+          }
+        ],
+        [
+          1.647799,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.647839,
+          {
+            "content": " cheap"
+          }
+        ],
+        [
+          1.65578,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.655835,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.655863,
+          {
+            "content": " immediately"
+          }
+        ],
+        [
+          1.662348,
+          {
+            "content": " useful"
+          }
+        ],
+        [
+          1.670558,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.670609,
+          {
+            "content": " For"
+          }
+        ],
+        [
+          1.678249,
+          {
+            "content": " someone"
+          }
+        ],
+        [
+          1.685698,
+          {
+            "content": " who"
+          }
+        ],
+        [
+          1.685872,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          1.692407,
+          {
+            "content": " relied"
+          }
+        ],
+        [
+          1.700931,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          1.700958,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.700972,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          1.701008,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          1.707629,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.70767,
+          {
+            "content": " quiet"
+          }
+        ],
+        [
+          1.715025,
+          {
+            "content": " sanctuary"
+          }
+        ],
+        [
+          1.722456,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          1.722514,
+          {
+            "content": " years"
+          }
+        ],
+        [
+          1.730264,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.730402,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.737692,
+          {
+            "content": " idea"
+          }
+        ],
+        [
+          1.745243,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          1.745419,
+          {
+            "content": " replacing"
+          }
+        ],
+        [
+          1.751771,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          1.76049,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          1.767563,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.767618,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          1.777209,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          1.777243,
+          {
+            "content": " buzz"
+          }
+        ],
+        [
+          1.786229,
+          {
+            "content": "es"
+          }
+        ],
+        [
+          1.786262,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          1.793853,
+          {
+            "content": " micro"
+          }
+        ],
+        [
+          1.800436,
+          {
+            "content": "phones"
+          }
+        ],
+        [
+          1.80766,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          1.815209,
+          {
+            "content": " headphone"
+          }
+        ],
+        [
+          1.822677,
+          {
+            "content": " cables"
+          }
+        ],
+        [
+          1.830478,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          1.837563,
+          {
+            "content": " genuinely"
+          }
+        ],
+        [
+          1.845319,
+          {
+            "content": " unw"
+          }
+        ],
+        [
+          1.84535,
+          {
+            "content": "elcome"
+          }
+        ],
+        [
+          1.853103,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.853133,
+          {
+            "content": " That"
+          }
+        ],
+        [
+          1.860161,
+          {
+            "content": " concern"
+          }
+        ],
+        [
+          1.860203,
+          {
+            "content": " deserves"
+          }
+        ],
+        [
+          1.866465,
+          {
+            "content": " respect"
+          }
+        ],
+        [
+          1.87394,
+          {
+            "content": ","
+          }
+        ],
+        [
+          1.873993,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          1.881982,
+          {
+            "content": " dismissal"
+          }
+        ],
+        [
+          1.890227,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.89039,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          1.890461,
+          {
+            "content": "But"
+          }
+        ],
+        [
+          1.89739,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.897467,
+          {
+            "content": " concern"
+          }
+        ],
+        [
+          1.904688,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          1.912332,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          1.912464,
+          {
+            "content": " addressed"
+          }
+        ],
+        [
+          1.92065,
+          {
+            "content": " without"
+          }
+        ],
+        [
+          1.927262,
+          {
+            "content": " abandoning"
+          }
+        ],
+        [
+          1.936084,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          1.936117,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          1.936124,
+          {
+            "content": " idea"
+          }
+        ],
+        [
+          1.94451,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.944537,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          1.952085,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          1.952115,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          1.959354,
+          {
+            "content": " other"
+          }
+        ],
+        [
+          1.966892,
+          {
+            "content": " spaces"
+          }
+        ],
+        [
+          1.973225,
+          {
+            "content": "."
+          }
+        ],
+        [
+          1.979769,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          1.986479,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          1.994952,
+          {
+            "content": " quiet"
+          }
+        ],
+        [
+          1.994991,
+          {
+            "content": " reading"
+          }
+        ],
+        [
+          1.994999,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          1.995009,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.001772,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          2.008397,
+          {
+            "content": " some"
+          }
+        ],
+        [
+          2.015659,
+          {
+            "content": " patrons"
+          }
+        ],
+        [
+          2.024087,
+          {
+            "content": " need"
+          }
+        ],
+        [
+          2.024114,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.024124,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.031433,
+          {
+            "content": " existing"
+          }
+        ],
+        [
+          2.038993,
+          {
+            "content": " rooms"
+          }
+        ],
+        [
+          2.04646,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          2.046495,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          2.054736,
+          {
+            "content": " re"
+          }
+        ],
+        [
+          2.054772,
+          {
+            "content": "program"
+          }
+        ],
+        [
+          2.06277,
+          {
+            "content": "med"
+          }
+        ],
+        [
+          2.062804,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          2.062816,
+          {
+            "content": " serve"
+          }
+        ],
+        [
+          2.072439,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.072481,
+          {
+            "content": " function"
+          }
+        ],
+        [
+          2.080037,
+          {
+            "content": " more"
+          }
+        ],
+        [
+          2.088181,
+          {
+            "content": " intentionally"
+          }
+        ],
+        [
+          2.095386,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.095413,
+          {
+            "content": " perhaps"
+          }
+        ],
+        [
+          2.102702,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          2.110163,
+          {
+            "content": " design"
+          }
+        ],
+        [
+          2.118297,
+          {
+            "content": "ating"
+          }
+        ],
+        [
+          2.118343,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          2.125772,
+          {
+            "content": " as"
+          }
+        ],
+        [
+          2.133481,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.133517,
+          {
+            "content": " permanent"
+          }
+        ],
+        [
+          2.140751,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          2.147636,
+          {
+            "content": "-t"
+          }
+        ],
+        [
+          2.154453,
+          {
+            "content": "alking"
+          }
+        ],
+        [
+          2.161642,
+          {
+            "content": " zone"
+          }
+        ],
+        [
+          2.169536,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          2.176708,
+          {
+            "content": " comfortable"
+          }
+        ],
+        [
+          2.184049,
+          {
+            "content": " seating"
+          }
+        ],
+        [
+          2.192155,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.199053,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.20582,
+          {
+            "content": " curated"
+          }
+        ],
+        [
+          2.213329,
+          {
+            "content": " collection"
+          }
+        ],
+        [
+          2.221064,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.228162,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          2.235818,
+          {
+            "content": " last"
+          }
+        ],
+        [
+          2.243591,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          2.243718,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.250461,
+          {
+            "content": " however"
+          }
+        ],
+        [
+          2.258277,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.258334,
+          {
+            "content": " represents"
+          }
+        ],
+        [
+          2.264979,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.27157,
+          {
+            "content": " unique"
+          }
+        ],
+        [
+          2.279362,
+          {
+            "content": " opportunity"
+          }
+        ],
+        [
+          2.279488,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.28631,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          2.294367,
+          {
+            "content": " other"
+          }
+        ],
+        [
+          2.294434,
+          {
+            "content": " space"
+          }
+        ],
+        [
+          2.294457,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          2.303447,
+          {
+            "content": " replicate"
+          }
+        ],
+        [
+          2.311038,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.311079,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          2.318742,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          2.326641,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          2.326714,
+          {
+            "content": " requires"
+          }
+        ],
+        [
+          2.333268,
+          {
+            "content": " controlled"
+          }
+        ],
+        [
+          2.339919,
+          {
+            "content": " ac"
+          }
+        ],
+        [
+          2.348836,
+          {
+            "content": "oust"
+          }
+        ],
+        [
+          2.348949,
+          {
+            "content": "ics"
+          }
+        ],
+        [
+          2.349051,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.349103,
+          {
+            "content": " specific"
+          }
+        ],
+        [
+          2.35799,
+          {
+            "content": " equipment"
+          }
+        ],
+        [
+          2.358005,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.358012,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.358017,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.364926,
+          {
+            "content": " dedicated"
+          }
+        ],
+        [
+          2.364952,
+          {
+            "content": " environment"
+          }
+        ],
+        [
+          2.372177,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.379128,
+          {
+            "content": " You"
+          }
+        ],
+        [
+          2.387536,
+          {
+            "content": " cannot"
+          }
+        ],
+        [
+          2.387589,
+          {
+            "content": " set"
+          }
+        ],
+        [
+          2.394585,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          2.402871,
+          {
+            "content": " up"
+          }
+        ],
+        [
+          2.4029,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          2.402916,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.409398,
+          {
+            "content": " hallway"
+          }
+        ],
+        [
+          2.418017,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          2.418079,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.418124,
+          {
+            "content": " corner"
+          }
+        ],
+        [
+          2.425684,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          2.436051,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          2.443508,
+          {
+            "content": " already"
+          }
+        ],
+        [
+          2.452038,
+          {
+            "content": "-b"
+          }
+        ],
+        [
+          2.458711,
+          {
+            "content": "usy"
+          }
+        ],
+        [
+          2.467406,
+          {
+            "content": " branch"
+          }
+        ],
+        [
+          2.475366,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.475397,
+          {
+            "content": " This"
+          }
+        ],
+        [
+          2.48315,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          2.490462,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.497149,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          2.503379,
+          {
+            "content": " nothing"
+          }
+        ],
+        [
+          2.511947,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.519389,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.519417,
+          {
+            "content": "So"
+          }
+        ],
+        [
+          2.527042,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          2.533751,
+          {
+            "content": " happens"
+          }
+        ],
+        [
+          2.541365,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          2.550647,
+          {
+            "content": " six"
+          }
+        ],
+        [
+          2.550686,
+          {
+            "content": " months"
+          }
+        ],
+        [
+          2.550824,
+          {
+            "content": "?"
+          }
+        ],
+        [
+          2.550906,
+          {
+            "content": " How"
+          }
+        ],
+        [
+          2.5584,
+          {
+            "content": " do"
+          }
+        ],
+        [
+          2.566571,
+          {
+            "content": " we"
+          }
+        ],
+        [
+          2.566604,
+          {
+            "content": " know"
+          }
+        ],
+        [
+          2.566638,
+          {
+            "content": " if"
+          }
+        ],
+        [
+          2.574589,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.574627,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          2.582076,
+          {
+            "content": " was"
+          }
+        ],
+        [
+          2.582105,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.589375,
+          {
+            "content": " right"
+          }
+        ],
+        [
+          2.589397,
+          {
+            "content": " call"
+          }
+        ],
+        [
+          2.596919,
+          {
+            "content": "?"
+          }
+        ],
+        [
+          2.596946,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          2.603891,
+          {
+            "content": "The"
+          }
+        ],
+        [
+          2.610341,
+          {
+            "content": " simplest"
+          }
+        ],
+        [
+          2.618796,
+          {
+            "content": " honest"
+          }
+        ],
+        [
+          2.626984,
+          {
+            "content": " measure"
+          }
+        ],
+        [
+          2.627016,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.627027,
+          {
+            "content": " usage"
+          }
+        ],
+        [
+          2.633713,
+          {
+            "content": " data"
+          }
+        ],
+        [
+          2.641615,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.641645,
+          {
+            "content": " paired"
+          }
+        ],
+        [
+          2.649095,
+          {
+            "content": " with"
+          }
+        ],
+        [
+          2.64912,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.655864,
+          {
+            "content": " brief"
+          }
+        ],
+        [
+          2.66299,
+          {
+            "content": " community"
+          }
+        ],
+        [
+          2.671547,
+          {
+            "content": " check"
+          }
+        ],
+        [
+          2.679336,
+          {
+            "content": "-in"
+          }
+        ],
+        [
+          2.68706,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.687089,
+          {
+            "content": " Track"
+          }
+        ],
+        [
+          2.694215,
+          {
+            "content": " how"
+          }
+        ],
+        [
+          2.702659,
+          {
+            "content": " many"
+          }
+        ],
+        [
+          2.702699,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          2.702716,
+          {
+            "content": " book"
+          }
+        ],
+        [
+          2.711626,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.711657,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          2.711669,
+          {
+            "content": " each"
+          }
+        ],
+        [
+          2.720026,
+          {
+            "content": " week"
+          }
+        ],
+        [
+          2.727504,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.727541,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          2.733929,
+          {
+            "content": " they"
+          }
+        ],
+        [
+          2.742071,
+          {
+            "content": " use"
+          }
+        ],
+        [
+          2.751044,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          2.751091,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          2.751162,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.751209,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.758462,
+          {
+            "content": " whether"
+          }
+        ],
+        [
+          2.758489,
+          {
+            "content": " demand"
+          }
+        ],
+        [
+          2.765696,
+          {
+            "content": " out"
+          }
+        ],
+        [
+          2.773087,
+          {
+            "content": "paces"
+          }
+        ],
+        [
+          2.780508,
+          {
+            "content": " capacity"
+          }
+        ],
+        [
+          2.788248,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.788289,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          2.795182,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.803687,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          2.803865,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.80393,
+          {
+            "content": " booked"
+          }
+        ],
+        [
+          2.81024,
+          {
+            "content": " solid"
+          }
+        ],
+        [
+          2.816912,
+          {
+            "content": " every"
+          }
+        ],
+        [
+          2.823283,
+          {
+            "content": " available"
+          }
+        ],
+        [
+          2.830794,
+          {
+            "content": " hour"
+          }
+        ],
+        [
+          2.83733,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          2.84399,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          2.851022,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          2.851055,
+          {
+            "content": " turning"
+          }
+        ],
+        [
+          2.857724,
+          {
+            "content": " away"
+          }
+        ],
+        [
+          2.86446,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.872854,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.87937,
+          {
+            "content": " choice"
+          }
+        ],
+        [
+          2.885632,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.892601,
+          {
+            "content": " clearly"
+          }
+        ],
+        [
+          2.89263,
+          {
+            "content": " validated"
+          }
+        ],
+        [
+          2.90108,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.901108,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          2.901139,
+          {
+            "content": " bookings"
+          }
+        ],
+        [
+          2.908384,
+          {
+            "content": " are"
+          }
+        ],
+        [
+          2.908413,
+          {
+            "content": " sparse"
+          }
+        ],
+        [
+          2.914807,
+          {
+            "content": " after"
+          }
+        ],
+        [
+          2.921582,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.930679,
+          {
+            "content": " first"
+          }
+        ],
+        [
+          2.930703,
+          {
+            "content": " two"
+          }
+        ],
+        [
+          2.930725,
+          {
+            "content": " months"
+          }
+        ],
+        [
+          2.930751,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.937912,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          2.93803,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          2.946351,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.946375,
+          {
+            "content": " signal"
+          }
+        ],
+        [
+          2.946431,
+          {
+            "content": " worth"
+          }
+        ],
+        [
+          2.954071,
+          {
+            "content": " acting"
+          }
+        ],
+        [
+          2.96498,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          2.965019,
+          {
+            "content": "."
+          }
+        ],
+        [
+          2.965027,
+          {
+            "content": " Along"
+          }
+        ],
+        [
+          2.97432,
+          {
+            "content": "side"
+          }
+        ],
+        [
+          2.974355,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          2.983477,
+          {
+            "content": " numbers"
+          }
+        ],
+        [
+          2.98353,
+          {
+            "content": ","
+          }
+        ],
+        [
+          2.983538,
+          {
+            "content": " distribute"
+          }
+        ],
+        [
+          2.991919,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          2.991954,
+          {
+            "content": " short"
+          }
+        ],
+        [
+          2.991995,
+          {
+            "content": " anonymous"
+          }
+        ],
+        [
+          2.999665,
+          {
+            "content": " survey"
+          }
+        ],
+        [
+          2.999699,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.007059,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          3.015081,
+          {
+            "content": " visitors"
+          }
+        ],
+        [
+          3.021768,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          3.028874,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.028908,
+          {
+            "content": " three"
+          }
+        ],
+        [
+          3.037713,
+          {
+            "content": "-month"
+          }
+        ],
+        [
+          3.045508,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.054585,
+          {
+            "content": " six"
+          }
+        ],
+        [
+          3.054618,
+          {
+            "content": "-month"
+          }
+        ],
+        [
+          3.054633,
+          {
+            "content": " marks"
+          }
+        ],
+        [
+          3.062627,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.062659,
+          {
+            "content": " asking"
+          }
+        ],
+        [
+          3.069066,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          3.077881,
+          {
+            "content": " question"
+          }
+        ],
+        [
+          3.077918,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          3.077936,
+          {
+            "content": " do"
+          }
+        ],
+        [
+          3.085141,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          3.085176,
+          {
+            "content": " feel"
+          }
+        ],
+        [
+          3.09352,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.093589,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          3.093598,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.100491,
+          {
+            "content": " better"
+          }
+        ],
+        [
+          3.108163,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.115555,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          3.122385,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          3.130359,
+          {
+            "content": "'s"
+          }
+        ],
+        [
+          3.138489,
+          {
+            "content": " purpose"
+          }
+        ],
+        [
+          3.138525,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.145921,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          3.145951,
+          {
+            "content": " would"
+          }
+        ],
+        [
+          3.153239,
+          {
+            "content": " you"
+          }
+        ],
+        [
+          3.160342,
+          {
+            "content": " prefer"
+          }
+        ],
+        [
+          3.16776,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.176416,
+          {
+            "content": " different"
+          }
+        ],
+        [
+          3.176446,
+          {
+            "content": " use"
+          }
+        ],
+        [
+          3.176457,
+          {
+            "content": "?"
+          }
+        ],
+        [
+          3.183321,
+          {
+            "content": " Keep"
+          }
+        ],
+        [
+          3.191505,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.191537,
+          {
+            "content": " question"
+          }
+        ],
+        [
+          3.199255,
+          {
+            "content": " open"
+          }
+        ],
+        [
+          3.19934,
+          {
+            "content": "-ended"
+          }
+        ],
+        [
+          3.207088,
+          {
+            "content": " enough"
+          }
+        ],
+        [
+          3.214644,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          3.22299,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          3.223022,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          3.223069,
+          {
+            "content": " suggest"
+          }
+        ],
+        [
+          3.230696,
+          {
+            "content": " alternatives"
+          }
+        ],
+        [
+          3.238475,
+          {
+            "content": " without"
+          }
+        ],
+        [
+          3.247067,
+          {
+            "content": " feeling"
+          }
+        ],
+        [
+          3.256091,
+          {
+            "content": " boxed"
+          }
+        ],
+        [
+          3.262949,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.271401,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.271441,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          3.2715,
+          {
+            "content": "Set"
+          }
+        ],
+        [
+          3.278983,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.279059,
+          {
+            "content": " clear"
+          }
+        ],
+        [
+          3.286466,
+          {
+            "content": " threshold"
+          }
+        ],
+        [
+          3.286498,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.296044,
+          {
+            "content": " advance"
+          }
+        ],
+        [
+          3.296079,
+          {
+            "content": " so"
+          }
+        ],
+        [
+          3.303666,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.303701,
+          {
+            "content": " review"
+          }
+        ],
+        [
+          3.312163,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.319456,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          3.319489,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.327486,
+          {
+            "content": " debate"
+          }
+        ],
+        [
+          3.33546,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          3.343984,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.344109,
+          {
+            "content": " decision"
+          }
+        ],
+        [
+          3.344135,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.351575,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          3.351698,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.361097,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          3.361136,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.361144,
+          {
+            "content": " used"
+          }
+        ],
+        [
+          3.368032,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          3.374347,
+          {
+            "content": " fewer"
+          }
+        ],
+        [
+          3.38317,
+          {
+            "content": " than"
+          }
+        ],
+        [
+          3.383215,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.390878,
+          {
+            "content": " reasonable"
+          }
+        ],
+        [
+          3.399177,
+          {
+            "content": " number"
+          }
+        ],
+        [
+          3.399252,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.399318,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          3.40697,
+          {
+            "content": " per"
+          }
+        ],
+        [
+          3.407032,
+          {
+            "content": " week"
+          }
+        ],
+        [
+          3.4137,
+          {
+            "content": " by"
+          }
+        ],
+        [
+          3.422023,
+          {
+            "content": " month"
+          }
+        ],
+        [
+          3.430786,
+          {
+            "content": " six"
+          }
+        ],
+        [
+          3.430804,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.430825,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.43852,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.438547,
+          {
+            "content": " survey"
+          }
+        ],
+        [
+          3.445015,
+          {
+            "content": " shows"
+          }
+        ],
+        [
+          3.452526,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.461683,
+          {
+            "content": " clear"
+          }
+        ],
+        [
+          3.470024,
+          {
+            "content": " preference"
+          }
+        ],
+        [
+          3.477481,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.477522,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.48645,
+          {
+            "content": " quiet"
+          }
+        ],
+        [
+          3.486475,
+          {
+            "content": " space"
+          }
+        ],
+        [
+          3.495526,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.495549,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.495582,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          3.495609,
+          {
+            "content": " board"
+          }
+        ],
+        [
+          3.502983,
+          {
+            "content": " should"
+          }
+        ],
+        [
+          3.503007,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          3.511193,
+          {
+            "content": " willing"
+          }
+        ],
+        [
+          3.511213,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.511235,
+          {
+            "content": " revisit"
+          }
+        ],
+        [
+          3.518829,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.518865,
+          {
+            "content": " decision"
+          }
+        ],
+        [
+          3.526224,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.526271,
+          {
+            "content": " Commit"
+          }
+        ],
+        [
+          3.533614,
+          {
+            "content": "ting"
+          }
+        ],
+        [
+          3.533727,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.539932,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.54645,
+          {
+            "content": " check"
+          }
+        ],
+        [
+          3.553428,
+          {
+            "content": "-in"
+          }
+        ],
+        [
+          3.553456,
+          {
+            "content": " point"
+          }
+        ],
+        [
+          3.559947,
+          {
+            "content": " like"
+          }
+        ],
+        [
+          3.568371,
+          {
+            "content": " this"
+          }
+        ],
+        [
+          3.568439,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.568489,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          3.575265,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.575307,
+          {
+            "content": " lack"
+          }
+        ],
+        [
+          3.583746,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          3.583793,
+          {
+            "content": " confidence"
+          }
+        ],
+        [
+          3.583849,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.591898,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.591924,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          3.591955,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.59943,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          3.599454,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.606546,
+          {
+            "content": " good"
+          }
+        ],
+        [
+          3.615304,
+          {
+            "content": " governance"
+          }
+        ],
+        [
+          3.623079,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.623115,
+          {
+            "content": " It"
+          }
+        ],
+        [
+          3.631094,
+          {
+            "content": " tells"
+          }
+        ],
+        [
+          3.638554,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.638648,
+          {
+            "content": " community"
+          }
+        ],
+        [
+          3.646584,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          3.646657,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.64671,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          3.653951,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.661791,
+          {
+            "content": " paying"
+          }
+        ],
+        [
+          3.669471,
+          {
+            "content": " attention"
+          }
+        ],
+        [
+          3.669507,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.676958,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          3.684302,
+          {
+            "content": " just"
+          }
+        ],
+        [
+          3.684334,
+          {
+            "content": " building"
+          }
+        ],
+        [
+          3.690719,
+          {
+            "content": " things"
+          }
+        ],
+        [
+          3.698153,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          3.69818,
+          {
+            "content": " hoping"
+          }
+        ],
+        [
+          3.704665,
+          {
+            "content": " for"
+          }
+        ],
+        [
+          3.711197,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.722869,
+          {
+            "content": " best"
+          }
+        ],
+        [
+          3.722907,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.722957,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          3.723095,
+          {
+            "content": "There"
+          }
+        ],
+        [
+          3.729542,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          3.736988,
+          {
+            "content": " also"
+          }
+        ],
+        [
+          3.737021,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.744117,
+          {
+            "content": " middle"
+          }
+        ],
+        [
+          3.752044,
+          {
+            "content": " path"
+          }
+        ],
+        [
+          3.76095,
+          {
+            "content": " worth"
+          }
+        ],
+        [
+          3.760988,
+          {
+            "content": " keeping"
+          }
+        ],
+        [
+          3.768203,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          3.776235,
+          {
+            "content": " mind"
+          }
+        ],
+        [
+          3.77633,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.782779,
+          {
+            "content": " If"
+          }
+        ],
+        [
+          3.793049,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.793081,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          3.79309,
+          {
+            "content": " under"
+          }
+        ],
+        [
+          3.801727,
+          {
+            "content": "per"
+          }
+        ],
+        [
+          3.801768,
+          {
+            "content": "forms"
+          }
+        ],
+        [
+          3.801777,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.809193,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.809228,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          3.815941,
+          {
+            "content": " does"
+          }
+        ],
+        [
+          3.82387,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          3.823902,
+          {
+            "content": " have"
+          }
+        ],
+        [
+          3.83192,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          3.831963,
+          {
+            "content": " sit"
+          }
+        ],
+        [
+          3.83899,
+          {
+            "content": " empty"
+          }
+        ],
+        [
+          3.847085,
+          {
+            "content": "."
+          }
+        ],
+        [
+          3.847123,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          3.855505,
+          {
+            "content": " second"
+          }
+        ],
+        [
+          3.863583,
+          {
+            "content": " review"
+          }
+        ],
+        [
+          3.871472,
+          {
+            "content": " at"
+          }
+        ],
+        [
+          3.879669,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.887963,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          3.897349,
+          {
+            "content": "-year"
+          }
+        ],
+        [
+          3.897384,
+          {
+            "content": " mark"
+          }
+        ],
+        [
+          3.897396,
+          {
+            "content": " could"
+          }
+        ],
+        [
+          3.897439,
+          {
+            "content": " explore"
+          }
+        ],
+        [
+          3.904523,
+          {
+            "content": " hybrid"
+          }
+        ],
+        [
+          3.912278,
+          {
+            "content": " uses"
+          }
+        ],
+        [
+          3.912398,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.920339,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.926852,
+          {
+            "content": " part"
+          }
+        ],
+        [
+          3.934777,
+          {
+            "content": "-st"
+          }
+        ],
+        [
+          3.942658,
+          {
+            "content": "udio"
+          }
+        ],
+        [
+          3.942688,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.95147,
+          {
+            "content": " part"
+          }
+        ],
+        [
+          3.951501,
+          {
+            "content": "-"
+          }
+        ],
+        [
+          3.951559,
+          {
+            "content": "reading"
+          }
+        ],
+        [
+          3.951585,
+          {
+            "content": " no"
+          }
+        ],
+        [
+          3.960858,
+          {
+            "content": "ok"
+          }
+        ],
+        [
+          3.960873,
+          {
+            "content": ","
+          }
+        ],
+        [
+          3.96088,
+          {
+            "content": " or"
+          }
+        ],
+        [
+          3.960895,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          3.960901,
+          {
+            "content": " flexible"
+          }
+        ],
+        [
+          3.968402,
+          {
+            "content": " space"
+          }
+        ],
+        [
+          3.968573,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          3.975885,
+          {
+            "content": " shifts"
+          }
+        ],
+        [
+          3.984153,
+          {
+            "content": " between"
+          }
+        ],
+        [
+          3.984185,
+          {
+            "content": " purposes"
+          }
+        ],
+        [
+          3.990748,
+          {
+            "content": " depending"
+          }
+        ],
+        [
+          3.998997,
+          {
+            "content": " on"
+          }
+        ],
+        [
+          3.999028,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          3.999052,
+          {
+            "content": " time"
+          }
+        ],
+        [
+          4.008994,
+          {
+            "content": " of"
+          }
+        ],
+        [
+          4.009043,
+          {
+            "content": " day"
+          }
+        ],
+        [
+          4.009096,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.009163,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.015462,
+          {
+            "content": " point"
+          }
+        ],
+        [
+          4.022671,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.02295,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          4.031202,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.039376,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.039425,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          4.039442,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.047172,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.047249,
+          {
+            "content": " only"
+          }
+        ],
+        [
+          4.047301,
+          {
+            "content": " correct"
+          }
+        ],
+        [
+          4.056497,
+          {
+            "content": " answer"
+          }
+        ],
+        [
+          4.056535,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.0658,
+          {
+            "content": " The"
+          }
+        ],
+        [
+          4.07473,
+          {
+            "content": " point"
+          }
+        ],
+        [
+          4.074769,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.074777,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.074787,
+          {
+            "content": " it"
+          }
+        ],
+        [
+          4.082907,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.082945,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.082953,
+          {
+            "content": " most"
+          }
+        ],
+        [
+          4.090284,
+          {
+            "content": " interesting"
+          }
+        ],
+        [
+          4.097004,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          4.104811,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.104834,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.112609,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          4.112639,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.112698,
+          {
+            "content": " serves"
+          }
+        ],
+        [
+          4.119741,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          4.126474,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.1337,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          4.13373,
+          {
+            "content": " is"
+          }
+        ],
+        [
+          4.140211,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          4.148498,
+          {
+            "content": " already"
+          }
+        ],
+        [
+          4.158839,
+          {
+            "content": " serving"
+          }
+        ],
+        [
+          4.158882,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.158892,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.1589,
+          {
+            "content": " the"
+          }
+        ],
+        [
+          4.158912,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          4.158924,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.15896,
+          {
+            "content": " turns"
+          }
+        ],
+        [
+          4.166366,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.166461,
+          {
+            "content": " passive"
+          }
+        ],
+        [
+          4.174744,
+          {
+            "content": " room"
+          }
+        ],
+        [
+          4.17478,
+          {
+            "content": " into"
+          }
+        ],
+        [
+          4.174789,
+          {
+            "content": " an"
+          }
+        ],
+        [
+          4.184936,
+          {
+            "content": " active"
+          }
+        ],
+        [
+          4.184982,
+          {
+            "content": " resource"
+          }
+        ],
+        [
+          4.193395,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.193436,
+          {
+            "content": "\n\n"
+          }
+        ],
+        [
+          4.193501,
+          {
+            "content": "Every"
+          }
+        ],
+        [
+          4.200837,
+          {
+            "content": " community"
+          }
+        ],
+        [
+          4.209173,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          4.215919,
+          {
+            "content": " makes"
+          }
+        ],
+        [
+          4.222275,
+          {
+            "content": " trade"
+          }
+        ],
+        [
+          4.229232,
+          {
+            "content": "-offs"
+          }
+        ],
+        [
+          4.236647,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.236684,
+          {
+            "content": " This"
+          }
+        ],
+        [
+          4.243838,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          4.243866,
+          {
+            "content": " has"
+          }
+        ],
+        [
+          4.251108,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.251151,
+          {
+            "content": " chance"
+          }
+        ],
+        [
+          4.25853,
+          {
+            "content": " to"
+          }
+        ],
+        [
+          4.258562,
+          {
+            "content": " make"
+          }
+        ],
+        [
+          4.266259,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.273828,
+          {
+            "content": " bold"
+          }
+        ],
+        [
+          4.282106,
+          {
+            "content": " one"
+          }
+        ],
+        [
+          4.282134,
+          {
+            "content": "."
+          }
+        ],
+        [
+          4.282145,
+          {
+            "content": " A"
+          }
+        ],
+        [
+          4.290043,
+          {
+            "content": " recording"
+          }
+        ],
+        [
+          4.29007,
+          {
+            "content": " studio"
+          }
+        ],
+        [
+          4.290082,
+          {
+            "content": " says"
+          }
+        ],
+        [
+          4.296513,
+          {
+            "content": " something"
+          }
+        ],
+        [
+          4.304838,
+          {
+            "content": " about"
+          }
+        ],
+        [
+          4.313261,
+          {
+            "content": " what"
+          }
+        ],
+        [
+          4.320877,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.320911,
+          {
+            "content": " public"
+          }
+        ],
+        [
+          4.329798,
+          {
+            "content": " library"
+          }
+        ],
+        [
+          4.329836,
+          {
+            "content": " can"
+          }
+        ],
+        [
+          4.337118,
+          {
+            "content": " be"
+          }
+        ],
+        [
+          4.343783,
+          {
+            "content": " in"
+          }
+        ],
+        [
+          4.350951,
+          {
+            "content": " "
+          }
+        ],
+        [
+          4.362038,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          4.362073,
+          {
+            "content": "0"
+          }
+        ],
+        [
+          4.362086,
+          {
+            "content": "2"
+          }
+        ],
+        [
+          4.370487,
+          {
+            "content": "4"
+          }
+        ],
+        [
+          4.379847,
+          {
+            "content": ":"
+          }
+        ],
+        [
+          4.38723,
+          {
+            "content": " not"
+          }
+        ],
+        [
+          4.387261,
+          {
+            "content": " just"
+          }
+        ],
+        [
+          4.395134,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.39516,
+          {
+            "content": " place"
+          }
+        ],
+        [
+          4.395172,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.402841,
+          {
+            "content": " stores"
+          }
+        ],
+        [
+          4.402986,
+          {
+            "content": " books"
+          }
+        ],
+        [
+          4.412487,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.41252,
+          {
+            "content": " but"
+          }
+        ],
+        [
+          4.412529,
+          {
+            "content": " a"
+          }
+        ],
+        [
+          4.41254,
+          {
+            "content": " place"
+          }
+        ],
+        [
+          4.412582,
+          {
+            "content": " that"
+          }
+        ],
+        [
+          4.419684,
+          {
+            "content": " helps"
+          }
+        ],
+        [
+          4.419721,
+          {
+            "content": " people"
+          }
+        ],
+        [
+          4.427508,
+          {
+            "content": " make"
+          }
+        ],
+        [
+          4.427542,
+          {
+            "content": " things"
+          }
+        ],
+        [
+          4.436051,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.442655,
+          {
+            "content": " tell"
+          }
+        ],
+        [
+          4.451136,
+          {
+            "content": " stories"
+          }
+        ],
+        [
+          4.451172,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.45118,
+          {
+            "content": " and"
+          }
+        ],
+        [
+          4.458886,
+          {
+            "content": " find"
+          }
+        ],
+        [
+          4.45892,
+          {
+            "content": " their"
+          }
+        ],
+        [
+          4.466198,
+          {
+            "content": " voice"
+          }
+        ],
+        [
+          4.466228,
+          {
+            "content": ","
+          }
+        ],
+        [
+          4.473685,
+          {
+            "content": " literally"
+          }
+        ],
+        [
+          4.481209,
+          {
+            "content": "."
+          }
+        ]
+      ]
+    }
+  ],
+  "wall": 4.481706400052644,
+  "calls": [],
+  "score": null,
+  "words": 782,
+  "grams": 778,
+  "unique": 777
+}

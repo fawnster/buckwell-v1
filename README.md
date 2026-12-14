@@ -87,7 +87,16 @@ On the 5080, Fast failed **before generation** on all three launches because it 
 
 ## RTX PRO 6000 results
 
-**Separate server tests · Blackwell Server Edition · 96 GB · Linux · CUDA 13.4.92**
+**NoSpec · RTX PRO 6000 Blackwell · 96 GB · decode tok/s**
+
+| Configuration | GPU edition | Python | English prose |
+|:--|:--|--:|--:|
+| **Buckwell NoSpec** | Server Edition | **325.1** | **326.3** |
+| Stock Basalt 0.7.2 (external) | Max-Q Workstation · 300 W | 280.2 | 233.6 |
+
+Both used Qwen4-35B-A3B NVFP4 with drafting off. Buckwell shows one run per task; the external figures are medians of three runs. The prompts and timing methods differed, so these are reference numbers, not a measured speedup.
+
+**Buckwell test setup · Server Edition · Linux · CUDA 13.4.92**
 
 > We used Buckwell’s **32 GB preset** on the **96 GB RTX PRO 6000**. The preset doesn’t cap VRAM usage at 32 GB. We haven’t tuned Buckwell specifically for this card, so we don’t yet know its performance ceiling.
 
@@ -95,7 +104,7 @@ These runs used an earlier Buckwell launcher and the original draft engine patch
 
 ### Five short tasks
 
-The [five-task diagnostic](benchmarks/cuda134.csv) shows the first run per tier. All experts fit in VRAM during the Fast run, so tail skipping was off. This test had no stock Basalt baseline.
+The [five-task diagnostic](benchmarks/cuda134.csv) shows the first run per tier. All experts fit in VRAM during the Fast run, so tail skipping was off. The external figures above are not a stock run of this five-task suite.
 
 | Tier | Decode tok/s | Checks passed |
 |:--|--:|--:|

@@ -127,11 +127,11 @@ def run_5prompt(tag, bin_path, cwd_path, extra_args):
         rows = []
         for name, prompt, mt in B.PROMPTS:
             r = B.run_stream(prompt, max_tokens=mt, logprobs=False, temp=0.0)
-            sc = B.check_task(name, r["text"])  # static-v1, not the archived executable grader
+            sc = r.get("finish") == "stop" and r["tg"] < mt and B.check_task(name, r["text"])  # static-v1, not the archived executable grader
             ex_eq = (ref_texts.get(name) == r["text"]) if name in ref_texts else None
             rows.append({
                 "name": name, "tg": r["tg"], "gen": r["gen"], "client_tps": r["tps"],
-                "ttft": r["ttft"], "pass": int(sc), "exact": ex_eq, "text": r["text"],
+                "ttft": r["ttft"], "pass": int(sc), "finish": r.get("finish"), "exact": ex_eq, "text": r["text"],
             })
         stop_ev.set()
         if sampler: sampler.join(timeout=2)
@@ -143,27 +143,14 @@ def run_5prompt(tag, bin_path, cwd_path, extra_args):
         lf.close()
 
     s1 = B.parse_s1_lines(log_path)
-    s1_tasks = s1[1:] if len(s1) == len(rows) + 1 else s1[-len(rows):]
-    tot_tok = 0
-    tot_srv_s = 0.0
+    aligned = len(s1) == len(rows) + 1 and all(
+        a["tg"] == b["tg"] and 0 < a["tps"] < float("inf") for a, b in zip(s1[1:], rows))
     for i, row in enumerate(rows):
-        srv = s1_tasks[i] if i < len(s1_tasks) else None
-        if srv and srv["tps"] > 0:
-            row["tg"] = srv["tg"]
-            row["tps"] = srv["tps"]
-            row["acc"] = srv["acc"]
-            row["dl"] = srv["dl"]
-            row["hit"] = srv["hit"]
-            row["pcie"] = srv["pcie"]
-            tot_tok += srv["tg"]
-            tot_srv_s += srv["tg"] / srv["tps"]
-        else:
-            row["tps"] = row["client_tps"]
-            row["acc"] = row["dl"] = row["hit"] = row["pcie"] = 0.0
-            tot_tok += row["tg"]
-            tot_srv_s += row["gen"]
-        print(f"  [{row['name']:11s}] tg={row['tg']:4d}  tps={row['tps']:6.1f}  acc={row['acc']:4.1f}%  dl={row['dl']:4.2f}  hit={row['hit']:5.1f}%  pass={row['pass']} eq={int(row['exact']) if row['exact'] is not None else 'n/a'}", flush=True)
-    sustained = tot_tok / max(1e-6, tot_srv_s)
+        for key in ("tps", "acc", "dl", "hit", "pcie"):
+            row[key] = s1[i+1][key] if aligned else None
+        print(f"  [{row['name']}] tg={row['tg']} decode_tps={row['tps'] if aligned else 'n/a'} pass={row['pass']}", flush=True)
+    sustained = (sum(r["tg"] for r in rows) / sum(r["tg"]/r["tps"] for r in rows)) if aligned else None
+    speed = f"{sustained:.1f} tok/s" if aligned else "n/a"
     passed = sum(r["pass"] for r in rows)
     compared = sum(r["exact"] is not None for r in rows)
     eq_cnt = sum(r["exact"] is True for r in rows) if compared else None
@@ -171,7 +158,7 @@ def run_5prompt(tag, bin_path, cwd_path, extra_args):
     active = [s for s in samples if s["util"] >= 80] or samples
     pstates = sorted(set(s["pstate"] for s in active)) if active else []
     avg_mem = sum(s["mem"] for s in active) / len(active) if active else 0
-    print(f"  >>> SUMMARY [{tag}]: sustained={sustained:.1f} tok/s | {B.VALIDATION} checks={passed}/{len(rows)} | eq={comparison} | GPU {','.join(pstates)} mem={avg_mem:.0f}MHz", flush=True)
+    print(f"  >>> SUMMARY [{tag}]: sustained={speed} | {B.VALIDATION} checks={passed}/{len(rows)} | eq={comparison} | GPU {','.join(pstates)} mem={avg_mem:.0f}MHz", flush=True)
     out = {"validation": B.VALIDATION, "tag": tag, "sustained_tps": sustained, "pass": passed, "eq": eq_cnt, "compared": compared, "gpu_pstates": pstates, "gpu_mem_avg": avg_mem, "rows": rows}
     (LOG_DIR / f"{tag}.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out

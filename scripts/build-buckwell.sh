@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command portable builder for Buckwell (Blackwell sm_120 Basalt C105) on Linux.
+# One-command portable builder for Buckwell (Blackwell sm_120 Basalt desktop candidate) on Linux.
 # Clones upstream jesdga95/basalt at 7611a96c, applies Buckwell patch, builds basalt,
 # and installs Basalt's Python server dependencies into src/.venv.
 #
@@ -129,11 +129,11 @@ fi
 
 if [[ ! -f "$ROOT/models/Qwen4-35B-A3B-NVFP4.basalt" ]]; then
   echo ""
-  echo "Next step 1 — Download the stock untouched Qwen4-35B-A3B NVFP4 model (34.4 GB):"
+  echo "Next step 1 — Download the the original Qwen4-35B-A3B pack NVFP4 model (34.4 GB):"
   echo "  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models"
   echo "  (or browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)"
 fi
 echo ""
 echo "Next step — Launch Buckwell (auto-detects your Blackwell GPU & RAM):"
 echo "  ./scripts/start-qwen4.sh${SRC_ARG}              # Tier 2 (Default): Full 8/8 mode"
-echo "  ./scripts/start-qwen4.sh${SRC_ARG} --balanced   # Tier 3: Mild 5/8, strict verify, no VRAM routing bias"
+echo "  ./scripts/start-qwen4.sh${SRC_ARG} --balanced   # Tier 3: experimental cache-miss pruning, strict verify, no VRAM routing bias"

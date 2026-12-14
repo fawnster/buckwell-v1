@@ -19,7 +19,7 @@ Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model l
 > [!WARNING]
 > **Tiers 3 and 4 are experimental.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three RTX 5080 short runs. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
 
-The original v1.1.0 draft is on hold. The separate `desktop-stability` branch contains the proposed fixes. None of the archived rates below measures those fixes.
+**v1.1.0 · Experimental source release.** This build includes [routing, memory and benchmark fixes](STABILITY.md). The latest CUDA changes still need GPU validation, including a Fast retest on the RTX 5080. The benchmarks below measure earlier builds. [Run the regression checks](tests/README.md).
 
 ## Launch commands
 
@@ -37,7 +37,7 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 
 ## Test coverage
 
-**Windows 11:** Buckwell was tested and rerun natively on Windows. The laptop benchmarks below were recorded on a ROG Zephyrus G16 with a 12 GB RTX 5070 Ti Laptop GPU.
+**Windows 11:** Buckwell was tested and rerun natively on Windows. The laptop benchmarks below used a 12 GB RTX 5070 Ti Laptop GPU.
 
 **Linux:** The desktop RTX 5070 Ti, 5080 and 5090 were rented cloud GPUs. With limited cloud credits, I prioritized follow-up runs on the 5070 Ti. I don’t own a 5080, so I couldn’t retest the revised Fast preset on that card before the rental ended. [What passed and what failed on the 5080](benchmarks/desktop/README.md#failures-and-exclusions)
 
@@ -94,7 +94,7 @@ On the 5080, Fast failed **before generation** on all three launches because it 
 | **Buckwell NoSpec** | **325.1** | **326.3** |
 | Stock Basalt 0.7.2 (external) | 280.2 | 233.6 |
 
-*Separate tests: Buckwell ran once per task on the Server Edition. Basalt used three-run medians on the 300 W Max-Q. Prompts and timing methods differed.*
+*Separate tests: Buckwell ran once per task on a rented Server Edition. Basalt used three-run medians on the 300 W Max-Q. Prompts and timing methods differed.*
 
 **Buckwell test setup · Server Edition · Linux · CUDA 13.4.92**
 

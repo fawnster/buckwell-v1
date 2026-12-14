@@ -12,7 +12,7 @@ The Linux measurements below used an earlier Buckwell launcher with the original
 
 ## RTX 5070 Ti Laptop · five-task benchmark
 
-The Zephyrus G16 ran Windows 11 with 12 GB VRAM and 32 GB RAM. Each launch ran the fixed Python, SVG, JSON, train arithmetic and technical prose tasks once. Sustained output speed divides generated tokens by decode seconds across all five tasks. Each row shows three server launches and the mean of the three reported run rates.
+The laptop ran Windows 11 with 12 GB VRAM and 32 GB RAM. Each launch ran the fixed Python, SVG, JSON, train arithmetic and technical prose tasks once. Sustained output speed divides generated tokens by decode seconds across all five tasks. Each row shows three server launches and the mean of the three reported run rates.
 
 | Configuration | Run 1 | Run 2 | Run 3 | Mean tok/s | Checks |
 |---|---:|---:|---:|---:|---:|

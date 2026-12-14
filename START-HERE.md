@@ -2,6 +2,9 @@
 
 Buckwell runs Qwen4-35B-A3B locally on an NVIDIA Blackwell GPU. The default profile uses all eight routed experts. Start with the default and wait for the server to report that the weights have loaded.
 
+> [!NOTE]
+> Extract v1.1.0 into a fresh folder and rebuild. A previous Buckwell build may have an older patch. On the 16 GB profile, Fast and NoSpec now reserve 768 MiB by default; other modes reserve 384 MiB. A manual override wins. The added headroom can reduce the number of resident experts. It is not a guarantee against memory pressure.
+
 ## 1. Check your setup
 
 Open a terminal in the folder containing `buckwell.cmd`. If you downloaded a ZIP, extract it into a new folder first. Keep any working installation separate.
@@ -64,6 +67,10 @@ Run the preview and check the GPU name, profile, context and port. Then run the 
 ## Benchmark a running server
 
 In a second terminal, run `.\buckwell.cmd bench` on Windows or `python3 scripts/bench-live.py` on Linux. Generated Python is parsed, never run. The `static-v1` checks measure structure, not correctness. Use `--out results.json` for a report with `checks_passed` rather than the old `strict_pass` score.
+
+A reply that reaches its token cap cannot pass. Missing engine timings appear as unavailable rather than a wall-time substitute. A failed request stops the report; use a new output filename for each run.
+
+The benchmark defaults to loopback. A nonlocal server requires both `--url` and `--allow-remote` and receives the benchmark prompts. Use only a trusted origin without credentials, paths or query parameters. Redirects and environment proxies are disabled for benchmark requests.
 
 The live benchmark checks `/v1/models` before sending prompts. If your server uses a different alias than `qwen4-35b-a3b`, supply its exact ID with `.\buckwell.cmd bench --model YOUR_ID` or `python3 scripts/bench-live.py --model YOUR_ID`.
 

@@ -47,7 +47,7 @@ Run `python3 benchmarks/desktop/recalculate.py` from the repository root. No GPU
 
 | Input | Value |
 |:--|:--|
-| Original release tree | `ee43b5466263ec731f61fc6803fb592611fe7325` |
+| Original draft patch SHA-256 | `25b9443343e8ce13770ab9ca66e469211c5dfc69a6be8345b7bc7b4ebd5dfc0f` |
 | Upstream Basalt | `7611a96c5cda45d202ad3ce5ff9154935c47d96b` |
 | NVFP4 model revision | `fde27ca96fb02865c677d689a453ae23e826ddfb` |
 | Model SHA-256 | `09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0` |

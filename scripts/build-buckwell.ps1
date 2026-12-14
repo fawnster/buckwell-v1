@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  One-command portable builder & pre-flight doctor for Buckwell (Blackwell sm_120 Basalt C105) on Windows.
+  One-command portable builder & pre-flight doctor for Buckwell (Blackwell sm_120 Basalt desktop candidate) on Windows.
   Auto-detects Visual Studio 2022, CUDA 13.x, Ninja/CMake, Python 3, clones upstream jesdga95/basalt
   at commit 7611a96c if missing, applies patches/basalt-blackwell-c102.patch, builds basalt.exe,
   and installs Basalt's Python server dependencies into src\.venv.
@@ -171,7 +171,7 @@ if ($Doctor) {
     Write-Host ("  Model pack   : {0}  [{1}]" -f $packPath, $(if ($foundPack) { 'OK' } else { 'MISSING' })) -ForegroundColor $(if ($foundPack) { 'Green' } else { 'Yellow' })
     if (-not $foundPack) {
         Write-Host ""
-        Write-Host "  Download the stock untouched Qwen4-35B-A3B NVFP4 pack (34.4 GB):" -ForegroundColor Cyan
+        Write-Host "  Download the the original Qwen4-35B-A3B pack NVFP4 pack (34.4 GB):" -ForegroundColor Cyan
         Write-Host "    hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models" -ForegroundColor White
         Write-Host "    (or browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)" -ForegroundColor DarkGray
     }
@@ -288,11 +288,11 @@ if (-not $SkipVenv -and (Test-Path -LiteralPath $reqFile)) {
 
 if (-not $foundPack) {
     Write-Host ""
-    Write-Host "Next step 1 — Download the stock untouched Qwen4-35B-A3B NVFP4 model (34.4 GB):" -ForegroundColor Yellow
+    Write-Host "Next step 1 — Download the the original Qwen4-35B-A3B pack NVFP4 model (34.4 GB):" -ForegroundColor Yellow
     Write-Host "  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models" -ForegroundColor White
     Write-Host "  (or download via browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)" -ForegroundColor DarkGray
 }
 Write-Host ""
 Write-Host "Next step — Launch Buckwell (auto-detects your Blackwell GPU & RAM):" -ForegroundColor Cyan
 Write-Host "  .\buckwell.cmd start$launchArgs             # Tier 2 (Default): Full 8/8 mode" -ForegroundColor White
-Write-Host "  .\buckwell.cmd start$launchArgs -Balanced   # Tier 3: Mild 5/8, strict verify, no VRAM routing bias" -ForegroundColor White
+Write-Host "  .\buckwell.cmd start$launchArgs -Balanced   # Tier 3: experimental cache-miss pruning, strict verify, no VRAM routing bias" -ForegroundColor White

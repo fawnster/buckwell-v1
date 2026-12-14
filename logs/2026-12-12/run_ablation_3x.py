@@ -61,7 +61,7 @@ def run_one(tag: str, bin_p: Path, cwd_p: Path, args: list[str]):
         sampler = B.start_gpu_sampler(samples, stop_ev)
         for name, prompt, mt in B.PROMPTS:
             r = B.run_stream(prompt, max_tokens=mt, temp=0.0)
-            sc = B.check_task(name, r["text"])  # static-v1, not the archived executable grader
+            sc = r["finish"] == "stop" and r["tg"] < mt and B.check_task(name, r["text"])  # static-v1, not the archived executable grader
             rows.append({
                 "name": name, "tg": r["tg"], "client_tps": r["tps"],
                 "ttft": r["ttft"], "pass": int(sc), "text": r["text"],
@@ -93,7 +93,7 @@ def run_one(tag: str, bin_p: Path, cwd_p: Path, args: list[str]):
             row["tg_srv"] = row["tg"]
         tot_tg += row["tg_srv"]
         tot_s += row["tg_srv"] / max(row["tps"], 1e-6)
-        print(f"  [{row['name']:11s}] tg={row['tg_srv']:4d} tps={row['tps']:6.1f} acc={row.get('acc',0):4.1f}% dl={row.get('dl',0):4.2f} hit={row.get('hit',0):5.1f}% pass={row['pass']}", flush=True)
+        print(f"  [{row['name']:11s}] tg={row['tg_srv']:4d} tps={row['tps']:6.1f} acc={B.metric(row.get('acc'), 1, '%')} dl={B.metric(row.get('dl'), 2)} hit={B.metric(row.get('hit'), 1, '%')} pass={row['pass']}", flush=True)
 
     sustained = tot_tg / max(tot_s, 1e-6)
     pstates = sorted(set(s["pstate"] for s in samples))

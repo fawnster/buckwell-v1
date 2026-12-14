@@ -89,11 +89,13 @@ On the 5080, Fast failed **before generation** on all three launches because it 
 
 **Separate server tests · Blackwell Server Edition · 96 GB · Linux · CUDA 13.4.92**
 
+> We used Buckwell’s **32 GB preset** on the **96 GB RTX PRO 6000**. The preset doesn’t cap VRAM usage at 32 GB. We haven’t tuned Buckwell specifically for this card, so we don’t yet know its performance ceiling.
+
 These runs used an earlier Buckwell launcher and the original draft engine patch. The desktop results above use three launches per GPU and different scoring rules. Compare rates and scores only within each test below.
 
 ### Five short tasks
 
-The [five-task diagnostic](benchmarks/cuda134.csv) used the 32 GB preset on the physical 96 GB card. All experts fit in VRAM during the Fast run, so tail skipping was off. The table shows the first run per tier. This test had no stock Basalt baseline.
+The [five-task diagnostic](benchmarks/cuda134.csv) shows the first run per tier. All experts fit in VRAM during the Fast run, so tail skipping was off. This test had no stock Basalt baseline.
 
 | Tier | Decode tok/s | Checks passed |
 |:--|--:|--:|

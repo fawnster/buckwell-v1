@@ -60,7 +60,7 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 
 ### Laptop speed by task
 
-**Decode tok/s.** The five-task rate above is total output tokens divided by total decode time for each run, not the slowest task. For example, Balanced sustained **497.6 tok/s** across all five tasks, from **252.2** on prose to **603.0** on JSON.
+Balanced sustained **497.6 tok/s** across five tasks. Here’s how the individual tasks compared, in decode tok/s.
 
 | Configuration | Python | SVG | JSON | Math | Prose |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -71,11 +71,33 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 | Stock for Fast | 324.2† | 248.3 | 314.4 | 266.8 | 133.8 |
 | 4 · Fast | 650.2† | 526.2 | 683.1 | 538.0 | 272.3 |
 
-Stock, Strict and Full 8/8 show the mean of three launches per task. Balanced, Fast and the [separate stock run for Fast](logs/2026-12-11/03_stock_basalt.json) show one launch each. The two NoSpec probes are shown above. [Source data and method](benchmarks/README.md#laptop-task-sources)
+<sub>† Both Python answers in the Fast comparison failed the check. Only Fast hit the 1,600-token cap.</sub>
 
-† Both Python answers in the Fast comparison failed the original check. Only Fast hit the 1,600-token cap.
+<details>
+<summary>How the five tasks were measured</summary>
 
-**What about 732 tok/s?** That was a separate 12,858-token SVG + JavaScript demo with looser drafting settings. The original run reported **732.1 tok/s** but its raw log was not retained. The [logged rerun](logs/2026-12-11/05_gargantua_732.server.log) sustained **691.7 tok/s**. A [Balanced run](logs/2026-12-12/tiers_v2/clean_k5_garg.server.log) on the long demo reached **666.6 tok/s**. None of these runs is part of the short SVG column.
+| Configuration | Runs per task |
+|:---|---:|
+| Stock Basalt, Strict and Full 8/8 | 3 each, averaged |
+| Balanced, Fast and [Fast’s stock baseline](logs/2026-12-11/03_stock_basalt.json) | 1 each |
+
+NoSpec ran only Python and prose. Each run’s overall rate is total output tokens divided by total decode time. [Source data and method](benchmarks/README.md#laptop-task-sources)
+
+</details>
+
+### Black hole demo · SVG + JavaScript
+
+The **732.1 tok/s** figure came from a longer demo with looser drafting settings, not the short SVG task above. The original log wasn’t saved. These three runs have logs:
+
+| Laptop run | Output tokens | Decode tok/s |
+|:---|---:|---:|
+| [Balanced](logs/2026-12-12/tiers_v2/clean_k5_garg.server.log) | 12,831 | 666.6 |
+| [Original settings, rerun](logs/2026-12-11/05_gargantua_732.server.log) | 12,858 | 691.7 |
+| [Experimental K4](logs/2026-12-12/tiers_v2/clean_k4_garg.server.log) | 12,831 | **707.5** |
+
+K4 was faster here, but it passed [3 of 5 checks](logs/2026-12-12/tiers_v2/clean_fast_sweep.json) on the separate mixed benchmark. Balanced passed all five.
+
+> **What’s next?** Can we break 700 tok/s on this demo and still pass all five checks?
 
 ## Desktop results
 

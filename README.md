@@ -17,9 +17,9 @@ Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model l
 | **[Tier 4 · Fast](#why-fast-behaves-differently-across-gpus)** | Favors experts in VRAM and relaxes draft verification | Lossy experiment for structured output. Avoid for prose and unattended agents. |
 
 > [!WARNING]
-> **Tiers 3 and 4 are experimental.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three RTX 5080 short runs. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
+> **Balanced and Fast can change answers.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three original RTX 5080 short runs. The revised preset hasn’t been retested on that card. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
 
-**v1.1.0 · Experimental source release.** This build includes [routing, memory and benchmark fixes](STABILITY.md). The latest CUDA changes still need GPU validation, including a Fast retest on the RTX 5080. The benchmarks below measure [earlier builds](STABILITY.md#engine-patch-versions). [Run the regression checks](tests/README.md).
+**Buckwell v1.1.0 is open source.** This version includes [routing, memory and benchmark fixes](STABILITY.md). The benchmarks below measure [earlier builds](STABILITY.md#engine-patch-versions). [Run the regression checks](tests/README.md).
 
 ## Launch commands
 
@@ -93,7 +93,7 @@ The fastest logged run on this longer demo was **707.5 tok/s**. The earlier 732.
 |:---|---:|---:|
 | [Balanced](logs/2026-12-12/tiers_v2/clean_k5_garg.server.log) | 12,831 | 666.6 |
 | [Original settings, rerun](logs/2026-12-11/05_gargantua_732.server.log) | 12,858 | 691.7 |
-| [Experimental K4](logs/2026-12-12/tiers_v2/clean_k4_garg.server.log) | 12,831 | **707.5** |
+| [K4](logs/2026-12-12/tiers_v2/clean_k4_garg.server.log) | 12,831 | **707.5** |
 
 K4 was faster here, but it passed [3 of 5 checks](logs/2026-12-12/tiers_v2/clean_fast_sweep.json) on the separate mixed benchmark. Balanced passed all five.
 

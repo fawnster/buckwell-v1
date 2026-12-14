@@ -1,15 +1,79 @@
 # Buckwell
 
-**Local Qwen4-35B-A3B inference on NVIDIA Blackwell** · Windows & Linux · CUDA `sm_120`
+**Qwen4-35B-A3B NVFP4 on NVIDIA Blackwell** · Windows and Linux · CUDA `sm_120`
 
-[Setup](START-HERE.md) · [Desktop measurements](benchmarks/desktop/README.md) · [Laptop and RTX PRO results](benchmarks/README.md) · [Long context](benchmarks/context/README.md) · [License](LICENSE)
+[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Laptop results](#laptop-results) · [Desktop results](#desktop-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
 
-Buckwell patches [Basalt](https://github.com/jesdga95/basalt) and provides launchers for the NVFP4 model. The original model file stays on disk. The engine can change precision, memory placement, routing and speculative decoding, so its answers can differ from stock.
+Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model locally. **Start with Tier 2.** It keeps all eight experts the model selects for each token. Move to Tier 1 to compare outputs, or Tier 0 to find out what drafting costs on your machine.
 
-> [!IMPORTANT]
-> **Start with Full 8/8.** It keeps all eight selected experts. Balanced and Fast are experimental. The [desktop tests](benchmarks/desktop/README.md#failures-and-exclusions) found routing and memory failures in the original v1.1.0 draft. The measurements below describe that build, not a speed promise for a revision.
+## Five tiers
 
-## Run locally
+| Preset | What changes | When to use it |
+|:--|:--|:--|
+| **Tier 0 · NoSpec** | All 8 experts, drafting off (`--spec 0`) | Measure generation without a draft model. Expect lower throughput. |
+| **Tier 1 · Strict** | All 8, strict verification, no dense weight repacking | Closest match to stock in the token audit. Slower than Tier 2. |
+| **Tier 2 · Full 8/8** | **Default.** All 8, strict verification, dense weights repacked at load | Everyday chat, code and tools. The file on disk stays intact, but outputs can change. |
+| **Tier 3 · Balanced** | May skip experts outside VRAM. No routing bias, strict verification | Test higher throughput on repeatable tasks where you can check the answer. |
+| **Tier 4 · Fast** | Favors experts in VRAM and relaxes draft verification | Lossy experiment for structured output. Avoid for prose and unattended agents. |
+
+> [!WARNING]
+> **Tiers 3 and 4 are experimental.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three RTX 5080 short runs. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
+
+The original v1.1.0 draft is on hold. The separate `desktop-stability` branch contains the proposed fixes. None of the archived rates below measures those fixes.
+
+## Launch commands
+
+After [building and downloading the model](START-HERE.md), run **one** command from the repository root. Omit the tier switch for Tier 2.
+
+| Tier | Windows · PowerShell | Linux · Bash 5+ |
+|:--|:--|:--|
+| 0 · NoSpec | `.\buckwell.cmd start -NoSpec` | `bash scripts/start-qwen4.sh --nospec` |
+| 1 · Strict | `.\buckwell.cmd start -Strict` | `bash scripts/start-qwen4.sh --strict` |
+| **2 · Full 8/8** | `.\buckwell.cmd start` | `bash scripts/start-qwen4.sh` |
+| 3 · Balanced | `.\buckwell.cmd start -Balanced` | `bash scripts/start-qwen4.sh --balanced` |
+| 4 · Fast | `.\buckwell.cmd start -Fast` | `bash scripts/start-qwen4.sh --fast` |
+
+**Aliases:** `-Turbo` / `--turbo` selects Balanced. `-MaxSpeed` / `--maxspeed` selects Fast. For scripts, use `-Tier full8` or `--tier full8` with any of `nospec`, `strict`, `full8`, `balanced`, `fast`. Use the name, not the number. Append `-DryRun` or `--dry-run` to inspect the settings without loading weights.
+
+## Laptop results
+
+**RTX 5070 Ti Laptop · 12 GB · Windows 11 · archived builds**
+
+| Tier | Decode tok/s | Stock tok/s | Original checks | Stock top-1 match |
+|:--|--:|--:|--:|--:|
+| [0 · NoSpec](logs/2026-12-12/c105_verify/nospec_c105.server.log) | 161.6 code / 160.1 prose | [108.8 / 111.1](logs/2026-12-12/final_verify/nospec_stock_final.server.log) | Not scored | Not measured |
+| [1 · Strict](logs/2026-12-12/ablation_3x/a_dense_quant0_r1.json) | 293.8 | 237.7 | 15/15 | [95.53%](logs/2026-12-12/teacher_audit/teacher_agreement_summary.json) |
+| **[2 · Full 8/8](logs/2026-12-12/c105_verify/c105_3x_summary.json)** | **383.2** | **237.7** | **15/15** | [93.35%](logs/2026-12-12/c105_verify/teacher_agreement_summary_c105.json) |
+| [3 · Balanced](logs/2026-12-12/tiers_v2/clean_k5_mixed.server.log) | 497.6 | 237.7 | [5/5](logs/2026-12-12/tiers_v2/clean_fast_sweep.json) | [89.33%](logs/2026-12-12/tiers_v2/tf_clean_k5.json) |
+| [4 · Fast](logs/2026-12-11/02_fast_mode.json) | 545.9 | [250.3](logs/2026-12-11/03_stock_basalt.json) | 4/5 | [87.15%](logs/2026-12-12/tiers_v2/tf_tiers_summary.json) |
+
+**What you gain and give up:** Full 8/8 decoded **61.2% faster** than stock in the three-launch laptop comparison. Strict matched more stock tokens. Fast hit the Python output cap, and its stock-token match fell to **74.37% on prose**.
+
+- **Speed:** Tier 0 used two individual prompts. Its stock outputs both hit 600 tokens. Tiers 1 and 2 average three five-task runs; Tiers 3 and 4 each show one run. Fast has a separate stock baseline. Worker counts, reserves, clocks and output lengths varied. [Laptop protocol](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark)
+- **Fidelity:** At 22,228 fixed positions, how often did the most likely next token match stock? That measures agreement, not answer accuracy. Archived task checks differ from the current non-executing checks.
+
+## Desktop results
+
+**Original v1.1.0 draft · Linux · CUDA 13.4.92**
+
+Sustained decode tok/s across three launches of five short prompts. Each cell includes uncapped static checks passed out of 15. These measurements predate the stability changes.
+
+| Configuration | RTX 5070 Ti · 16 GB | RTX 5080 · 16 GB | RTX 5090 · 32 GB |
+|:--|--:|--:|--:|
+| Stock Basalt | 236.3 · 15/15 | 478.3 · 15/15 | 810.4 · 15/15 |
+| 0 · NoSpec | 212.1 · 15/15 | 267.7 · 15/15 | 378.8 · 15/15 |
+| 1 · Strict | 361.4 · 12/15 | 582.3 · 15/15 | 900.5 · 15/15 |
+| **2 · Full 8/8** | **413.4 · 15/15** | **636.8 · 15/15** | **963.2 · 15/15** |
+| 3 · Balanced | 606.5 · 15/15 | 728.0 · 12/15 | 966.0 · 15/15 |
+| 4 · Fast | 710.4 · 12/15 | 3/3 aborted | 1,073.5 · 12/15 |
+
+**Tier 2 vs stock:** total request time fell by **34.6%**, **26.1%** and **13.3%**, respectively. The 5070 Ti ran at PCIe Gen1 ×16 under load, so its unusually large gain may not transfer. Stock used a speculation width of 8 versus 16 for Full 8/8. Compare within a GPU, not across hosts.
+
+**What changed with long prompts?** Full 8/8 retrieved the synthetic key on 27/27 attempts. At 519,690 input tokens, it took **13.2% longer** than stock to start answering on the 5080 and **26.6% longer** on the 5090. Faster decoding does not always mean a faster first answer.
+
+[See the full protocol, failed launches and per-request data](benchmarks/desktop/README.md) · [Compare the separate 12 GB laptop and 96 GB server tests](benchmarks/README.md)
+
+## First-time setup
 
 Check the [requirements and model download](START-HERE.md) first. Allow **34.4 GB** for the model alone. This repository contains source changes and launchers, not a prebuilt engine or weights.
 
@@ -21,36 +85,6 @@ Check the [requirements and model download](START-HERE.md) first. Allow **34.4 G
 | Start | `.\buckwell.cmd start` | `bash scripts/start-qwen4.sh` |
 
 Wait for **weights loaded** before opening [localhost:8080](http://127.0.0.1:8080/). The OpenAI-compatible API is at `http://127.0.0.1:8080/v1`. Leave the server on loopback.
-
-## Pick a mode
-
-Use `-Tier` on Windows or `--tier` on Linux, followed by the name below.
-
-| Mode | What changes | When to use it |
-|:--|:--|:--|
-| **`full8`** | All eight experts, no VRAM routing bias, strict draft verification | Default for everyday use |
-| `strict` | Also disables dense repacking | Compare against Full 8/8, not an exact stock reference |
-| `nospec` | Disables drafting | Diagnose speculation overhead |
-| `balanced` | Can omit nonresident experts | Experiment with routing at the cost of fidelity |
-| `fast` | Adds VRAM bias and relaxed verification | Controlled experiments only |
-
-“Strict” describes draft verification. It does not mean identical answers. In an [earlier teacher-forced test](logs/2026-12-12/c105_verify/teacher_agreement_summary_c105.json), Full 8/8 agreed with stock on the most likely next token at **93.35%** of 22,228 positions. That is not a task accuracy score.
-
-## Desktop results · original draft
-
-**Sustained decode tokens/s** on Linux with CUDA 13.4.92. Each cell pools three launches of the same five short prompts. Compare within rows: the three hosts had different CPUs, power limits and PCIe links.
-
-| GPU | Stock Basalt | Full 8/8 | Decode change | Total request time saved |
-|:--|--:|--:|--:|--:|
-| RTX 5070 Ti · 16 GB¹ | 236.3 | 413.4 | +74.9% | 34.6% |
-| RTX 5080 · 16 GB | 478.3 | 636.8 | +33.2% | 26.1% |
-| RTX 5090 · 32 GB | 810.4 | 963.2 | +18.8% | 13.3% |
-
-¹ The 5070 Ti negotiated **PCIe Gen1 ×16** under load. The unusually large gain may not transfer to a healthy link. Stock used an effective speculation width of 8; Full 8/8 used 16. These are complete configuration comparisons.
-
-**What changed with long prompts?** Full 8/8 retrieved the synthetic key on 27/27 attempts. At 519,690 input tokens, it took **13.2% longer** than stock to start answering on the 5080 and **26.6% longer** on the 5090. Faster decoding does not always mean a faster first answer.
-
-[See the full protocol, failed launches and per-request data](benchmarks/desktop/README.md) · [Compare the separate 12 GB laptop and 96 GB server tests](benchmarks/README.md)
 
 ## Check your own machine
 

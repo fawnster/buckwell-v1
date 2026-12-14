@@ -6,6 +6,10 @@
 
 The original Full 8/8 preset decoded faster than stock on all three hosts and cleared 45/45 uncapped static checks. Those are three repeats of five prompts on three hosts, not 45 independent problems. The original Balanced and Fast routing could drop more experts than intended. Do not use these timings to predict a corrected build.
 
+## Hardware access
+
+The three desktop cards were short-term cloud rentals running Linux. Limited cloud credits meant the follow-up replays ran on the RTX 5070 Ti, not the 5080. The 5080 runs with a larger memory reserve used the original engine. They tested that setting, not the revised code. The [Windows laptop benchmarks](../README.md#rtx-5070-ti-laptop--five-task-benchmark) used separate hardware.
+
 ## Five short prompts
 
 Engine decode tokens per second, followed by uncapped checks passed. We pool tokens and decode seconds across three launches. Each launch runs Python, HTML/SVG, JSON, arithmetic and prose after warm-up. A capped reply contributes tokens and time but cannot pass. The static checks do not run generated code or assess general quality.

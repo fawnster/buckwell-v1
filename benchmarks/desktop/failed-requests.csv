@@ -1,0 +1,5 @@
+gpu,launch,name,hash,spec,workers,freeMiB,reserveMiB,prompt,abort,oom,restarted,hasDone
+5070 Ti,long-3-nospec,long_probe_probe,fbbdc1b1f8dec8a7348e76b7262793eb6bc6bf05fff36d061c4b3e4cbb2db29c,1,6,295,384,7487,false,false,true,true
+5080,short-1-fast,code_lib,29e525dbdc39b14d65d4ee5b21a066e9aad96186d5f9d842483b501baca8bba9,16,6,199,384,75,true,true,true,false
+5080,short-2-fast,code_lib,29e525dbdc39b14d65d4ee5b21a066e9aad96186d5f9d842483b501baca8bba9,16,6,199,384,75,true,true,true,false
+5080,short-3-fast,code_lib,29e525dbdc39b14d65d4ee5b21a066e9aad96186d5f9d842483b501baca8bba9,16,6,199,384,75,true,true,true,false

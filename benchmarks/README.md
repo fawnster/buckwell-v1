@@ -1,12 +1,14 @@
 # Buckwell and upstream Basalt on Blackwell
 
-These tests measure single-request generation with the same Qwen4-35B-A3B NVFP4 pack. The two machines ran different workloads. Compare modes within a table. The desktop GeForce 5070, 5070 Ti, 5080 and 5090 have no measurements in this report.
+These tests measure single-request generation with the same Qwen4-35B-A3B NVFP4 pack. The two machines ran different workloads. Compare modes within a table. See the separate [desktop RTX 5070 Ti, 5080 and 5090 report](desktop/README.md).
 
-The Linux measurements below used an earlier Buckwell launcher with the same engine patch on 13 December 2026. The v1.1.0 launcher changes still need a hardware retest on the 6000. Only the laptop rows describe Windows. Compare speeds and quality together.
+The Linux measurements below used an earlier Buckwell launcher with the original v1.1.0 draft engine patch on 13 December 2026. The v1.1.0 launcher changes still need a hardware retest on the 6000. Only the laptop rows describe Windows. Compare speeds and quality together.
 
 - [Five-mode context checks and measured window slowdown](context/README.md)
 - [One million uncached tokens, Fast vs. stock](1M/README.md)
 - [Offline calculations](#audit-the-figures)
+
+> These are archived results. Balanced and Fast used earlier routing logic that could retain fewer experts than intended. Do not use their results to predict revised presets.
 
 ## RTX 5070 Ti Laptop · five-task benchmark
 

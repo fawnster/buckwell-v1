@@ -7,7 +7,9 @@
 Buckwell patches [Basalt](https://github.com/jesdga95/basalt) and provides launchers for the NVFP4 model. The original model file stays on disk. The engine can change precision, memory placement, routing and speculative decoding, so its answers can differ from stock.
 
 > [!IMPORTANT]
-> **Start with Full 8/8.** It keeps all eight selected experts. Balanced and Fast are experimental. The [desktop tests](benchmarks/desktop/README.md#failures-and-exclusions) found routing and memory failures in the original v1.1.0 draft. The measurements below describe that build, not a speed promise for a revision.
+> **Desktop stability candidate.** Start with Full 8/8. It keeps all eight selected experts. Balanced and Fast are experimental. The [desktop tests](benchmarks/desktop/README.md#failures-and-exclusions) found routing and memory failures in the original v1.1.0 draft. The measurements below describe that build, not a speed promise for a revision.
+
+[What changed and what is still unverified](STABILITY.md) · [Run the regression tests](tests/README.md)
 
 ## Run locally
 

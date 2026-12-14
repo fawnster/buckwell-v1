@@ -48,9 +48,9 @@ echo Usage:
 echo   .\buckwell.cmd doctor                  Check GPU (sm_120), CUDA 13+, VS 2022, Python 3.12+, and model pack
 echo   .\buckwell.cmd build                   Clone upstream Basalt 7611a96c, patch, build basalt.exe + Python venv
 echo   .\buckwell.cmd start                   Launch Tier 2 (Default: Full 8/8 mode, auto-detects RTX 50-series GPU)
-echo   .\buckwell.cmd start -Balanced         Launch Tier 3 (Mild 5/8, strict verify, no VRAM routing bias)
+echo   .\buckwell.cmd start -Balanced         Launch Tier 3 (experimental cache-miss pruning, strict verify, no VRAM routing bias)
 echo   .\buckwell.cmd start -Strict           Launch Tier 1 (Closest-to-stock: dense_quant=0, 95.5%% agreement)
-echo   .\buckwell.cmd start -Fast             Launch Tier 4 (Opt-in lossy showcase mode)
+echo   .\buckwell.cmd start -Fast             Launch Tier 4 (Experimental lossy routing)
 echo   .\buckwell.cmd start -NoSpec           Launch Tier 0 (No-speculation control, --spec 0)
 echo   .\buckwell.cmd start -DryRun           Print auto-detected GPU profile and launch command without starting
 echo   .\buckwell.cmd bench                   Benchmark a running Buckwell server (5-category suite + GPU clocks)

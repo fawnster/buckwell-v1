@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Launch Buckwell (Blackwell sm_120 Basalt C105) on Linux with auto-GPU profiling & 5 audited tiers.
+# Launch Buckwell (Blackwell sm_120 Basalt desktop candidate) on Linux with auto-GPU profiling & 5 selectable tiers.
 #
 # Usage:
 #   ./scripts/start-qwen4.sh                  # Auto-detect Blackwell GPU + Tier 2 (Full 8/8 default)
-#   ./scripts/start-qwen4.sh --balanced       # Tier 3 (Mild 5/8 tail-skip, zero VRAM bias, strict verify)
+#   ./scripts/start-qwen4.sh --balanced       # Tier 3 (experimental cache-miss pruning, zero VRAM bias, strict verify)
 #   ./scripts/start-qwen4.sh --strict         # Tier 1 (Closest-to-stock: dense_quant=0, all 8/8 experts)
-#   ./scripts/start-qwen4.sh --fast           # Tier 4 (Opt-in lossy showcase mode)
-#   ./scripts/start-qwen4.sh --nospec         # Tier 0 (Pure Blackwell sm_120 kernel control, --spec 0)
+#   ./scripts/start-qwen4.sh --fast           # Tier 4 (Experimental lossy routing)
+#   ./scripts/start-qwen4.sh --nospec         # Tier 0 (drafting disabled, --spec 0)
 #   ./scripts/start-qwen4.sh --gpu-profile 32gb --dry-run
 #   ./scripts/start-qwen4.sh --src /path/to/custom/basalt
 set -euo pipefail
@@ -181,6 +181,7 @@ case "$PROFILE" in
     ;;
   16gb)
     DEFAULT_CTX=524288; VRAM_RES=384
+    if [[ "$TIER" == fast || "$TIER" == nospec ]]; then VRAM_RES=768; fi
     ADAPT_EVERY=$([[ "$TIER" == "fast" ]] && echo 8 || echo 2)
     ADAPT_SWAPS=$([[ "$TIER" == "fast" ]] && echo 128 || echo 256)
     DF2_SPLITS=24
@@ -216,7 +217,7 @@ EXP_BASE+=",gdn_nvfp4=0,qsa_nvfp4=1,sh_nvfp4=1,sh_gate_fuse=1,router_fp8=1,route
 EXP_BASE+=",dm_tile_f16=5,dm_down_mode=7,dm_combine_skip=1,hc_down_lf=1"
 EXP_BASE+=",dm_zero_skip=1,dm_zero_skip_perlayer=1,skip_batch_graphs_solo=1"
 EXP_BASE+=",relax_noloop=1,relax_noloop_n=4,hc_1wave=0,hc_fused_1launch=1,hc_up_tma=1,hc_pf_wdown2=1,hc_pf_wup=2"
-EXP_BASE+=",df2_attn_fused=3,df2_attn_ntl4_w8=1,df2_attn_ntl4_splits=${DF2_SPLITS},df2_attn_fused_splits=5,df2_attn_splits=11"
+EXP_BASE+=",df2_attn_fused=0,df2_attn_ntl4_w8=0,df2_attn_ntl4_splits=${DF2_SPLITS},df2_attn_fused_splits=5,df2_attn_splits=11"
 EXP_BASE+=",df2_attn_ntl4=1,df2_attn_merge_2d=1,df2_mapped_out=1,wgemm_nvfp4_st3=1,mid_out_db=1,mid_out_force=1"
 EXP_BASE+=",mid_rec_z=2,mid_rec_flags=1,mid_pad_smem=1,mid_db_red=1,mid_early_st=1,df2_conv_fuse=2"
 EXP_BASE+=",dm_ring_fork=1,router_dm_fuse=1,router_dm_sk=2,qsa_merge_fuse=1,pool_umwait=2,host_umwait=1,pool_spin_us=0"
@@ -226,7 +227,7 @@ USE_TAIL_SKIP=0
 USE_NO_SPEC=0
 case "$TIER" in
   nospec)
-    MODE_LABEL="Tier 0 - NoSpec (Pure Blackwell sm_120 kernel control, all 8/8 experts, --spec 0)"
+    MODE_LABEL="Tier 0 - NoSpec (drafting disabled, all 8/8 experts, --spec 0)"
     USE_NO_SPEC=1
     EXP_TIER="spec_row_slope_milli=0,cache_slots_cap=0,dm_solo_stage=0,df2_overlap=2,pool_tpt=12,sfx_hybrid_joint_milli=80,sfx_hybrid_match=3,sfx_skip_match=5,sfx_skip_min_k=5,sfx_skip_rate_milli=550,route_min_keep=8,route_edge_keep=8,route_edge_layers=5,route_win_mass_milli=0,route_miss_max_w_milli=0,route_edge_miss_max_w_milli=0,route_topp_milli=0,route_hard_min=8,route_edge_hard_min=8,route_edge_topp_milli=0,q4_vram_bonus_milli=0,q4_edge_vram_bonus_milli=0,q4_vram_tail_bonus_milli=0,q4_edge_vram_tail_bonus_milli=0,relax_minp_milli=0,relax_minp_lo_milli=0,relax_ent_gap_tenth=18,relax_max_win=5,w8v_keep=24,w8v_delta_tenth=42,w8v_fb_and=1,w8v_fb_margin_tenth=90,w8v_fb_gap_tenth=12"
     ;;
@@ -239,15 +240,15 @@ case "$TIER" in
     EXP_TIER="spec_row_slope_milli=0,cache_slots_cap=0,dm_solo_stage=0,df2_overlap=2,pool_tpt=12,sfx_hybrid_joint_milli=80,sfx_hybrid_match=3,sfx_skip_match=5,sfx_skip_min_k=5,sfx_skip_rate_milli=550,route_min_keep=8,route_edge_keep=8,route_edge_layers=5,route_win_mass_milli=0,route_miss_max_w_milli=0,route_edge_miss_max_w_milli=0,route_topp_milli=0,route_hard_min=8,route_edge_hard_min=8,route_edge_topp_milli=0,q4_vram_bonus_milli=0,q4_edge_vram_bonus_milli=0,q4_vram_tail_bonus_milli=0,q4_edge_vram_tail_bonus_milli=0,relax_minp_milli=0,relax_minp_lo_milli=0,relax_ent_gap_tenth=18,relax_max_win=5,w8v_keep=24,w8v_delta_tenth=42,w8v_fb_and=1,w8v_fb_margin_tenth=90,w8v_fb_gap_tenth=12"
     ;;
   balanced)
-    MODE_LABEL="Tier 3 - Balanced (Mild 5/8 tail-skip [6/8 edge], zero VRAM bias, STRICT verify)"
+    MODE_LABEL="Tier 3 - Balanced (experimental, bounded cache-miss pruning, zero VRAM bias, STRICT verify)"
     USE_TAIL_SKIP=1
     EXP_TIER="spec_row_slope_milli=0,cache_slots_cap=0,dm_solo_stage=0,df2_overlap=2,pool_tpt=12,sfx_hybrid_joint_milli=80,sfx_hybrid_match=3,sfx_skip_match=5,sfx_skip_min_k=5,sfx_skip_rate_milli=550,route_min_keep=5,route_edge_keep=6,route_edge_layers=5,route_win_mass_milli=0,route_miss_max_w_milli=120,route_edge_miss_max_w_milli=0,route_topp_milli=900,route_hard_min=5,route_edge_hard_min=6,route_edge_topp_milli=0,q4_vram_bonus_milli=0,q4_edge_vram_bonus_milli=0,q4_vram_tail_bonus_milli=0,q4_edge_vram_tail_bonus_milli=0,relax_minp_milli=0,relax_minp_lo_milli=0,relax_ent_gap_tenth=18,relax_max_win=5,w8v_keep=24,w8v_delta_tenth=42,w8v_fb_and=1,w8v_fb_margin_tenth=90,w8v_fb_gap_tenth=12"
     ;;
   fast)
-    MODE_LABEL="Tier 4 - FAST / Showcase (Opt-in lossy routing + VRAM bias + relaxed verify)"
+    MODE_LABEL="Tier 4 - FAST / Experimental (Opt-in lossy routing + VRAM bias + relaxed verify)"
     USE_TAIL_SKIP=1
     FAST_CAP=$([[ "$PROFILE" == "12gb" ]] && echo 5020 || echo 0)
-    EXP_TIER="spec_row_slope_milli=50,cache_slots_cap=${FAST_CAP},dm_solo_stage=1,df2_overlap=1,sfx_hybrid_joint_milli=100,sfx_hybrid_match=4,sfx_skip_match=8,sfx_skip_min_k=6,sfx_skip_rate_milli=800,route_min_keep=3,route_edge_keep=4,route_edge_layers=5,route_win_mass_milli=250,route_miss_max_w_milli=180,route_edge_miss_max_w_milli=0,route_topp_milli=860,route_hard_min=2,route_edge_hard_min=4,route_edge_topp_milli=0,q4_vram_bonus_milli=160,q4_edge_vram_bonus_milli=0,q4_vram_tail_bonus_milli=300,q4_edge_vram_tail_bonus_milli=0,relax_minp_milli=200,relax_minp_lo_milli=140,relax_ent_gap_tenth=18,relax_max_win=5,w8v_keep=16,w8v_delta_tenth=32"
+    EXP_TIER="spec_row_slope_milli=50,cache_slots_cap=${FAST_CAP},dm_solo_stage=1,df2_overlap=1,sfx_hybrid_joint_milli=100,sfx_hybrid_match=4,sfx_skip_match=8,sfx_skip_min_k=6,sfx_skip_rate_milli=800,route_min_keep=3,route_edge_keep=4,route_edge_layers=5,route_win_mass_milli=250,route_miss_max_w_milli=180,route_edge_miss_max_w_milli=0,route_topp_milli=860,route_hard_min=3,route_edge_hard_min=4,route_edge_topp_milli=0,q4_vram_bonus_milli=160,q4_edge_vram_bonus_milli=0,q4_vram_tail_bonus_milli=300,q4_edge_vram_tail_bonus_milli=0,relax_minp_milli=200,relax_minp_lo_milli=140,relax_ent_gap_tenth=18,relax_max_win=5,w8v_keep=16,w8v_delta_tenth=32"
     ;;
   *)
     echo "ERROR: Invalid --tier '$TIER' (use nospec|strict|full8|balanced|fast)" >&2; exit 1
@@ -276,7 +277,10 @@ ARGS=(
   --prefill auto:8192
   --prefill-cpu-share 0
 )
-(( USE_TAIL_SKIP )) && ARGS+=(--route-tail-skip 1)
+# Rank is zero-based, not a boolean. The engine applies stricter layer and mass checks.
+if (( USE_TAIL_SKIP )); then
+  if [[ "$TIER" == balanced ]]; then ARGS+=(--route-tail-skip 5); else ARGS+=(--route-tail-skip 3); fi
+fi
 if (( USE_NO_SPEC )); then
   ARGS+=(--suffix-draft 0 --spec 0)
 else

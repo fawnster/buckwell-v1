@@ -29,8 +29,19 @@ def check_commands(test, text):
             context = 65536 if profile == "8gb" else 524288
             test.assertIn(f" --max-context {context} ", line)
             test.assertIn(" --spec 0 " if tier == "nospec" else " --spec 16 ", line)
-            test.assertEqual(" --route-tail-skip 1 " in line, tier in ("balanced", "fast"))
+            rank = {"balanced": 5, "fast": 3}.get(tier)
+            if rank:
+                test.assertIn(f" --route-tail-skip {rank} ", line)
+            else:
+                test.assertNotIn(" --route-tail-skip ", line)
+            if profile == "16gb":
+                reserve = 768 if tier in ("fast", "nospec") else 384
+                test.assertIn(f" --vram-reserve-mib {reserve} ", line)
             flags = dict(item.split("=") for item in line.split(" --exp ")[1].strip().split(","))
+            test.assertEqual(flags["df2_attn_fused"], "0")
+            test.assertEqual(flags["df2_attn_ntl4_w8"], "0")
+            test.assertEqual(flags["route_hard_min"], flags["route_min_keep"])
+            test.assertEqual(flags["route_edge_hard_min"], flags["route_edge_keep"])
             test.assertEqual(flags["dense_quant"], "0" if tier == "strict" else "12")
             test.assertEqual(flags["relax_minp_milli"], "200" if tier == "fast" else "0")
             test.assertEqual(flags["route_min_keep"], {"balanced": "5", "fast": "3"}.get(tier, "8"))
@@ -104,6 +115,10 @@ class StartupTests(unittest.TestCase):
                                      text=True, capture_output=True, check=True)
                 output.append(run.stdout)
         check_commands(self, "".join(output))
+        for tier in ("fast", "nospec"):
+            override = subprocess.run(["bash", script, "--dry-run", "--tier", tier, "--gpu-profile", "16gb",
+                                       "--vram-reserve-mib", "384"], text=True, capture_output=True, check=True)
+            self.assertIn(" --vram-reserve-mib 384 ", override.stdout)
         for args in (["--port", "65536"], ["--model"], ["--src"], ["--pool-workers", "bad"],
                      ["--gpu", "-1"], ["--kv", "bad"], ["--strict", "--fast"], ["--tier", "full8", "--strict"]):
             run = subprocess.run(["bash", script, "--dry-run", *args], capture_output=True)
@@ -252,7 +267,7 @@ class StartupTests(unittest.TestCase):
             run = audit["run_5prompt"]
             bench = audit["B"]
             ref = root / "ref.json"
-            sample = {"tg": 10, "tps": 50.0, "gen": 0.2, "ttft": 0.1, "text": "sample"}
+            sample = {"tg": 10, "tps": 50.0, "gen": 0.2, "ttft": 0.1, "text": "sample", "finish": "stop"}
             with patch.dict(run.__globals__, {"LOG_DIR": root, "start_srv": lambda *_: (unittest.mock.Mock(), io.StringIO())}), \
                     patch.object(bench, "REF_FILE", ref), patch.object(bench, "start_gpu_sampler", return_value=None), \
                     patch.object(bench, "run_stream", return_value=sample), patch.object(bench, "parse_s1_lines", return_value=[]):
@@ -263,6 +278,8 @@ class StartupTests(unittest.TestCase):
                     with patch.object(sys, "stdout", new_callable=io.StringIO) as console:
                         run("test", None, None, [])
                     result = json.loads((root / "test.json").read_text(encoding="utf-8"))
+                    self.assertIsNone(result["sustained_tps"])
+                    self.assertTrue(all(row["tps"] is None for row in result["rows"]))
                     self.assertEqual((result["eq"], result["compared"]), (matches, compared))
                     self.assertEqual([r["exact"] for r in result["rows"]],
                                      ([True, False] if rows else []) + [None] * (5 - compared))
@@ -287,6 +304,37 @@ class StartupTests(unittest.TestCase):
             self.assertEqual(report["sustained_tps"], 50.0)
             self.assertNotIn("strict_pass", report)
             self.assertIn("not executed", console.getvalue())
+
+    def test_no_wall_time_as_decode_speed(self):
+        request = runpy.run_path(str(SCRIPTS / "bench-live.py"))["chat_req"]
+        data = {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
+                "usage": {"completion_tokens": 10}}
+        for ms in (None, -1, 0, float("nan"), 200):
+            data["timings"] = {"predicted_ms": ms}
+            with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(data).encode())):
+                row = request("http://localhost", "test", "test", 10)
+                self.assertEqual(row["tps"], 50.0 if ms == 200 else None)
+        data["timings"]["predicted_n"] = 11
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(data).encode())), self.assertRaises(ValueError):
+            request("http://localhost", "test", "test", 10)
+
+    def test_stream_must_finish(self):
+        request = runpy.run_path(str(SCRIPTS / "bench_qwen4_goal.py"))["run_stream"]
+        data = b'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"length"}],"usage":{"completion_tokens":1}}\n'
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(data)), self.assertRaises(ValueError):
+            request("test")
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(data + b'data: [DONE]\n')):
+            self.assertEqual(request("test")["finish"], "length")
+
+    def test_capped_tasks_cannot_pass(self):
+        main = runpy.run_path(str(SCRIPTS / "bench-live.py"))["main"]
+        answer = {"toks": 5, "decode_ms": None, "tps": None, "wall_s": 1, "finish": "length", "text": "ok"}
+        with patch.dict(main.__globals__, {"require_model": lambda *_: None, "chat_req": lambda *_: answer,
+                                          "sample_gpu": lambda *_: None, "check_task": lambda *_: True}), \
+                patch.object(sys, "argv", ["bench-live.py"]), patch.object(sys, "stdout", new_callable=io.StringIO) as out:
+            main()
+        self.assertIn("0/5 static checks", out.getvalue())
+        self.assertIn("unavailable", out.getvalue())
 
     def test_benchmark_summary(self):
         sustained = runpy.run_path(str(SCRIPTS / "bench-live.py"))["sustained_tps"]

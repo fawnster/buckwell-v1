@@ -5,7 +5,7 @@ Usage:
   python scripts/bench-live.py
   python scripts/bench-live.py --port 8080 --out my_gpu_result.json
 """
-import argparse, json, os, subprocess, sys, threading, time, urllib.request
+import argparse, json, math, os, subprocess, sys, threading, time, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -72,17 +72,28 @@ def chat_req(url, model, prompt, max_tokens):
     choice = data["choices"][0]
     text = choice["message"].get("content") or ""
     timings = data.get("timings") or {}
-    toks = int(timings.get("predicted_n") or data.get("usage", {}).get("completion_tokens") or 0)
-    pred_ms = float(timings.get("predicted_ms") or (wall * 1000.0))
-    tps = (toks / (pred_ms / 1000.0)) if pred_ms > 0 else 0.0
+    usage = (data.get("usage") or {}).get("completion_tokens")
+    count = timings.get("predicted_n")
+    toks = count if count is not None else usage
+    if type(toks) is not int or toks <= 0 or (usage is not None and usage != toks):
+        raise ValueError("Missing or inconsistent completion token count")
+    if choice.get("finish_reason") not in ("stop", "length"):
+        raise ValueError("Incomplete response or engine error")
+    ms = timings.get("predicted_ms")
+    if type(ms) not in (int, float) or not math.isfinite(ms) or ms <= 0:
+        ms = None
     return {
         "toks": toks,
-        "decode_ms": timings.get("predicted_ms"),
-        "tps": round(tps, 1),
+        "decode_ms": ms,
+        "tps": round(1000 * toks / ms, 1) if ms else None,
         "wall_s": round(wall, 2),
         "finish": choice.get("finish_reason", ""),
         "text": text,
     }
+
+
+def rate(value):
+    return "n/a" if value is None else f"{value:.1f}"
 
 
 def sustained_tps(results):
@@ -132,7 +143,7 @@ def main():
         wu = chat_req(base_url, args.model, "Explain why the sky changes color at sunset in two short paragraphs.", 144)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
         sys.exit(f"Warm-up failed for {args.model!r}. Check that the server has loaded the model. {exc}")
-    print(f"  warmup      : {wu['toks']:4d} tok  {wu['tps']:6.1f} tok/s", flush=True)
+    print(f"  warmup      : {wu['toks']:4d} tok  {rate(wu['tps']):>6} tok/s", flush=True)
 
     stop_ev = threading.Event()
     samples = []
@@ -148,18 +159,21 @@ def main():
     try:
         for name, prompt, max_tok in PROMPTS:
             r = chat_req(base_url, args.model, prompt, max_tok)
-            passed = bool(check_task(name, r["text"]))
+            passed = r["finish"] == "stop" and bool(check_task(name, r["text"]))
             results[name] = {
                 "decode_ms": r["decode_ms"], "toks": r["toks"], "tps": r["tps"], "wall_s": r["wall_s"],
                 "finish": r["finish"], "pass": passed,
             }
-            print(f"  {name:11s} : {r['toks']:4d} tok  {r['tps']:6.1f} tok/s  end={r['finish']:6s}  pass={'PASS' if passed else 'FAIL'}", flush=True)
+            print(f"  {name:11s} : {r['toks']:4d} tok  {rate(r['tps']):>6} tok/s  end={r['finish']:6s}  pass={'PASS' if passed else 'FAIL'}", flush=True)
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        sys.exit(f"Benchmark incomplete at {name}: {exc}. No aggregate written.")
     finally:
         stop_ev.set()
         if th is not None:
             th.join(timeout=2)
 
-    mixed_mean = round(sum(v["tps"] for v in results.values()) / len(results), 1)
+    mixed_mean = (round(sum(v["tps"] for v in results.values()) / len(results), 1)
+                  if all(v["tps"] is not None for v in results.values()) else None)
     n_pass = sum(1 for v in results.values() if v["pass"])
     gpu_summary = {}
     if samples:
@@ -183,9 +197,8 @@ def main():
         print("Sustained   : unavailable (missing engine timings)")
     else:
         print(f"Sustained   : {sustained:.1f} tok/s across all generated tokens")
-    print(f"Task Mean   : {mixed_mean:.1f} tok/s  ({n_pass}/5 static checks)")
-    print(f"Per-Task    : code_lib={results['code_lib']['tps']} | code_svg={results['code_svg']['tps']} | "
-          f"json_struct={results['json_struct']['tps']} | math_reason={results['math_reason']['tps']} | prose_tech={results['prose_tech']['tps']}")
+    print(f"Task Mean   : {rate(mixed_mean)} tok/s  ({n_pass}/5 static checks)")
+    print("Per-Task    : " + " | ".join(f"{name}={rate(row['tps'])}" for name, row in results.items()))
     print("=======================================================================")
 
     if args.out:

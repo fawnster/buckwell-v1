@@ -151,6 +151,8 @@ def run_stream(prompt, max_tokens=600, logprobs=False, temp=0.0):
     txt = []
     lps = []
     usage = None
+    finish = None
+    done = False
     with urllib.request.urlopen(req, timeout=300) as resp:
         for raw in resp:
             line = raw.decode("utf-8", "ignore").strip()
@@ -158,6 +160,7 @@ def run_stream(prompt, max_tokens=600, logprobs=False, temp=0.0):
                 continue
             data = line[5:].strip()
             if data == "[DONE]":
+                done = True
                 break
             obj = json.loads(data)
             if obj.get("usage"):
@@ -165,6 +168,7 @@ def run_stream(prompt, max_tokens=600, logprobs=False, temp=0.0):
             ch = obj.get("choices") or []
             if not ch:
                 continue
+            finish = ch[0].get("finish_reason") or finish
             d = ch[0].get("delta") or {}
             c = d.get("content") or ""
             if c:
@@ -180,7 +184,9 @@ def run_stream(prompt, max_tokens=600, logprobs=False, temp=0.0):
     t1 = time.perf_counter()
     ttft = (first - t0) if first else (t1 - t0)
     gen = max(1e-6, (t1 - first) if first else 1e-6)
-    tg = int((usage or {}).get("completion_tokens", chunks))
+    tg = (usage or {}).get("completion_tokens")
+    if not done or first is None or finish not in ("stop", "length") or type(tg) is not int or tg <= 0:
+        raise ValueError("Incomplete stream or missing token accounting")
     tps = tg / gen
     mean_lp = sum(lps) / len(lps) if lps else 0.0
     ppl = math.exp(-mean_lp) if lps else 0.0
@@ -188,7 +194,7 @@ def run_stream(prompt, max_tokens=600, logprobs=False, temp=0.0):
         "ttft": ttft,
         "gen": gen,
         "tg": tg,
-        "chunks": chunks,
+        "chunks": chunks, "finish": finish,
         "tps": tps,
         "ppl": ppl,
         "text": "".join(txt),
@@ -307,14 +313,14 @@ def run_config(tag, extra_args, save_ref=False, temp=0.0):
         exact_matches = 0
         for name, prompt, mt in PROMPTS:
             r = run_stream(prompt, max_tokens=mt, logprobs=False, temp=temp)
-            sc = check_task(name, r["text"])
+            sc = check_task(name, r["text"]) if r["finish"] == "stop" else 0
             scores.append(sc)
             ex_eq = (ref_texts.get(name) == r["text"]) if name in ref_texts else None
             if ex_eq:
                 exact_matches += 1
             rows.append({
                 "name": name, "tg": r["tg"], "gen": r["gen"], "client_tps": r["tps"],
-                "ttft": r["ttft"], "pass": sc, "exact": ex_eq, "text": r["text"],
+                "ttft": r["ttft"], "pass": sc, "finish": r["finish"], "exact": ex_eq, "text": r["text"],
             })
         stop_ev.set()
         if sampler:
@@ -330,25 +336,18 @@ def run_config(tag, extra_args, save_ref=False, temp=0.0):
 
     # Match server s1 done lines (skip warmup = index 0)
     s1 = parse_s1_lines(log_path)
-    s1_tasks = s1[1:] if len(s1) == len(rows) + 1 else s1[-len(rows):]
+    if len(s1) != len(rows) + 1 or any(s["tg"] != r["tg"] or not (0 < s["tps"] < math.inf)
+                                        for s, r in zip(s1[1:], rows)):
+        raise ValueError("Cannot align server decode records with benchmark responses")
+    s1_tasks = s1[1:]
     tot_tok = 0
     tot_srv_s = 0.0
     for i, row in enumerate(rows):
-        srv = s1_tasks[i] if i < len(s1_tasks) else None
-        if srv and srv["tps"] > 0:
-            row["tg"] = srv["tg"]
-            row["tps"] = srv["tps"]
-            row["acc"] = srv["acc"]
-            row["dl"] = srv["dl"]
-            row["hit"] = srv["hit"]
-            row["pcie"] = srv["pcie"]
-            tot_tok += srv["tg"]
-            tot_srv_s += srv["tg"] / srv["tps"]
-        else:
-            row["tps"] = row["client_tps"]
-            row["acc"] = row["dl"] = row["hit"] = row["pcie"] = 0.0
-            tot_tok += row["tg"]
-            tot_srv_s += row["gen"]
+        srv = s1_tasks[i]
+        for field in ("tps", "acc", "dl", "hit", "pcie"):
+            row[field] = srv[field]
+        tot_tok += srv["tg"]
+        tot_srv_s += srv["tg"] / srv["tps"]
         eq_s = f" eq={1 if row['exact'] else 0}" if row["exact"] is not None else ""
         print(
             f"  [{row['name']:11s}] tg={row['tg']:4d}  tps={row['tps']:6.1f}  acc={row['acc']:4.1f}%  dl={row['dl']:4.2f}  hit={row['hit']:5.1f}%  pass={row['pass']:.0f}{eq_s}",

@@ -1,34 +1,34 @@
 ﻿<#
 .SYNOPSIS
-  Launch Buckwell (Blackwell sm_120 Basalt C105) serving stock untouched Qwen4-35B-A3B (NVFP4)
+  Launch Buckwell (Blackwell sm_120 Basalt desktop candidate) serving the original Qwen4-35B-A3B pack (NVFP4)
   with automatic RTX 50-series (8 GB / 12 GB / 16 GB / 24 GB / 32 GB) hardware profiling and
-  5 audited performance tiers.
+  5 selectable performance tiers.
 
 .DESCRIPTION
   TIERS (pass shortcut switch OR -Tier <name>):
     -NoSpec   / -Tier nospec     Tier 0: No-speculation control (--spec 0, all 8/8 experts).
     -Strict   / -Tier strict     Tier 1: Closest-to-stock (dense_quant=0, no load-time dense repacking,
-                                         all 8/8 experts, strict verification, 0/104,987 shortlist errors).
+                                         all 8/8 experts, strict verification, not bit-identical to stock).
     (Default) / -Tier full8      Tier 2: Full 8/8 daily driver (all 8/8 experts, zero VRAM bias,
-                                         strict verification, 0/104,987 shortlist errors).
-    -Balanced / -Tier balanced   Tier 3 (alias -Turbo): Mild 5/8 tail-skip (6/8 edge layers), ZERO VRAM
-                                         router bias, STRICT verification (relax_minp=0), 0/104,987 shortlist
-                                         errors. See README for measured task means and limitations.
-    -Fast     / -Tier fast       Tier 4 (alias -MaxSpeed): Opt-in lossy showcase mode (--route-tail-skip 1,
+                                         strict verification, not bit-identical to stock).
+    -Balanced / -Tier balanced   Tier 3 (alias -Turbo): experimental cache-miss pruning (6/8 edge layers), ZERO VRAM
+                                         router bias, STRICT verification (relax_minp=0), lossy routing.
+                                         See README for limits and historical benchmarks.
+    -Fast     / -Tier fast       Tier 4 (alias -MaxSpeed): Opt-in lossy experimental mode (--route-tail-skip 3,
                                          route_topp=860, VRAM router bias, relaxed verification).
 
   HARDWARE PROFILES (-GpuProfile):
     auto (default)  Auto-detects GPU VRAM & SM architecture via nvidia-smi, physical CPU cores, and system RAM.
-    8gb             RTX 5060 / 5060 Laptop (8 GB) — defaults to 64K context for clean VRAM headroom.
-    12gb            RTX 5070 / 5070 Ti Laptop (12 GB) — verified C105 512K defaults.
+    8gb             RTX 5060 / 5060 Laptop (8 GB) — defaults to 64K context to reduce memory demand.
+    12gb            RTX 5070 / 5070 Ti Laptop (12 GB) — 512K configured limit, not a fit guarantee.
     16gb            RTX 5060 Ti 16 GB / 5070 Ti Desktop / 5080 (16 GB) — wider DFlash2 splits, 512K context.
     24gb / 32gb     RTX 5090 Laptop / Desktop / RTX PRO Blackwell — adapt disabled. Check actual placement in the log.
 
 .EXAMPLE
   .\scripts\start-qwen4.ps1                      # Auto-detect GPU + Tier 2 (Full 8/8 default)
-  .\scripts\start-qwen4.ps1 -Balanced            # Tier 3 (Mild 6/8, zero VRAM bias, strict verify)
+  .\scripts\start-qwen4.ps1 -Balanced            # Tier 3 (experimental cache-miss pruning, zero VRAM bias, strict verify)
   .\scripts\start-qwen4.ps1 -Strict              # Tier 1 (Closest-to-stock, dense_quant=0)
-  .\scripts\start-qwen4.ps1 -Fast                # Tier 4 (Opt-in lossy showcase mode)
+  .\scripts\start-qwen4.ps1 -Fast                # Tier 4 (Experimental lossy routing)
   .\scripts\start-qwen4.ps1 -NoSpec              # Tier 0 (Pure kernel control, --spec 0)
   .\scripts\start-qwen4.ps1 -GpuProfile 32gb -DryRun
 #>
@@ -222,7 +222,7 @@ if ($profile -eq 'auto') {
     }
 }
 
-# Hardware-profile defaults (12gb preserves exact verified C105 settings)
+# Hardware-profile defaults (explicit arguments override automatic reserves)
 switch ($profile) {
     '8gb' {
         $defaultCtx      = 65536
@@ -242,7 +242,7 @@ switch ($profile) {
     }
     '16gb' {
         $defaultCtx      = 524288
-        $vramReserve     = 384
+        $vramReserve     = if ($resolvedTier -in @('fast','nospec')) { 768 } else { 384 }
         $adaptEvery      = if ($resolvedTier -eq 'fast') { 8 } else { 2 }
         $adaptSwaps      = if ($resolvedTier -eq 'fast') { 128 } else { 256 }
         $df2Ntl4Splits   = 24
@@ -310,7 +310,7 @@ $expFlags = @(
     'dm_tile_f16=5,dm_down_mode=7,dm_combine_skip=1,hc_down_lf=1'
     'dm_zero_skip=1,dm_zero_skip_perlayer=1,skip_batch_graphs_solo=1'
     'relax_noloop=1,relax_noloop_n=4,hc_1wave=0,hc_fused_1launch=1,hc_up_tma=1,hc_pf_wdown2=1,hc_pf_wup=2'
-    "df2_attn_fused=3,df2_attn_ntl4_w8=1,df2_attn_ntl4_splits=$df2Ntl4Splits,df2_attn_fused_splits=5,df2_attn_splits=11"
+    "df2_attn_fused=0,df2_attn_ntl4_w8=0,df2_attn_ntl4_splits=$df2Ntl4Splits,df2_attn_fused_splits=5,df2_attn_splits=11"
     'df2_attn_ntl4=1,df2_attn_merge_2d=1,df2_mapped_out=1,wgemm_nvfp4_st3=1,mid_out_db=1,mid_out_force=1'
     'mid_rec_z=2,mid_rec_flags=1,mid_pad_smem=1,mid_db_red=1,mid_early_st=1,df2_conv_fuse=2'
     'dm_ring_fork=1,router_dm_fuse=1,router_dm_sk=2,qsa_merge_fuse=1,pool_umwait=2,host_umwait=1,pool_spin_us=0'
@@ -324,7 +324,7 @@ $bannerColor      = 'Green'
 
 switch ($resolvedTier) {
     'nospec' {
-        $modeLabel = 'Tier 0 - NoSpec (Pure Blackwell sm_120 kernel control, all 8/8 experts, --spec 0)'
+        $modeLabel = 'Tier 0 - NoSpec (drafting disabled, all 8/8 experts, --spec 0)'
         $useNoSpec = $true
         $expFlags += @(
             'spec_row_slope_milli=0,cache_slots_cap=0,dm_solo_stage=0,df2_overlap=2,pool_tpt=12'
@@ -361,7 +361,7 @@ switch ($resolvedTier) {
         )
     }
     'balanced' {
-        $modeLabel        = 'Tier 3 - Balanced (Mild 5/8 tail-skip [6/8 edge], zero VRAM bias, STRICT verify)'
+        $modeLabel        = 'Tier 3 - Balanced (experimental, bounded cache-miss pruning, zero VRAM bias, STRICT verify)'
         $useRouteTailSkip = $true
         $bannerColor      = 'Cyan'
         $expFlags += @(
@@ -375,7 +375,7 @@ switch ($resolvedTier) {
         )
     }
     'fast' {
-        $modeLabel        = 'Tier 4 - FAST / Showcase (Opt-in lossy routing + VRAM bias + relaxed verify)'
+        $modeLabel        = 'Tier 4 - FAST / Experimental (Opt-in lossy routing + VRAM bias + relaxed verify)'
         $useRouteTailSkip = $true
         $bannerColor      = 'Yellow'
         $fastCap          = if ($profile -eq '12gb') { 5020 } else { 0 }
@@ -383,7 +383,7 @@ switch ($resolvedTier) {
             "spec_row_slope_milli=50,cache_slots_cap=$fastCap,dm_solo_stage=1,df2_overlap=1"
             'sfx_hybrid_joint_milli=100,sfx_hybrid_match=4,sfx_skip_match=8,sfx_skip_min_k=6,sfx_skip_rate_milli=800'
             'route_min_keep=3,route_edge_keep=4,route_edge_layers=5,route_win_mass_milli=250'
-            'route_miss_max_w_milli=180,route_edge_miss_max_w_milli=0,route_topp_milli=860,route_hard_min=2,route_edge_hard_min=4,route_edge_topp_milli=0'
+            'route_miss_max_w_milli=180,route_edge_miss_max_w_milli=0,route_topp_milli=860,route_hard_min=3,route_edge_hard_min=4,route_edge_topp_milli=0'
             'q4_vram_bonus_milli=160,q4_edge_vram_bonus_milli=0,q4_vram_tail_bonus_milli=300,q4_edge_vram_tail_bonus_milli=0'
             'relax_minp_milli=200,relax_minp_lo_milli=140,relax_ent_gap_tenth=18,relax_max_win=5'
             'w8v_keep=16,w8v_delta_tenth=32'
@@ -417,7 +417,8 @@ $basaltArgs = @(
 )
 
 if ($useRouteTailSkip) {
-    $basaltArgs += @('--route-tail-skip', '1')
+    $rank = if ($resolvedTier -eq 'balanced') { '5' } else { '3' }
+    $basaltArgs += @('--route-tail-skip', $rank)
 }
 
 if ($useNoSpec) {

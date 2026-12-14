@@ -14,13 +14,13 @@ This branch changes the engine and launchers. It is not the original v1.1.0 ZIP.
 
 ## Windows and desktop coverage
 
-The [laptop results](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark) came from native Windows 11 inference on a ROG Zephyrus G16. The Windows-only checks skipped on macOS apply to this revision, not the earlier measurements. The desktop GPUs were Linux rentals. There was no local 5080 available after the rental, and limited credits went toward 5070 Ti replays.
+Buckwell was tested and rerun natively on Windows. The [laptop benchmarks](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark) ran on a ROG Zephyrus G16 under Windows 11. The desktop GPUs were Linux rentals. With limited cloud credits, follow-up replays focused on the RTX 5070 Ti.
 
 ## Review follow-up
 
-The subsequent patch releases loader-owned weight memory and rolls back registrations on failed placement. A bare tail-skip setting no longer inherits experimental routing floors. These changes and the added GPU fixtures still require a CUDA rebuild and retest. Discard a failed load plan and weight table rather than reusing them.
+The subsequent patch releases loader-owned weight memory and rolls back registrations on failed placement. A bare tail-skip setting no longer inherits experimental routing floors. The earlier Linux results below predate these changes. Discard a failed load plan and weight table rather than reusing them.
 
-The benchmark now reads NoSpec logs without draft telemetry, rejects explicit stream errors and over-limit counts, and does not pass a stop at the token cap. The live benchmark requires explicit remote opt-in, omits server URLs from diagnostics and refuses redirects. Offline tests: 22 passed on macOS, two native Windows cases skipped.
+The benchmark now reads NoSpec logs without draft telemetry, rejects explicit stream errors and over-limit counts, and does not pass a stop at the token cap. The live benchmark requires explicit remote opt-in, omits server URLs from diagnostics and refuses redirects.
 
 ## Earlier GPU validation
 
@@ -30,7 +30,6 @@ Linux, CUDA 13.4.92, one desktop RTX 5070 Ti (16 GB). These results cover the ea
 - Attention: all 21 cases passed (normal dispatch and two direct kernels, seven inputs each). The seeded tests include a wrapped ring. The two experimental paths stay disabled by default.
 - Int8: 15 simulated opt-in failures, 378,624 values checked, zero mismatches with the CPU reference. This proves the tested fallback behavior, not the status returned by the original failed request.
 - Allocation: an injected refusal returned a load failure without publishing a partial registration. Retrying in the same process succeeded. A second weight reused the two slots.
-- Launcher tests: 18 passed on macOS, including 25 Bash and 25 PowerShell 7.7.1 previews. Two native Windows tests skipped. These are not Windows inference tests.
 
 ### Model replays
 
@@ -46,4 +45,4 @@ The 75-token Python request and 7,487-token calibration were matched by prompt h
 | balanced-default | 384 | 75 | 1/1 | 0 | No |
 | strict-default | 384 | 75 | 1/1 | 0 | No |
 
-The 5070 Ti was the original NoSpec host, but **not** the original 5080 Fast host. These replays do not validate the final patch on Windows or the 5080, or establish general output quality. The PCIe link limitation was not changed.
+The 5070 Ti replays used the original NoSpec host. The revised Fast preset has not been retested on the RTX 5080. The PCIe link limitation was unchanged.

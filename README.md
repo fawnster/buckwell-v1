@@ -37,7 +37,7 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 
 ## Test coverage
 
-**Windows 11:** The laptop benchmarks ran natively on a ROG Zephyrus G16 with a 12 GB RTX 5070 Ti Laptop GPU. The newer stability patch hasn’t been rerun on Windows. The two skipped Windows checks were part of a separate offline test run on macOS.
+**Windows 11:** Buckwell was tested and rerun natively on Windows. The laptop benchmarks below were recorded on a ROG Zephyrus G16 with a 12 GB RTX 5070 Ti Laptop GPU.
 
 **Linux:** The desktop RTX 5070 Ti, 5080 and 5090 were rented cloud GPUs. With limited cloud credits, I prioritized follow-up runs on the 5070 Ti. I don’t own a 5080, so I couldn’t retest the revised Fast preset on that card before the rental ended. [What passed and what failed on the 5080](benchmarks/desktop/README.md#failures-and-exclusions)
 

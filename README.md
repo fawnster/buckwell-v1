@@ -89,12 +89,12 @@ On the 5080, Fast failed **before generation** on all three launches because it 
 
 **NoSpec · RTX PRO 6000 Blackwell · 96 GB · decode tok/s**
 
-| Configuration | GPU edition | Python | English prose |
-|:--|:--|--:|--:|
-| **Buckwell NoSpec** | Server Edition | **325.1** | **326.3** |
-| Stock Basalt 0.7.2 (external) | Max-Q Workstation · 300 W | 280.2 | 233.6 |
+| Configuration | Python | English prose |
+|:--|--:|--:|
+| **Buckwell NoSpec** | **325.1** | **326.3** |
+| Stock Basalt 0.7.2 (external) | 280.2 | 233.6 |
 
-Both used Qwen4-35B-A3B NVFP4 with drafting off. Buckwell shows one run per task; the external figures are medians of three runs. The prompts and timing methods differed, so these are reference numbers, not a measured speedup.
+*Separate tests: Buckwell ran once per task on the Server Edition. Basalt used three-run medians on the 300 W Max-Q. Prompts and timing methods differed.*
 
 **Buckwell test setup · Server Edition · Linux · CUDA 13.4.92**
 

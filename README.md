@@ -2,7 +2,7 @@
 
 **Qwen4-35B-A3B NVFP4 on NVIDIA Blackwell** · Windows and Linux · CUDA `sm_120`
 
-[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Laptop results](#laptop-results) · [Desktop results](#desktop-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
+[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Test coverage](#test-coverage) · [Laptop results](#laptop-results) · [Desktop results](#desktop-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
 
 Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model locally. **Start with Tier 2.** It keeps all eight experts the model selects for each token. Move to Tier 1 to compare outputs, or Tier 0 to find out what drafting costs on your machine.
 
@@ -19,7 +19,7 @@ Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model l
 > [!WARNING]
 > **Tiers 3 and 4 are experimental.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three RTX 5080 short runs. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
 
-**Desktop stability candidate.** [Changes and seven replays](STABILITY.md) · [Run regression checks](tests/README.md). The revised routing targets at least 5 experts for Balanced and 3 for Fast, rising to 6 and 4 at edge layers. The original 5080 failure still needs a retest on that GPU.
+**Desktop stability candidate.** [Changes and seven replays](STABILITY.md) · [Run regression checks](tests/README.md). The revised routing targets at least 5 experts for Balanced and 3 for Fast, rising to 6 and 4 at edge layers. See [test coverage](#test-coverage) for the limits of those replays.
 
 ## Launch commands
 
@@ -34,6 +34,12 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 | 4 · Fast | `.\buckwell.cmd start -Fast` | `bash scripts/start-qwen4.sh --fast` |
 
 **Aliases:** `-Turbo` / `--turbo` selects Balanced. `-MaxSpeed` / `--maxspeed` selects Fast. For scripts, use `-Tier full8` or `--tier full8` with any of `nospec`, `strict`, `full8`, `balanced`, `fast`. Use the name, not the number. Append `-DryRun` or `--dry-run` to inspect the settings without loading weights.
+
+## Test coverage
+
+**Windows 11:** The laptop benchmarks ran natively on a ROG Zephyrus G16 with a 12 GB RTX 5070 Ti Laptop GPU. The newer stability patch hasn’t been rerun on Windows. The two skipped Windows checks were part of a separate offline test run on macOS.
+
+**Linux:** The desktop RTX 5070 Ti, 5080 and 5090 were rented cloud GPUs. With limited cloud credits, I prioritized follow-up runs on the 5070 Ti. I don’t own a 5080, so I couldn’t retest the revised Fast preset on that card before the rental ended. [What passed and what failed on the 5080](benchmarks/desktop/README.md#failures-and-exclusions)
 
 ## Laptop results
 

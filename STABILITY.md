@@ -12,6 +12,10 @@ This branch changes the engine and launchers. It is not the original v1.1.0 ZIP.
 | Attention | Cover all 128 channels in the experimental four- and eight-warp kernels. Disable their fused selector in both launchers. | Direct diagnostic calls do not establish safety for all masks, dtypes or concurrency patterns. |
 | Benchmark | Reject incomplete streams and inconsistent completion counts. Keep capped replies out of the pass count. | The static checks still grade form, not correctness. |
 
+## Windows and desktop coverage
+
+The [laptop results](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark) came from native Windows 11 inference on a ROG Zephyrus G16. The Windows-only checks skipped on macOS apply to this revision, not the earlier measurements. The desktop GPUs were Linux rentals. There was no local 5080 available after the rental, and limited credits went toward 5070 Ti replays.
+
 ## Review follow-up
 
 The subsequent patch releases loader-owned weight memory and rolls back registrations on failed placement. A bare tail-skip setting no longer inherits experimental routing floors. These changes and the added GPU fixtures still require a CUDA rebuild and retest. Discard a failed load plan and weight table rather than reusing them.
@@ -42,4 +46,4 @@ The 75-token Python request and 7,487-token calibration were matched by prompt h
 | balanced-default | 384 | 75 | 1/1 | 0 | No |
 | strict-default | 384 | 75 | 1/1 | 0 | No |
 
-The 5070 Ti was the original NoSpec host, but **not** the original 5080 Fast host. These small replays do not replace a full three-card benchmark, native Windows testing or a broader quality study. The PCIe link limitation was not changed.
+The 5070 Ti was the original NoSpec host, but **not** the original 5080 Fast host. These replays do not validate the final patch on Windows or the 5080, or establish general output quality. The PCIe link limitation was not changed.

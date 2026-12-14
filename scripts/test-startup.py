@@ -1,5 +1,7 @@
 """Offline launcher tests. Run with Python 3.12+ from a Buckwell checkout."""
 from pathlib import Path
+import csv
+import hashlib
 import io
 import json
 import os
@@ -48,6 +50,137 @@ def check_commands(test, text):
 
 
 class StartupTests(unittest.TestCase):
+    @unittest.skipUnless(POWERSHELL, "needs PowerShell")
+    def test_no_implicit_windows_engine(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory).resolve()
+            repo = base / "New release"
+            scripts = repo / "scripts"
+            scripts.mkdir(parents=True)
+            for name in ("start-qwen4.ps1", "windows-paths.ps1"):
+                shutil.copyfile(SCRIPTS / name, scripts / name)
+            old = base / "src"
+            for src in (old, base / "engine/basalt-v0.7.0-windows-x64", repo / "engine/basalt-v0.7.0-windows-x64"):
+                for item in ("bin/basalt.exe", ".venv/Scripts/python.exe"):
+                    path = src / item
+                    path.parent.mkdir(parents=True)
+                    path.touch()
+            def launch(*args):
+                return subprocess.run([POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                                       str(scripts / "start-qwen4.ps1"), "-GpuProfile", "16gb", *args],
+                                      cwd=repo, text=True, capture_output=True)
+            preview = launch("-DryRun")
+            self.assertEqual(preview.returncode, 0, preview.stderr)
+            self.assertIn(f"{repo / 'src/bin/basalt.exe'} serve ", preview.stdout)
+            self.assertNotIn("basalt-v0.7.0-windows-x64", preview.stdout)
+            missing = launch()
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn("Basalt executable not found", missing.stderr + missing.stdout)
+            explicit = launch("-DryRun", "-SrcDir", str(old))
+            self.assertEqual(explicit.returncode, 0, explicit.stderr)
+            self.assertIn(f"{old / 'bin/basalt.exe'} serve ", explicit.stdout)
+            self.assertIn(f" --python {old / '.venv/Scripts/python.exe'} ", explicit.stdout)
+
+    @unittest.skipUnless(os.name == "posix" and shutil.which("bash"), "needs Bash")
+    def test_linux_doctor_requires_both_compilers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tools = Path(directory)
+            for name, body in {"nvcc": "echo 'release 13.4'", "cmake": "echo 'cmake version 3.24.0'",
+                               "git": "exit 0", "nvidia-smi": "exit 0", "compiler": "grep -q '__GNUC__ < 13'"}.items():
+                tool = tools / name
+                tool.write_text("#!/bin/sh\n" + body + "\n", encoding="utf-8")
+                tool.chmod(0o755)
+            good = str(tools / "compiler")
+            for missing in (None, "CC", "CXX"):
+                env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"], CC=good, CXX=good)
+                if missing:
+                    env[missing] = str(tools / "absent")
+                run = subprocess.run(["bash", SCRIPTS / "build-buckwell.sh", "--doctor", "--skip-venv"],
+                                     env=env, capture_output=True, text=True)
+                self.assertEqual(run.returncode, int(bool(missing)), run.stderr)
+                if missing:
+                    self.assertIn(f"({missing}=", run.stderr)
+
+    def test_stale_patch_rejected_before_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            (repo / "patches").mkdir()
+            (repo / "patches/basalt-blackwell-c102.patch").write_bytes(b"stale")
+            scripts = repo / "scripts"
+            scripts.mkdir()
+            for name in ("windows-paths.ps1", "build-buckwell.ps1", "build-buckwell.sh"):
+                shutil.copyfile(SCRIPTS / name, scripts / name)
+            commands = []
+            if POWERSHELL:
+                commands.append([POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                                 str(scripts / "build-buckwell.ps1"), "-Doctor", "-SkipVenv"])
+            if os.name == "posix" and shutil.which("bash"):
+                commands.append(["bash", scripts / "build-buckwell.sh", "--doctor", "--skip-venv"])
+            if not commands:
+                self.skipTest("needs PowerShell or Bash")
+            for command in commands:
+                run = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn("Buckwell patch", run.stderr + run.stdout)
+                self.assertIn("SHA-256", run.stderr + run.stdout)
+
+    def test_model_integrity(self):
+        runtime = runpy.run_path(str(SCRIPTS / "check-runtime.py"))
+        verify = runtime["verify_model"]
+        with tempfile.TemporaryDirectory() as directory:
+            pack = Path(directory) / runtime["PACK_NAME"]
+            pack.write_bytes(struct.pack("<8sIIQ", b"BASALTMF", 2, 20, 65536).ljust(65536, b"\0"))
+            with self.assertRaisesRegex(SystemExit, "Unexpected model size"):
+                runtime["check_launch"](pack, 0)
+            with self.assertRaisesRegex(SystemExit, "Unexpected model size"):
+                verify(pack)
+            digest = hashlib.sha256(pack.read_bytes()).hexdigest()
+            with patch.dict(verify.__globals__, PACK_BYTES=65536, PACK_SHA256=digest), patch("sys.stdout", io.StringIO()):
+                verify(pack)
+                with pack.open("r+b") as f:
+                    f.seek(-1, 2)
+                    f.write(b"x")
+                with self.assertRaisesRegex(SystemExit, "SHA-256 mismatch"):
+                    verify(pack)
+
+    def test_release_pins_and_patch_provenance(self):
+        root = SCRIPTS.parent
+        patch_hash = hashlib.sha256((root / "patches/basalt-blackwell-c102.patch").read_bytes()).hexdigest()
+        read = lambda path: (root / path).read_text(encoding="utf-8")
+        self.assertIn(f"| Current source | `{patch_hash}`", read("STABILITY.md"))
+        for file in ("scripts/build-buckwell.sh", "scripts/build-buckwell.ps1"):
+            self.assertIn(patch_hash, read(file))
+        for doc in ("benchmarks/1M/METHOD.md", "benchmarks/context/README.md", "benchmarks/desktop/README.md"):
+            text = read(doc)
+            self.assertNotIn("same engine patch", text.lower())
+            self.assertIn("25b9443343e8ce13770ab9ca66e469211c5dfc69a6be8345b7bc7b4ebd5dfc0f", text)
+        rev = "fde27ca96fb02865c677d689a453ae23e826ddfb"
+        for file in ("START-HERE.md", "scripts/start-qwen4.ps1", "scripts/start-qwen4.sh",
+                     "scripts/build-buckwell.sh", "scripts/build-buckwell.ps1"):
+            commands = [line for line in read(file).splitlines() if "hf download " in line]
+            self.assertTrue(commands and all(f"--revision {rev} " in cmd for cmd in commands), file)
+        runtime = runpy.run_path(str(SCRIPTS / "check-runtime.py"))
+        self.assertIn(runtime["PACK_SHA256"], read("START-HERE.md"))
+        self.assertIn(f'{runtime["PACK_BYTES"]:,}', read("START-HERE.md"))
+
+    def test_published_paired_scores(self):
+        root = SCRIPTS.parent
+        with (root / "benchmarks/paired.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 900)
+        docs = [(root / file).read_text(encoding="utf-8").splitlines() for file in ("README.md", "benchmarks/README.md")]
+        for mode in ("Basalt", "Strict", "Fast"):
+            attempts = [r for r in rows if r["mode"] == mode]
+            self.assertEqual(len(attempts), 300)
+            passes = [r for r in attempts if r["pass"] == "1" and r["finish"] == "stop"]
+            greedy = sum(r["attempt"] == "1" for r in passes)
+            for index, doc in enumerate(docs):
+                matches = [line for line in doc if line.startswith("|") and mode in line and "/300" in line]
+                self.assertEqual(len(matches), 1, mode)
+                self.assertIn(f" {len(passes)}/300 |", matches[0])
+                if index:
+                    self.assertIn(f" {greedy}/100 |", matches[0])
+
     def test_pack_and_port_preflight(self):
         check = runpy.run_path(str(SCRIPTS / "check-runtime.py"))["check_launch"]
         with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
@@ -131,6 +264,9 @@ class StartupTests(unittest.TestCase):
             python = src / ".venv/bin/python"
             python.parent.mkdir(parents=True)
             python.symlink_to(sys.executable)
+            stale = src / "build/basalt"
+            stale.parent.mkdir()
+            stale.touch(mode=0o755)
             result = subprocess.run(["bash", SCRIPTS / "start-qwen4.sh", "--dry-run", "--src", src.name],
                                     cwd=src.parent, capture_output=True, text=True, check=True)
             self.assertIn(f"Command : {src}/bin/basalt serve ", result.stdout)

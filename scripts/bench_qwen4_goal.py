@@ -4,11 +4,7 @@ from pathlib import Path
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 ROOT = _REPO_ROOT
 BIN = ROOT / "src" / "bin" / ("basalt.exe" if os.name == "nt" else "basalt")
-VENV_PY = (
-    (ROOT / "src" / ".venv" / "Scripts" / "python.exe")
-    if (ROOT / "src" / ".venv" / "Scripts" / "python.exe").exists()
-    else (ROOT / "engine" / "basalt-v0.7.0-windows-x64" / ".venv" / "Scripts" / "python.exe")
-)
+VENV_PY = ROOT / "src" / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 PACK = ROOT / "models" / "Qwen4-35B-A3B-NVFP4.basalt"
 URL = "http://127.0.0.1:8080/v1/chat/completions"
 MODELS_URL = "http://127.0.0.1:8080/v1/models"
@@ -235,7 +231,10 @@ def start_server(extra_args, log_path):
     env.pop("PYTHONPATH", None)
     env["PYTHONUTF8"] = "1"
     cuda_bin = r"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\x64"
-    env["PATH"] = f"{VENV_PY.parent};{cuda_bin};{env.get('PATH','')}"
+    paths = [str(VENV_PY.parent)]
+    if os.name == "nt":
+        paths.append(cuda_bin)
+    env["PATH"] = os.pathsep.join([*paths, env.get("PATH", "")])
     cmd = [
         str(BIN), "serve",
         "--model", str(PACK),

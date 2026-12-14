@@ -90,7 +90,6 @@ esac
 
 [[ "$SRC_DIR" == /* ]] || SRC_DIR="$PWD/$SRC_DIR"
 BIN="$SRC_DIR/bin/basalt"
-if [[ ! -x "$BIN" && -x "$SRC_DIR/build/basalt" ]]; then BIN="$SRC_DIR/build/basalt"; fi
 PACK="${MODEL:-$ROOT/models/Qwen4-35B-A3B-NVFP4.basalt}"
 [[ "$PACK" == /* ]] || PACK="$PWD/$PACK"
 if [[ -x "$SRC_DIR/.venv/bin/python" ]]; then
@@ -101,7 +100,7 @@ fi
 
 if [[ "$DRY_RUN" -eq 0 ]]; then
   [[ -x "$BIN" ]] || { printf 'ERROR: basalt binary not found at %s. Run ./scripts/build-buckwell.sh --src %q first.\n' "$BIN" "$SRC_DIR" >&2; exit 1; }
-  [[ -f "$PACK" ]] || { echo "ERROR: model pack not found at $PACK. Download via: hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models" >&2; exit 1; }
+  [[ -f "$PACK" ]] || { echo "ERROR: model pack not found at $PACK. Download via: hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision fde27ca96fb02865c677d689a453ae23e826ddfb --local-dir models" >&2; exit 1; }
   command -v "$PY_EXE" >/dev/null || { echo "ERROR: Install Python 3.12+ and rebuild." >&2; exit 1; }
   "$PY_EXE" "$SCRIPT_DIR/check-runtime.py" --model "$PACK" --port "$PORT"
 fi

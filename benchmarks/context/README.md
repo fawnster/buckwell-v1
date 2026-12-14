@@ -118,7 +118,7 @@ In the first series each mode had one long chat and one short comparison request
 
 ### Reproduction details
 
-- Earlier Buckwell launcher, [same engine patch](../../patches/basalt-blackwell-c102.patch), upstream [Basalt 7611a96c](https://github.com/jesdga95/basalt/tree/7611a96c5cda45d202ad3ce5ff9154935c47d96b)
+- [Original Buckwell draft, not the current build](../../STABILITY.md#engine-patch-versions). Patch SHA-256 `25b9443343e8ce13770ab9ca66e469211c5dfc69a6be8345b7bc7b4ebd5dfc0f`, upstream [Basalt 7611a96c](https://github.com/jesdga95/basalt/tree/7611a96c5cda45d202ad3ce5ff9154935c47d96b)
 - [Qwen4-35B-A3B NVFP4](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb) SHA-256 `09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0`
 - Linux x86-64, Ubuntu 24.04, NVIDIA driver 620.73.04, CUDA 13.4.92, GCC 13.3, Python 3.12.3. The presets and compiler version matter for reproducibility.
 

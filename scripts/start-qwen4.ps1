@@ -98,53 +98,27 @@ if (-not [string]::IsNullOrWhiteSpace($Tier)) {
 Remove-Item Env:PYTHONHOME, Env:PYTHONPATH -ErrorAction SilentlyContinue
 $env:PYTHONUTF8 = '1'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$root = $repoRoot
-$srcEngine = if ($SrcDir) {
-    $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($SrcDir)
+# A source release must never select a sibling install or packaged engine.
+$srcEngine = if ([string]::IsNullOrWhiteSpace($SrcDir)) {
+    Join-Path $repoRoot 'src'
 } else {
-    Join-Path $root 'src'
+    $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($SrcDir)
 }
 $bin = Join-Path $srcEngine 'bin\basalt.exe'
-
-if (-not $SrcDir -and -not (Test-Path -LiteralPath $bin)) {
-    # Support the original sibling and packaged installations when present.
-    foreach ($candidate in @($PSScriptRoot, $root, (Split-Path -Parent $root))) {
-        foreach ($layout in @('src', 'engine\basalt-v0.7.0-windows-x64')) {
-            $engine = Join-Path $candidate $layout
-            if (Test-Path -LiteralPath (Join-Path $engine 'bin\basalt.exe') -PathType Leaf) {
-                $root = $candidate
-                $srcEngine = $engine
-                $bin = Join-Path $engine 'bin\basalt.exe'
-                break
-            }
-        }
-        if (Test-Path -LiteralPath $bin -PathType Leaf) { break }
-    }
-}
-
 $pack = Get-BuckwellModelPath $repoRoot $Model
-if (-not $Model -and $root -eq $PSScriptRoot -and -not (Test-Path -LiteralPath $pack -PathType Leaf)) {
-    $pack = Get-BuckwellModelPath $root ''
-}
-
-# Prefer fresh-build src\.venv first, then packaged engine\.venv, then PATH python
 $venvDir = Join-Path $srcEngine '.venv'
-$pyExe   = Join-Path $venvDir 'Scripts\python.exe'
-if (-not $SrcDir -and -not (Test-Path -LiteralPath $pyExe)) {
-    $venvDir = Join-Path $root 'engine\basalt-v0.7.0-windows-x64\.venv'
-    $pyExe   = Join-Path $venvDir 'Scripts\python.exe'
-}
+$pyExe = Join-Path $venvDir 'Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $pyExe)) {
     $systemPython = Get-BuckwellPython
     if ($systemPython) { $pyExe = $systemPython }
 }
 if (-not $DryRun) {
-    if (-not (Test-Path -LiteralPath $bin)) {
+    if (-not (Test-Path -LiteralPath $bin -PathType Leaf)) {
         $buildArgs = if ($SrcDir) { ' -SrcDir "' + $srcEngine + '"' } else { '' }
         throw "Basalt executable not found at: $bin (run .\buckwell.cmd build$buildArgs first)."
     }
     if (-not (Test-Path -LiteralPath $pack -PathType Leaf)) {
-        throw "Model pack not found at: $pack`nDownload via: hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models (or pass -Model <path>)."
+        throw "Model pack not found at: $pack`nDownload via: hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision fde27ca96fb02865c677d689a453ae23e826ddfb --local-dir models (or pass -Model <path>)."
     }
     if (-not (Test-Path -LiteralPath $pyExe -PathType Leaf)) {
         throw 'Install Python 3.12+ and run .\buckwell.cmd build.'

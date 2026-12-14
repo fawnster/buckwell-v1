@@ -50,7 +50,7 @@ def compare(area, rows):
     baseline = rate([r for r in rows if r["mode"] == "Basalt"])
     for mode in modes:
         run = [r for r in rows if r["mode"] == mode]
-        score = sum(int(r["pass"]) for r in run)
+        score = sum(int(r["pass"]) for r in run if r["finish"] == "stop")
         count = sum(int(r["output_tokens"]) for r in run)
         sec = sum(float(r["decode_ms"]) for r in run) / 1000
         decode = rate(run)
@@ -59,7 +59,7 @@ def compare(area, rows):
               f"  {rate(run, 'wall_ms'):6.1f} end-to-end  {count:6} tokens in {sec:.2f}s decode")
 
 
-print("RTX PRO 6000 Blackwell")
+print("RTX PRO 6000 Blackwell: passes require a normal stop; rates include all attempts")
 compare("All", rtx)
 compare("Greedy", [r for r in rtx if r["attempt"] == "1"])
 compare("Writing", [r for r in rtx if r["writing_sample"] == "1"])
@@ -77,7 +77,8 @@ for mode in modes:
     rows = [r for r in rtx if r["mode"] == mode]
     capped = sum(r["finish"] == "length" for r in rows)
     score = sum(int(r["pass"]) for r in rows if r["finish"] == "stop")
-    print(mode, "capped", capped, "passes requiring stop", score)
+    original = sum(int(r["pass"]) for r in rows)
+    print(mode, "capped", capped, "original grader", original, "passes requiring stop", score)
 
 windows = read("window.csv")
 check(len(windows) == 10, "Incomplete context comparison")

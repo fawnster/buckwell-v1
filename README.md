@@ -19,7 +19,7 @@ Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model l
 > [!WARNING]
 > **Tiers 3 and 4 are experimental.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three RTX 5080 short runs. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
 
-**v1.1.0 · Experimental source release.** This build includes [routing, memory and benchmark fixes](STABILITY.md). The latest CUDA changes still need GPU validation, including a Fast retest on the RTX 5080. The benchmarks below measure earlier builds. [Run the regression checks](tests/README.md).
+**v1.1.0 · Experimental source release.** This build includes [routing, memory and benchmark fixes](STABILITY.md). The latest CUDA changes still need GPU validation, including a Fast retest on the RTX 5080. The benchmarks below measure [earlier builds](STABILITY.md#engine-patch-versions). [Run the regression checks](tests/README.md).
 
 ## Launch commands
 
@@ -37,7 +37,7 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 
 ## Test coverage
 
-**Windows 11:** Buckwell was tested and rerun natively on Windows. The laptop benchmarks below used a 12 GB RTX 5070 Ti Laptop GPU.
+**Windows 11:** Earlier builds were tested and rerun natively on a 12 GB RTX 5070 Ti Laptop GPU. The latest launcher changes passed PowerShell tests on macOS, not a new Windows hardware run.
 
 **Linux:** The desktop RTX 5070 Ti, 5080 and 5090 were rented cloud GPUs. With limited cloud credits, I prioritized follow-up runs on the 5070 Ti. I don’t own a 5080, so I couldn’t retest the revised Fast preset on that card before the rental ended. [What passed and what failed on the 5080](benchmarks/desktop/README.md#failures-and-exclusions)
 
@@ -87,7 +87,7 @@ NoSpec ran only Python and prose. Each run’s overall rate is total output toke
 
 ### Black hole demo · SVG + JavaScript
 
-The **732.1 tok/s** figure came from a longer demo with looser drafting settings, not the short SVG task above. The original log wasn’t saved. These three runs have logs:
+The fastest logged run on this longer demo was **707.5 tok/s**. The earlier 732.1 tok/s claim is unverified: the original log was not saved. A rerun with the original settings reached 691.7 tok/s.
 
 | Laptop run | Output tokens | Decode tok/s |
 |:---|---:|---:|
@@ -199,13 +199,13 @@ The [five-task diagnostic](benchmarks/cuda134.csv) shows the first run per tier.
 
 ### 100 prompts against stock Basalt
 
-This [separate comparison](benchmarks/README.md#rtx-pro-6000-blackwell-server-edition--100-prompts) ran the same 100 prompts three times per configuration across arithmetic, logic, Python and instruction following. Rates pool generated tokens and decode time across all 300 attempts per configuration.
+This [separate comparison](benchmarks/README.md#rtx-pro-6000-blackwell-server-edition--100-prompts) ran the same 100 prompts three times per configuration across arithmetic, logic, Python and instruction following. Rates pool generated tokens and decode time across all 300 attempts per configuration. A pass requires both a successful check and a normal stop. Replies cut off at the token limit count as failures.
 
-| Configuration | Decode tok/s | vs. stock | Checks passed |
+| Configuration | Decode tok/s | vs. stock | Uncapped passes |
 |:--|--:|--:|--:|
-| Stock Basalt | 485.3 | — | 270/300 |
-| Strict | 543.4 | +12.0% | 268/300 |
-| Fast | 628.4 | +29.5% | 267/300 |
+| Stock Basalt | 485.3 | — | 267/300 |
+| Strict | 543.4 | +12.0% | 264/300 |
+| Fast | 628.4 | +29.5% | 263/300 |
 
 <details>
 <summary><strong>100-prompt speed by workload</strong></summary>
@@ -242,4 +242,4 @@ With the model loaded, run `.\buckwell.cmd bench` or `python3 scripts/bench-live
 
 ## Credits
 
-Built on [Basalt](https://github.com/jesdga95/basalt) by Jesús Gulfo. Uses the [Qwen4-35B-A3B NVFP4 pack](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/main). The patch and launchers are distributed under the [MIT license](LICENSE). Model weights are separate.
+Built on [Basalt](https://github.com/jesdga95/basalt) by Jesús Gulfo. Uses the [Qwen4-35B-A3B NVFP4 pack](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb). The patch and launchers are distributed under the [MIT license](LICENSE). Model weights are separate.

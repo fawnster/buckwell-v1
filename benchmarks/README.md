@@ -2,7 +2,7 @@
 
 These tests measure single-request generation with the same Qwen4-35B-A3B NVFP4 pack. The two machines ran different workloads. Compare modes within a table. See the separate [desktop RTX 5070 Ti, 5080 and 5090 report](desktop/README.md).
 
-The Linux measurements below used an earlier Buckwell launcher with the original v1.1.0 draft engine patch on 13 December 2026. The v1.1.0 launcher changes still need a hardware retest on the 6000. Only the laptop rows describe Windows. Compare speeds and quality together.
+The Linux measurements below used an earlier Buckwell launcher with the original v1.1.0 draft engine patch on 13 December 2026. The [current patch](../STABILITY.md#engine-patch-versions) and launcher still need a hardware retest on the 6000. Only the laptop rows describe Windows. Compare speeds and quality together.
 
 - [Five-mode context checks and measured window slowdown](context/README.md)
 - [One million uncached tokens, Fast vs. stock](1M/README.md)
@@ -41,18 +41,20 @@ The [Balanced log](../logs/2026-12-12/tiers_v2/clean_k5_mixed.server.log) contai
 
 One 96 GB GPU ran the earlier Buckwell build and unpatched Basalt 7611a96c on Linux with CUDA 13.4.92 and driver 620.73.04. Stock used the common launch options without the Buckwell patch, experimental flags or tail skipping. Thinking was off. The first attempt used greedy decoding. Two repeats used temperature 0.4 with the same request seeds by question across all three configurations. Each run started a fresh server with warm-up excluded.
 
-| Configuration | First pass | All attempts | Output tok/s | vs stock |
-|---|---:|---:|---:|---:|
-| Basalt | 87/100 | 270/300 | 485.3 | — |
-| Buckwell Strict | 91/100 | 268/300 | 543.4 | +12.0% |
-| Buckwell Fast | 90/100 | 267/300 | 628.4 | +29.5% |
+A pass requires the recorded check to pass and the response to stop normally. A capped reply counts as a failed attempt but still contributes to throughput.
 
-| Correct attempts | Basalt | Strict | Fast |
+| Configuration | First attempt | All attempts | Output tok/s | vs stock |
+|---|---:|---:|---:|---:|
+| Basalt | 86/100 | 267/300 | 485.3 | — |
+| Buckwell Strict | 90/100 | 264/300 | 543.4 | +12.0% |
+| Buckwell Fast | 88/100 | 263/300 | 628.4 | +29.5% |
+
+| Uncapped passes | Basalt | Strict | Fast |
 |---|---:|---:|---:|
 | GSM8K arithmetic | 51/60 | 54/60 | 54/60 |
 | BIG-Bench Hard logic | 55/60 | 55/60 | 56/60 |
 | HumanEval Python | 85/90 | 86/90 | 83/90 |
-| IFEval instruction checks | 79/90 | 73/90 | 74/90 |
+| IFEval instruction checks | 76/90 | 69/90 | 70/90 |
 
 Decode rates divide total generated tokens by total engine decode seconds. Including request time gives **438.7** tok/s on stock, **487.7** on Strict and **544.8** on Fast. The same questions ran in the same shuffled order within each round, with the order of configurations rotated across rounds.
 
@@ -63,7 +65,7 @@ Decode rates divide total generated tokens by total engine decode seconds. Inclu
 | HumanEval Python | 1,019.0 | 1,135.1 | 1,271.3 |
 | IFEval instruction checks | 365.8 | 418.8 | 477.6 |
 
-The sample contains 100 distinct questions. Repeated attempts on each question are correlated. The primary checks used published keys, the original coding tests and strict IFEval checks. Four Fast, six Strict and three stock replies reached the output cap. Some passed the original checks despite being incomplete. Counting all capped replies as failures gives 263, 264 and 267 passes respectively. The results do not establish equivalent reasoning quality.
+The sample contains 100 distinct questions. Repeated attempts on each question are correlated. The primary checks used published keys, the original coding tests and strict IFEval checks. The original grader credited 270/300 for Basalt, 268/300 for Strict and 267/300 for Fast. Of the 3, 6 and 4 capped replies respectively, it credited 3, 4 and 4. All were instruction-following tasks. The tables above exclude those passes. The raw `pass` and `finish` columns are unchanged. The results do not establish equivalent reasoning quality.
 
 ### Math errors
 

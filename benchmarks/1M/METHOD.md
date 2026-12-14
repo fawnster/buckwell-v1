@@ -5,7 +5,7 @@ One RTX PRO 6000 Blackwell Server Edition, 96 GB. One request at a time. Linux x
 | Component | Revision |
 |---|---|
 | Basalt | [7611a96c](https://github.com/jesdga95/basalt/tree/7611a96c5cda45d202ad3ce5ff9154935c47d96b) |
-| Buckwell | Earlier launcher, [same engine patch](../../patches/basalt-blackwell-c102.patch), SHA-256 `25b9443343e8ce13770ab9ca66e469211c5dfc69a6be8345b7bc7b4ebd5dfc0f` |
+| Buckwell | [Original draft, not the current build](../../STABILITY.md#engine-patch-versions). Patch SHA-256 `25b9443343e8ce13770ab9ca66e469211c5dfc69a6be8345b7bc7b4ebd5dfc0f` |
 | Qwen4-35B-A3B NVFP4 | [fde27ca9](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb) |
 | Model SHA-256 | `09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0` |
 

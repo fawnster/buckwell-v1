@@ -60,10 +60,36 @@ report() {
 }
 cuda_ok() { nvcc --version | grep -Eq 'release (1[3-9]|[2-9][0-9])[.]'; }
 cmake_ok() { cmake --version | awk 'NR==1 {split($3,v,"."); exit !(v[1]>3 || (v[1]==3 && v[2]>=24))}'; }
+# Probe the compilers selected for a fresh CMake tree, not a version banner.
+export CC="${CC:-gcc}" CXX="${CXX:-g++}"
+gnu_compiler_ok() {
+  local compiler="$1" lang="$2"
+  "$compiler" -x "$lang" -fsyntax-only - <<'PROBE'
+#if !defined(__GNUC__) || defined(__clang__) || __GNUC__ < 13
+#error GCC 13 or newer required
+#endif
+#ifdef __cplusplus
+#include <vector>
+#else
+#include <stddef.h>
+#endif
+PROBE
+}
 report 'Git' git --version
+report "GCC 13+ (CC=$CC)" gnu_compiler_ok "$CC" c
+report "G++ 13+ (CXX=$CXX)" gnu_compiler_ok "$CXX" c++
 report 'CUDA Toolkit 13+ (nvcc in PATH)' cuda_ok
 report 'CMake 3.24+' cmake_ok
-report 'Buckwell patch' test -f "$PATCH"
+patch_ok() {
+  local digest
+  if command -v sha256sum >/dev/null 2>&1; then
+    digest="$(sha256sum < "$PATCH")" || return 1
+  else
+    digest="$(shasum -a 256 < "$PATCH")" || return 1
+  fi
+  [[ "${digest%% *}" == '95ee3932faf48c230ba6ce1d61e7aef08d1120dbcd7756cca90f2982c844b620' ]]
+}
+report 'Buckwell patch (check SHA-256, sha256sum or shasum; re-extract if mismatched)' patch_ok
 if (( ! SKIP_VENV )); then
   if [[ -z "$PY_SYS" ]] || ! "$PY_SYS" "$SCRIPT_DIR/check-runtime.py" "${PY_CHECK[@]}"; then
     echo "[MISSING] A working Python 3.12+ environment is required." >&2
@@ -129,9 +155,9 @@ fi
 
 if [[ ! -f "$ROOT/models/Qwen4-35B-A3B-NVFP4.basalt" ]]; then
   echo ""
-  echo "Next step 1 — Download the the original Qwen4-35B-A3B pack NVFP4 model (34.4 GB):"
-  echo "  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models"
-  echo "  (or browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)"
+  echo "Next step 1 — Download the original Qwen4-35B-A3B NVFP4 pack (34.4 GB):"
+  echo "  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision fde27ca96fb02865c677d689a453ae23e826ddfb --local-dir models"
+  echo "  (or browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb)"
 fi
 echo ""
 echo "Next step — Launch Buckwell (auto-detects your Blackwell GPU & RAM):"

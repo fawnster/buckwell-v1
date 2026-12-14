@@ -36,7 +36,6 @@ exit /b %ERRORLEVEL%
 
 :bench
 set "PYTHON=python"
-if exist "%ROOT%..\engine\basalt-v0.7.0-windows-x64\.venv\Scripts\python.exe" set "PYTHON=%ROOT%..\engine\basalt-v0.7.0-windows-x64\.venv\Scripts\python.exe"
 if exist "%ROOT%src\.venv\Scripts\python.exe" set "PYTHON=%ROOT%src\.venv\Scripts\python.exe"
 "%PYTHON%" "%ROOT%scripts\bench-live.py" %ARGS%
 exit /b %ERRORLEVEL%

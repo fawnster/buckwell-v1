@@ -12,7 +12,7 @@ Open a terminal in the folder containing `buckwell.cmd`. If you downloaded a ZIP
 | Requirement | Windows | Linux x86-64 |
 |---|---|---|
 | GPU | RTX 50-series with an NVIDIA driver supporting CUDA 13 | Same |
-| Build tools | Visual Studio 2022 C++ Build Tools, CUDA Toolkit 13+, CMake 3.24+, Git | Bash 5+, GCC 13+, CUDA Toolkit 13+, CMake 3.24+, Git |
+| Build tools | Visual Studio 2022 C++ Build Tools, CUDA Toolkit 13+, CMake 3.24+, Git | Bash 5+, GCC and G++ 13+, CUDA Toolkit 13+, CMake 3.24+, Git |
 | Python | Python 3.12 or newer on PATH or available through `py -3` | Python 3.12 or newer with venv support |
 | Storage | About 34.4 GB for the NVFP4 file plus space for source, toolchain and build | Same |
 
@@ -27,6 +27,10 @@ The reference machine had 12 GB of VRAM and 32 GB of system RAM. On smaller card
 | Preview settings | `.\buckwell.cmd start -DryRun` | `./scripts/start-qwen4.sh --dry-run` |
 | Start | `.\buckwell.cmd start` | `./scripts/start-qwen4.sh` |
 
+Linux checks both compilers. To select versioned tools, set `export CC=gcc-13 CXX=g++-13` before doctor and build, using a fresh build directory. Windows uses only this folder’s `src\bin\basalt.exe` unless you specify `-SrcDir`.
+
+Both default builds verify the [release patch SHA-256](STABILITY.md#engine-patch-versions) before compiling. Linux needs `sha256sum` or `shasum`. If the hash differs, extract the release into a clean folder instead of copying files over an earlier version.
+
 A missing binary or model is expected on the first check. Resolve any missing build tools before building. The build fetches the pinned Basalt source and creates a Python environment in `src/.venv`. Keep the terminal open while CUDA compiles.
 
 **Multiple GPUs** — Choose the card with `-Gpu 1` on Windows or `--gpu 1` on Linux to select the second visible device. If `CUDA_VISIBLE_DEVICES=2,3`, index 1 selects physical GPU 3. On Windows, pass the same index to `doctor` and `start`. The Windows doctor returns a failure code for an unverified or incompatible GPU. The build can still run without a local GPU.
@@ -39,13 +43,13 @@ A missing binary or model is expected on the first check. Resolve any missing bu
 
 **Already have the file?** Reuse it in place. Pass `-Model "D:\Models\Qwen4-35B-A3B-NVFP4.basalt"` on Windows or `--model "/data/models/Qwen4-35B-A3B-NVFP4.basalt"` on Linux after the start command. Relative paths are resolved from the directory you run the command in. On Windows, doctor and start both accept `-Model`. If you omit it, they check `models` in the Buckwell folder first, then `models` one level up.
 
-**First download?** Save [Qwen4-35B-A3B-NVFP4.basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/main) in the `models` directory next to `scripts`. With the Hugging Face CLI installed, run this in the Buckwell folder.
+**First download?** Save [Qwen4-35B-A3B-NVFP4.basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb) in the `models` directory next to `scripts`. With the Hugging Face CLI installed, run this in the Buckwell folder.
 
 ```sh
-hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision fde27ca96fb02865c677d689a453ae23e826ddfb --local-dir models
 ```
 
-For reproducible benchmarks, record the model revision and SHA-256. An upstream file can change while keeping its name.
+**Verify the download before first use.** Run `python scripts/check-runtime.py --verify-model models/Qwen4-35B-A3B-NVFP4.basalt` (use `python3` on Linux or `py -3` on Windows). This reads all 34,384,266,513 bytes and checks SHA-256 `09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0`. If verification fails, do not launch. Check the revision and download the file again. Normal startup checks the header and size, not the full hash.
 
 ## 3. Confirm the first launch
 

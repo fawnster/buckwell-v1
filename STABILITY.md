@@ -12,9 +12,19 @@ This release changes the engine, launchers and benchmark checks. The archived be
 | Attention | Cover all 128 channels in the experimental four- and eight-warp kernels. Disable their fused selector in both launchers. | Direct diagnostic calls do not establish safety for all masks, dtypes or concurrency patterns. |
 | Benchmark | Reject incomplete streams and inconsistent completion counts. Keep capped replies out of the pass count. | The static checks still grade form, not correctness. |
 
+## Engine patch versions
+
+All three builds start from Basalt `7611a96c5cda45d202ad3ce5ff9154935c47d96b`. The [patch in this release](patches/basalt-blackwell-c102.patch) is newer than either measured build. Rebuild in a fresh folder. Do not use the earlier numbers as measurements of this ZIP.
+
+| Build | Patch SHA-256 | Evidence |
+|:--|:--|:--|
+| Current source | `95ee3932faf48c230ba6ce1d61e7aef08d1120dbcd7756cca90f2982c844b620` | Host tests only for the final routing and loader changes |
+| Original draft | `25b9443343e8ce13770ab9ca66e469211c5dfc69a6be8345b7bc7b4ebd5dfc0f` | Desktop and RTX PRO 6000 benchmarks |
+| Intermediate stability build | `8a6d53d95ce85acb287c7dfa349038baf0fb2572da5731cdbc8466c89d99c4df` | Seven RTX 5070 Ti replays and CUDA checks below |
+
 ## Windows and desktop coverage
 
-Buckwell was tested and rerun natively on Windows. The [laptop benchmarks](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark) ran under Windows 11. The desktop GPUs were Linux rentals. With limited cloud credits, follow-up replays focused on the RTX 5070 Ti.
+Earlier builds were tested and rerun natively on Windows. The latest launcher path checks ran under PowerShell on macOS. The [laptop benchmarks](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark) ran under Windows 11. The desktop GPUs were Linux rentals. With limited cloud credits, follow-up replays focused on the RTX 5070 Ti.
 
 ## Review follow-up
 

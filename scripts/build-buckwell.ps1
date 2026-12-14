@@ -31,17 +31,18 @@ $srcArg = ''
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($SrcDir)) {
     $SrcDir = Join-Path $repoRoot 'src'
-    if (-not (Test-Path -LiteralPath (Join-Path $SrcDir 'CMakeLists.txt'))) {
-        $parentSrc = Join-Path (Split-Path -Parent $repoRoot) 'src'
-        if ($Doctor -and (Test-Path -LiteralPath (Join-Path $parentSrc 'bin\basalt.exe'))) {
-            $SrcDir = $parentSrc
-        }
-    }
 } else {
     $SrcDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($SrcDir)
     $srcArg = ' -SrcDir "' + $SrcDir + '"'
 }
 $patchFile = Join-Path $repoRoot 'patches\basalt-blackwell-c102.patch'
+if (-not $SkipPatch) {
+    if (-not (Test-Path -LiteralPath $patchFile -PathType Leaf)) { throw "Patch file not found: $patchFile" }
+    $patchHash = (Get-FileHash -LiteralPath $patchFile -Algorithm SHA256).Hash
+    if ($patchHash -ne '95ee3932faf48c230ba6ce1d61e7aef08d1120dbcd7756cca90f2982c844b620') {
+        throw "Buckwell patch SHA-256 mismatch. Extract this release into a fresh folder and rebuild."
+    }
+}
 if ($Jobs -le 0) {
     $Jobs = [Math]::Max(2, [Environment]::ProcessorCount - 2)
 }
@@ -149,7 +150,7 @@ $packPath = Get-BuckwellModelPath $repoRoot $Model
 $foundPack = Test-Path -LiteralPath $packPath -PathType Leaf
 $launchArgs = $srcArg
 if ($Model) { $launchArgs += ' -Model "' + $packPath + '"' }
-$foundBin  = if (Test-Path -LiteralPath (Join-Path $SrcDir 'bin\basalt.exe')) { Join-Path $SrcDir 'bin\basalt.exe' } else { $null }
+$foundBin  = if (Test-Path -LiteralPath (Join-Path $SrcDir 'bin\basalt.exe') -PathType Leaf) { Join-Path $SrcDir 'bin\basalt.exe' } else { $null }
 
 if ($Doctor) {
     Write-Host "================================================================================" -ForegroundColor DarkCyan
@@ -171,9 +172,9 @@ if ($Doctor) {
     Write-Host ("  Model pack   : {0}  [{1}]" -f $packPath, $(if ($foundPack) { 'OK' } else { 'MISSING' })) -ForegroundColor $(if ($foundPack) { 'Green' } else { 'Yellow' })
     if (-not $foundPack) {
         Write-Host ""
-        Write-Host "  Download the the original Qwen4-35B-A3B pack NVFP4 pack (34.4 GB):" -ForegroundColor Cyan
-        Write-Host "    hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models" -ForegroundColor White
-        Write-Host "    (or browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)" -ForegroundColor DarkGray
+        Write-Host "  Download the original Qwen4-35B-A3B NVFP4 pack (34.4 GB):" -ForegroundColor Cyan
+        Write-Host "    hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision fde27ca96fb02865c677d689a453ae23e826ddfb --local-dir models" -ForegroundColor White
+        Write-Host "    (or browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb)" -ForegroundColor DarkGray
     }
     Write-Host "================================================================================" -ForegroundColor DarkCyan
     if (-not ($gpuOk -and $gitCmd -and $vcvars -and $cudaDir -and $cmakeOk -and ($SkipVenv -or $pythonOk) -and ($SkipPatch -or (Test-Path -LiteralPath $patchFile)))) { exit 1 }
@@ -182,9 +183,6 @@ if ($Doctor) {
 
 if (-not $cmakeOk) { throw "Install CMake 3.24+ or Visual Studio CMake tools." }
 if (-not $SkipVenv -and -not $pythonOk) { throw "Install Python 3.12+ and check the interpreter in $SrcDir\.venv." }
-if (-not $SkipPatch -and -not (Test-Path -LiteralPath $patchFile)) {
-    throw "Patch file not found: $patchFile"
-}
 if (-not $cudaDir) {
     throw "CUDA 13.0+ toolkit (nvcc.exe) not found. Install CUDA Toolkit 13.x and set CUDA_PATH."
 }
@@ -288,9 +286,9 @@ if (-not $SkipVenv -and (Test-Path -LiteralPath $reqFile)) {
 
 if (-not $foundPack) {
     Write-Host ""
-    Write-Host "Next step 1 — Download the the original Qwen4-35B-A3B pack NVFP4 model (34.4 GB):" -ForegroundColor Yellow
-    Write-Host "  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir models" -ForegroundColor White
-    Write-Host "  (or download via browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)" -ForegroundColor DarkGray
+    Write-Host "Next step 1 — Download the original Qwen4-35B-A3B NVFP4 pack (34.4 GB):" -ForegroundColor Yellow
+    Write-Host "  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision fde27ca96fb02865c677d689a453ae23e826ddfb --local-dir models" -ForegroundColor White
+    Write-Host "  (or download via browser: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/tree/fde27ca96fb02865c677d689a453ae23e826ddfb)" -ForegroundColor DarkGray
 }
 Write-Host ""
 Write-Host "Next step — Launch Buckwell (auto-detects your Blackwell GPU & RAM):" -ForegroundColor Cyan

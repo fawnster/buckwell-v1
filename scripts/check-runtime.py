@@ -1,10 +1,30 @@
 """Check the interpreter selected by the launcher before starting Basalt."""
+import hashlib
 import importlib
 import os
 import socket
 import struct
 import subprocess
 import sys
+
+
+PACK_NAME = "Qwen4-35B-A3B-NVFP4.basalt"
+PACK_BYTES = 34384266513
+PACK_SHA256 = "09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0"
+
+
+def verify_model(model):
+    """Read the whole pack once on request, not on every server start."""
+    try:
+        with open(model, "rb") as stream:
+            if os.fstat(stream.fileno()).st_size != PACK_BYTES:
+                sys.exit(f"Unexpected model size: expected {PACK_BYTES} bytes for {PACK_NAME}.")
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    except OSError as exc:
+        sys.exit(f"Cannot read model {model} ({exc}).")
+    if digest != PACK_SHA256:
+        sys.exit(f"Model SHA-256 mismatch: got {digest}, expected {PACK_SHA256}.")
+    print(f"Verified {model}: SHA-256 {digest}")
 
 
 def check_launch(model, port):
@@ -18,8 +38,12 @@ def check_launch(model, port):
     if len(header) < 24 or not header.startswith(b"BASALTMF"):
         sys.exit(f"Invalid model header in {model}. Download the .basalt file, not an HTML page or Git LFS pointer.")
     _, version, _, expected = struct.unpack("<8sIIQ", header)
-    if version == 2 and size < max(65536, expected):
+    if version != 2:
+        sys.exit(f"Unsupported model version {version}: this engine reads version 2.")
+    if size < max(65536, expected):
         sys.exit(f"Incomplete model {model} ({size} of {expected} bytes). Resume or repeat the download.")
+    if os.path.basename(model) == PACK_NAME and (size != PACK_BYTES or expected != PACK_BYTES):
+        sys.exit(f"Unexpected model size for {PACK_NAME}. Expected {PACK_BYTES} bytes. Check the pinned revision.")
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             if os.name != "nt":
@@ -34,6 +58,11 @@ def main():
         sys.exit("Basalt needs Python 3.12 or newer. Found {} at {}. "
                  "Select a supported Python and recreate the virtual environment."
                  .format(sys.version.split()[0], sys.executable))
+    if sys.argv[1:2] == ["--verify-model"]:
+        if len(sys.argv) != 3:
+            sys.exit("Usage: check-runtime.py --verify-model PATH")
+        verify_model(sys.argv[2])
+        return
     if "--version-only" in sys.argv:
         if "--existing-venv" in sys.argv:
             # Reusing an environment needs working pip, even when ensurepip is unavailable.

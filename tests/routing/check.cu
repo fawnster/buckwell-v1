@@ -12,7 +12,8 @@ int main(int argc,char** argv){
     using namespace basalt::kernels;
     std::string tier=argc==2?argv[1]:"";
     const bool fast=tier=="fast", bal=tier=="balanced", full=tier=="full8";
-    if(!(fast||bal||full)){std::fprintf(stderr,"usage: ./check full8|balanced|fast\n");return 2;}
+    const bool raw=tier=="raw";
+    if(!(fast||bal||full||raw)){std::fprintf(stderr,"usage: ./check full8|balanced|fast|raw\n");return 2;}
     // Relevant start-qwen4.sh --exp values; production dec_moe_host.cuh handles layers/thresholds/launch.
     auto &f=basalt::core::diagnostics().exp;
     f["router_dm_sk"]=2; f["route_edge_layers"]=5;
@@ -21,8 +22,9 @@ int main(int argc,char** argv){
     f["route_win_mass_milli"]=fast?250:0; f["route_topp_milli"]=fast?860:bal?900:0;
     f["route_miss_max_w_milli"]=fast?180:bal?120:0; f["q4_vram_bonus_milli"]=fast?160:0;
     f["q4_vram_tail_bonus_milli"]=fast?300:0; // remaining edge flags default zero
+    if(raw) { f.clear(); f["router_dm_sk"]=2; }
     cudaDeviceProp prop{}; TRY_GPU(cudaGetDeviceProperties(&prop,0));
-    std::printf("GPU=%s tier=%s tail_skip=%d min=%.0f hard=%.0f edge=%.0f\n",prop.name,tier.c_str(),full?0:bal?5:3,f["route_min_keep"],f["route_hard_min"],f["route_edge_keep"]);
+    std::printf("GPU=%s tier=%s tail_skip=%d min=%.0f hard=%.0f edge=%.0f\n",prop.name,tier.c_str(),full?0:bal?5:3,raw?3.:f["route_min_keep"],raw?3.:f["route_hard_min"],raw?3.:f["route_edge_keep"]);
     constexpr int E=256, W=2048;
     std::vector<uint8_t> weights(E*W); std::vector<uint16_t> acts(2*W);
     float scales[E], logits[2*E]; acts[0]=acts[W+1]=0x3f80; // bf16 +1; two independent one-hot vectors
@@ -69,17 +71,18 @@ int main(int argc,char** argv){
                 if(id>=0){++n;mass+=wt[i];gpu+=id<c.hits;}
                 if(id < -1 || id>=E || (id>=0 && id!=i%8+t) || (id<0?wt[i]!=0.f:!(wt[i]>0&&std::isfinite(wt[i]))) || plan.kind[i]!=(id<0?-2:id<c.hits?0:-1)) ++bad;
             }
-            const int floor_n=(int)f[(c.layer>=5 && c.layer<35)?"route_hard_min":"route_edge_hard_min"];
-            const int min_n=(int)f[(c.layer>=5 && c.layer<35)?"route_min_keep":"route_edge_keep"];
+            const int floor_n=raw?3:(int)f[(c.layer>=5 && c.layer<35)?"route_hard_min":"route_edge_hard_min"];
+            const int min_n=raw?3:(int)f[(c.layer>=5 && c.layer<35)?"route_min_keep":"route_edge_keep"];
             std::printf(" kept=%d/8 min=%d hard=%d mass=%.4f%s%s",n,min_n,floor_n,mass,n<min_n?" BELOW_MIN_KEEP":"",n<floor_n?" BELOW_HARD_MIN":"");
             if(n<floor_n)++floors;
             if(n<min_n)++mins;
             if((c.no_tail||c.hits==8) && n<min_n)++bad;
             if((full||c.no_tail||c.hits==8) && (n!=8 || std::fabs(mass-1.f)>0.0001f))++bad;
             if(!full && !c.no_tail && c.hits==1 && c.rows==1 && n==8) ++bad;
-            if(!full && c.layer>=5 && c.layer<35 && mass+0.0001f<(bal?0.90f:0.86f)) ++bad;
+            if(raw && !c.no_tail && c.rows==1 && c.hits==0 && n!=3) ++bad;
+            if(!raw && !full && c.layer>=5 && c.layer<35 && mass+0.0001f<(bal?0.90f:0.86f)) ++bad;
             // Row zero's last expert is protected by a higher rank in row one.
-            if(c.rows==2 && t==0 && ids[7]!=7) ++bad;
+            if(!raw && c.rows==2 && t==0 && ids[7]!=7) ++bad;
             total+=n;
         }
         const int dropped=c.rows*8-total; const bool gap=a.tail_skip && counts[2]!=(unsigned long long)dropped;

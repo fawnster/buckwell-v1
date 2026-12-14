@@ -127,7 +127,7 @@ def run_5prompt(tag, bin_path, cwd_path, extra_args):
         rows = []
         for name, prompt, mt in B.PROMPTS:
             r = B.run_stream(prompt, max_tokens=mt, logprobs=False, temp=0.0)
-            sc = r.get("finish") == "stop" and B.check_task(name, r["text"])  # static-v1, not the archived executable grader
+            sc = r.get("finish") == "stop" and r["tg"] < mt and B.check_task(name, r["text"])  # static-v1, not the archived executable grader
             ex_eq = (ref_texts.get(name) == r["text"]) if name in ref_texts else None
             rows.append({
                 "name": name, "tg": r["tg"], "gen": r["gen"], "client_tps": r["tps"],

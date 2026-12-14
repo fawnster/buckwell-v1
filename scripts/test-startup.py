@@ -221,11 +221,11 @@ class StartupTests(unittest.TestCase):
         for payload, message in (({}, "model list"), ({"data": []}, "No models"),
                                  ({"data": [{"id": "other"}]}, "--model")):
             with self.subTest(payload=payload), \
-                    patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(payload).encode())), \
+                    patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(json.dumps(payload).encode())), \
                     self.assertRaisesRegex(ValueError, message):
                 require_model(url, "wanted")
         response = io.BytesIO(b'{"data":[{"id":"other"},{"id":"wanted"}]}')
-        with patch("urllib.request.urlopen", return_value=response):
+        with patch("urllib.request.OpenerDirector.open", return_value=response):
             require_model(url, "wanted")
 
     def test_generated_python_is_data(self):
@@ -311,19 +311,19 @@ class StartupTests(unittest.TestCase):
                 "usage": {"completion_tokens": 10}}
         for ms in (None, -1, 0, float("nan"), 200):
             data["timings"] = {"predicted_ms": ms}
-            with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(data).encode())):
+            with patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(json.dumps(data).encode())):
                 row = request("http://localhost", "test", "test", 10)
                 self.assertEqual(row["tps"], 50.0 if ms == 200 else None)
         data["timings"]["predicted_n"] = 11
-        with patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(data).encode())), self.assertRaises(ValueError):
+        with patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(json.dumps(data).encode())), self.assertRaises(ValueError):
             request("http://localhost", "test", "test", 10)
 
     def test_stream_must_finish(self):
         request = runpy.run_path(str(SCRIPTS / "bench_qwen4_goal.py"))["run_stream"]
         data = b'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"length"}],"usage":{"completion_tokens":1}}\n'
-        with patch("urllib.request.urlopen", return_value=io.BytesIO(data)), self.assertRaises(ValueError):
+        with patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(data)), self.assertRaises(ValueError):
             request("test")
-        with patch("urllib.request.urlopen", return_value=io.BytesIO(data + b'data: [DONE]\n')):
+        with patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(data + b'data: [DONE]\n')):
             self.assertEqual(request("test")["finish"], "length")
 
     def test_capped_tasks_cannot_pass(self):
@@ -335,6 +335,73 @@ class StartupTests(unittest.TestCase):
             main()
         self.assertIn("0/5 static checks", out.getvalue())
         self.assertIn("unavailable", out.getvalue())
+
+    def test_benchmark_destinations(self):
+        mod = runpy.run_path(str(SCRIPTS / "bench-live.py"))
+        resolve = mod["benchmark_url"]
+        self.assertEqual(resolve("http://localhost:8080/"), "http://127.0.0.1:8080")
+        self.assertEqual(resolve("http://[::1]:8080"), "http://[::1]:8080")
+        with self.assertRaisesRegex(ValueError, "allow-remote"):
+            resolve("https://example.invalid")
+        self.assertEqual(resolve("https://example.invalid", True), "https://example.invalid")
+        for url in ("http://x@localhost", "https://example.invalid/private", "http://localhost?x=1",
+                    "file:///test", "http://localhost:99999", "http://localhost#test"):
+            with self.assertRaises(ValueError) as error:
+                resolve(url, True)
+            self.assertNotIn(url, str(error.exception))
+        handler = next(h for h in mod["BENCH_HTTP"].handlers if hasattr(h, "redirect_request"))
+        with self.assertRaisesRegex(ValueError, "redirects"):
+            handler.redirect_request(None, None, 302, "", {}, "https://example.invalid")
+
+    def test_server_log_shapes(self):
+        mod = runpy.run_path(str(SCRIPTS / "bench_qwen4_goal.py"))
+        parse = mod["parse_s1_lines"]
+        logs = SCRIPTS.parent / "logs"
+        rows = [r for f in logs.rglob("*nospec*.server.log") for r in parse(f)]
+        self.assertGreaterEqual(len(rows), 15)
+        for r in rows:
+            self.assertTrue(r["tg"] > 0 and r["tps"] > 0)
+            self.assertIsNone(r["acc"])
+            self.assertEqual(mod["metric"](r["dl"]), "n/a")
+        first = parse(logs / "2026-12-11/02_fast_mode.server.log")[0]
+        self.assertEqual([first[k] for k in ("tg", "tps", "acc", "dl", "hit", "pcie")],
+                         [160, 324.6, 75.0, 3.7, 83.2, 0.0])
+
+    def test_error_frames_and_token_overflow(self):
+        live = runpy.run_path(str(SCRIPTS / "bench-live.py"))["chat_req"]
+        stream = runpy.run_path(str(SCRIPTS / "bench_qwen4_goal.py"))["run_stream"]
+        data = {"choices": [{"finish_reason": "stop", "delta": {"content": "ok"}, "message": {"content": "ok"}}],
+                "usage": {"completion_tokens": 11}}
+        with patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(json.dumps(data).encode())), self.assertRaises(ValueError):
+            live("http://localhost", "m", "p", 10)
+        for count, error in [(11, b""), (9, b'event: error\n'), (9, b'data: {"error":{},"choices":[]}\n')]:
+            data["usage"]["completion_tokens"] = count
+            wire = b"data: " + json.dumps(data).encode() + b"\n" + error + b"data: [DONE]\n"
+            with patch("urllib.request.OpenerDirector.open", return_value=io.BytesIO(wire)), self.assertRaises(ValueError):
+                stream("p", 10)
+
+    def test_stop_at_cap_fails_both_graders(self):
+        main = runpy.run_path(str(SCRIPTS / "bench-live.py"))["main"]
+        config = runpy.run_path(str(SCRIPTS / "bench_qwen4_goal.py"))["run_config"]
+        prompts = [(str(i), "test", 10) for i in range(5)]
+        for n in (9, 10):
+            row = dict(tg=n, toks=n, finish="stop", text="ok", gen=1, ttft=1, decode_ms=1000, tps=n, wall_s=1)
+            mocks = dict(PROMPTS=prompts, check_task=lambda *_: True, sample_gpu=lambda *_: None,
+                         require_model=lambda *_: None, chat_req=lambda *_: row)
+            with patch.dict(main.__globals__, mocks), patch.object(sys, "argv", ["bench-live.py"]), \
+                    patch.object(sys, "stdout", new_callable=io.StringIO) as console:
+                main()
+                self.assertIn(f"{5 if n < 10 else 0}/5 static checks", console.getvalue())
+            with tempfile.TemporaryDirectory() as d:
+                log = Path(d) / "qwen4_bench_test.log"
+                log.write_text(f"s1 done tg={n} {n}t/s hit=90%\n" * 6, encoding="utf-8")
+                from unittest.mock import Mock
+                mocks.update(ROOT=Path(d), REF_FILE=Path(d) / "none", start_server=lambda *_: (Mock(), Mock()),
+                             run_stream=lambda *a, **kw: row, start_gpu_sampler=lambda *_: None)
+                with patch.dict(config.__globals__, mocks), patch.object(sys, "stdout", new_callable=io.StringIO) as console:
+                    result = config("test", [])
+                    self.assertEqual(result["task_pct"], 100 if n < 10 else 0)
+                    self.assertIn("acc=n/a", console.getvalue())
 
     def test_benchmark_summary(self):
         sustained = runpy.run_path(str(SCRIPTS / "bench-live.py"))["sustained_tps"]

@@ -12,9 +12,15 @@ This branch changes the engine and launchers. It is not the original v1.1.0 ZIP.
 | Attention | Cover all 128 channels in the experimental four- and eight-warp kernels. Disable their fused selector in both launchers. | Direct diagnostic calls do not establish safety for all masks, dtypes or concurrency patterns. |
 | Benchmark | Reject incomplete streams and inconsistent completion counts. Keep capped replies out of the pass count. | The static checks still grade form, not correctness. |
 
-## Validation
+## Review follow-up
 
-Linux, CUDA 13.4.92, one desktop RTX 5070 Ti (16 GB). The engine built from pinned Basalt plus patch SHA-256 `8a6d53d95ce85acb287c7dfa349038baf0fb2572da5731cdbc8466c89d99c4df`. Independent of the original timing suite:
+The subsequent patch releases loader-owned weight memory and rolls back registrations on failed placement. A bare tail-skip setting no longer inherits experimental routing floors. These changes and the added GPU fixtures still require a CUDA rebuild and retest. Discard a failed load plan and weight table rather than reusing them.
+
+The benchmark now reads NoSpec logs without draft telemetry, rejects explicit stream errors and over-limit counts, and does not pass a stop at the token cap. The live benchmark requires explicit remote opt-in, omits server URLs from diagnostics and refuses redirects. Offline tests: 22 passed on macOS, two native Windows cases skipped.
+
+## Earlier GPU validation
+
+Linux, CUDA 13.4.92, one desktop RTX 5070 Ti (16 GB). These results cover the earlier engine built from pinned Basalt plus patch SHA-256 `8a6d53d95ce85acb287c7dfa349038baf0fb2572da5731cdbc8466c89d99c4df`. Independent of the original timing suite:
 
 - Both device routing paths: zero test failures, minimum violations or drop-counter mismatches across Full 8/8, Balanced and Fast fixtures.
 - Attention: all 21 cases passed (normal dispatch and two direct kernels, seven inputs each). The seeded tests include a wrapped ring. The two experimental paths stay disabled by default.

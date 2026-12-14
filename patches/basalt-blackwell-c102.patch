@@ -1064,10 +1064,10 @@ index e78fe18..5354ad0 100644
  /// row 0), read in place: the same kernel and bits as those rows of w8a8_head, at most 8 columns.
  void w8a8_head_rows(const void* plane, int n_in, int n_out, const int32_t* ids, int n_rows, const void* x_q8_1, int ncols,
 diff --git a/include/basalt/models/qwen4exp/kernels/hc_fp8_mix.hpp b/include/basalt/models/qwen4exp/kernels/hc_fp8_mix.hpp
-index defd035..2793a38 100644
+index defd035..0125be4 100644
 --- a/include/basalt/models/qwen4exp/kernels/hc_fp8_mix.hpp
 +++ b/include/basalt/models/qwen4exp/kernels/hc_fp8_mix.hpp
-@@ -14,9 +14,16 @@
+@@ -14,9 +14,18 @@
  namespace basalt::kernels {
  
  /// The E4M3 copy of the BF16 matrix `w` (codes [rows][cols], BF16 row scales [rows]), on the current device.
@@ -1075,6 +1075,8 @@ index defd035..2793a38 100644
 +[[nodiscard]] bool hc_fp8_mix_register(const void* w, const std::uint8_t* codes, const std::uint16_t* scales);
 +/// The NVFP4 planes copy of `w` (planes + device FP32 global scale `gs`, `rows` x `cols`), on the current device.
 +[[nodiscard]] bool hc_fp8_mix_register_nvfp4(const void* w, const std::uint8_t* planes, const float* gs, int rows, int cols);
++/// Undo a placement registration before freeing the loader-owned allocation.
++void hc_fp8_mix_unregister(const void* w);
  /// Whether `w` has a registered copy.
  bool hc_fp8_mix_has(const void* w);
 +/// Whether `w` is registered in NVFP4 planes format.
@@ -14424,7 +14426,7 @@ index 0003821..26bb37e 100644
      if (!lay.native || (size_t) l >= lay.fmt.size()) return false;
      const auto& f = lay.fmt[(size_t) l];
 diff --git a/src/models/qwen4exp/decode/verify/hc8.cpp b/src/models/qwen4exp/decode/verify/hc8.cpp
-index 212c13c..8fde4b5 100644
+index 212c13c..1746dcc 100644
 --- a/src/models/qwen4exp/decode/verify/hc8.cpp
 +++ b/src/models/qwen4exp/decode/verify/hc8.cpp
 @@ -1,5 +1,7 @@
@@ -14489,10 +14491,21 @@ index 212c13c..8fde4b5 100644
  }
  }  // namespace
  
-@@ -88,30 +106,114 @@ bool hc_fp8_place(WeightTable& wt, int64_t lb, int64_t le, uint8_t* at, LoadPlan
+@@ -83,35 +101,129 @@ uint64_t hc_fp8_bytes(int64_t lb, int64_t le) {
+ 
+ bool hc_fp8_place(WeightTable& wt, int64_t lb, int64_t le, uint8_t* at, LoadPlan& reads, std::string& err) {
+     const uint64_t bytes = hc_fp8_bytes(lb, le);
+-    if (at == nullptr && bytes > 0 && cudaMalloc((void**) &at, bytes) != cudaSuccess) {
++    const bool owns_weights = at == nullptr && bytes > 0;
++    if (owns_weights && cudaMalloc((void**) &at, bytes) != cudaSuccess) {
+         cudaGetLastError();
          err = "hc_fp8: no room for " + std::to_string(bytes >> 20) + " MiB of FP8 hyper-connection matrices";
          return false;
      }
++    // The cursor advances; only the original base may be freed. On load failure
++    // the caller discards the incomplete WeightTable and LoadPlan.
++    uint8_t* const owned_base = owns_weights ? at : nullptr;
++    std::vector<const void*> registered;
 +    uint64_t max_cb = 0, max_sb = 0;
 +    for (const auto& [name, c] : hc_fp8_all()) {
 +        if (name.rfind("mtp.", 0) == 0 || !fp8_held(name, lb, le) || !hc_nvfp4_copy(c)) continue;
@@ -14504,7 +14517,11 @@ index 212c13c..8fde4b5 100644
 +    uint16_t* d_scales = nullptr;
 +    std::FILE* fp = nullptr;
 +    std::string fp_path;
-+    auto cleanup = [&]() {
++    auto cleanup = [&](bool success = false) {
++        if (!success) {
++            for (const void* key : registered) basalt::kernels::hc_fp8_mix_unregister(key);
++            if (owned_base) cudaFree(owned_base);
++        }
 +        if (d_codes) cudaFree(d_codes);
 +        if (d_scales) cudaFree(d_scales);
 +        if (fp) std::fclose(fp);
@@ -14561,6 +14578,7 @@ index 212c13c..8fde4b5 100644
 +                err = "hc_fp8: unable to reserve read scratch";
 +                return false;
 +            }
++            registered.push_back(codes);
              at += fp8_room(c);
          }
          if (!wt.add_fp8(name, c.cols, c.rows, codes, codes ? codes + fp8_codes_room(c) : nullptr)) {
@@ -14570,7 +14588,7 @@ index 212c13c..8fde4b5 100644
          }
      }
 +    if (max_cb > 0) cudaDeviceSynchronize();
-+    cleanup();
++    cleanup(true);
      return true;
  }
  
@@ -16211,10 +16229,29 @@ index 60e4e57..fe9aa18 100644
  #pragma unroll
              for (int c = 0; c < GRP_NC; ++c)
 diff --git a/src/models/qwen4exp/kernels/dec_moe_host.cuh b/src/models/qwen4exp/kernels/dec_moe_host.cuh
-index 23c3a36..5eeae42 100644
+index 23c3a36..7105607 100644
 --- a/src/models/qwen4exp/kernels/dec_moe_host.cuh
 +++ b/src/models/qwen4exp/kernels/dec_moe_host.cuh
-@@ -10,11 +10,120 @@ void dec_moe_route(const DmRouteArgs& a, void* stream) {
+@@ -3,6 +3,18 @@
+ 
+ namespace basalt::kernels {
+ 
++// A bare --route-tail-skip N has no experimental floor. Preserve the
++// historical floors when a pruning policy (including explicit presets) is set.
++inline bool dm_plain_tail_policy() {
++    static const bool plain = [] {
++        const auto& flags = basalt::core::diagnostics().exp;
++        for (const auto& flag : flags)
++            if (flag.first.rfind("route_", 0) == 0) return false;
++        return true;
++    }();
++    return plain;
++}
++
+ int dec_moe_route_blocks(int n_tok, int n_embd) { return 1 + (n_tok * n_embd + kDmThreads - 1) / kDmThreads; }
+ 
+ void dec_moe_route(const DmRouteArgs& a, void* stream) {
+@@ -10,11 +22,122 @@ void dec_moe_route(const DmRouteArgs& a, void* stream) {
          basalt::log::error("basalt", "dec_moe_route: %d entries / n_embd %d", a.n_tok * a.k, a.n_embd);
          std::exit(1);
      }
@@ -16247,10 +16284,11 @@ index 23c3a36..5eeae42 100644
 +    const bool is_mid = mid_lo >= 0 && mid_hi >= mid_lo && a.layer >= mid_lo && a.layer <= mid_hi;
 +    const bool in_topp = (topp_lo < 0 && topp_hi < 0) || (a.layer >= topp_lo && a.layer <= topp_hi);
 +    const bool in_miss = (miss_lo < 0 && miss_hi < 0) || (a.layer >= miss_lo && a.layer <= miss_hi);
-+    const int layer_keep = is_edge ? edge_keep : (is_mid ? mid_keep : min_keep);
++    const bool plain_tail = a.tail_skip > 0 && dm_plain_tail_policy();
++    const int layer_keep = plain_tail ? a.tail_skip : (is_edge ? edge_keep : (is_mid ? mid_keep : min_keep));
 +    const float layer_mass = is_edge ? (win_mass * 0.75f) : win_mass;
 +    const float layer_topp = is_edge ? edge_topp : (in_topp ? topp : 0.0f);
-+    const int layer_hard_min = is_edge ? edge_hard_min : hard_min;
++    const int layer_hard_min = plain_tail ? a.tail_skip : (is_edge ? edge_hard_min : hard_min);
 +    const float layer_miss_max_w = is_edge ? edge_miss_max_w : (in_miss ? miss_max_w : 0.0f);
 +    launch_pdl(dm_route_kernel, grid, dim3(kDmThreads), (size_t) 0, (cudaStream_t) stream, a, min_w, layer_keep,
 +               layer_mass, layer_topp, layer_hard_min, layer_miss_max_w);
@@ -16297,10 +16335,11 @@ index 23c3a36..5eeae42 100644
 +    const bool is_mid = mid_lo >= 0 && mid_hi >= mid_lo && a.layer >= mid_lo && a.layer <= mid_hi;
 +    const bool in_topp = (topp_lo < 0 && topp_hi < 0) || (a.layer >= topp_lo && a.layer <= topp_hi);
 +    const bool in_miss = (miss_lo < 0 && miss_hi < 0) || (a.layer >= miss_lo && a.layer <= miss_hi);
-+    const int layer_keep = is_edge ? edge_keep : (is_mid ? mid_keep : min_keep);
++    const bool plain_tail = a.tail_skip > 0 && dm_plain_tail_policy();
++    const int layer_keep = plain_tail ? a.tail_skip : (is_edge ? edge_keep : (is_mid ? mid_keep : min_keep));
 +    const float layer_mass = is_edge ? (win_mass * 0.75f) : win_mass;
 +    const float layer_topp = is_edge ? edge_topp : (in_topp ? topp : 0.0f);
-+    const int layer_hard_min = is_edge ? edge_hard_min : hard_min;
++    const int layer_hard_min = plain_tail ? a.tail_skip : (is_edge ? edge_hard_min : hard_min);
 +    const float layer_miss_max_w = is_edge ? edge_miss_max_w : (in_miss ? miss_max_w : 0.0f);
 +    const float layer_vram_bonus = is_edge ? edge_vram_bonus : vram_bonus;
 +    const float layer_vram_tail_bonus = is_edge ? edge_vram_tail_bonus : vram_tail_bonus;
@@ -18888,7 +18927,7 @@ index c7841fa..79d5909 100644
          // pass 1: decay the state and contract it against k.  Decay BEFORE the update - PROPERTY 5.
          float sk = 0.0f;
 diff --git a/src/models/qwen4exp/kernels/hc_fp8_mix.cu b/src/models/qwen4exp/kernels/hc_fp8_mix.cu
-index 7375129..455a5e5 100644
+index 7375129..ea7e6e0 100644
 --- a/src/models/qwen4exp/kernels/hc_fp8_mix.cu
 +++ b/src/models/qwen4exp/kernels/hc_fp8_mix.cu
 @@ -19,10 +19,15 @@
@@ -20168,7 +20207,7 @@ index 7375129..455a5e5 100644
      // The reduction consumes only partials and controls: its output replaces down's codes.
      const int controls = down_control_elements<Sg>(m, Inject);
      FP8_TMA_CUDA_CHECK(launch_dependent({dim3(G::kRank / Sg::kUpGroup, m), dim3(Sg::kUpGroup), 0, stream},
-@@ -923,12 +2091,194 @@ void launch_encoded(const Read& r, Mode mode, Scratch s, cudaStream_t stream) {
+@@ -923,12 +2091,199 @@ void launch_encoded(const Read& r, Mode mode, Scratch s, cudaStream_t stream) {
                                          (const float*) nullptr, (const float*) nullptr, (float*) nullptr));
  }
  
@@ -20331,8 +20370,7 @@ index 7375129..455a5e5 100644
 -    scratch_base(true);
 +bool hc_fp8_mix_register(const void* w, const std::uint8_t* codes, const std::uint16_t* scales) {
 +    if (!scratch_base(true)) return false;
-     std::lock_guard<std::mutex> lock(g_mu);
--    g_copies[w] = Fp8Copy{codes, scales};
++    std::lock_guard<std::mutex> lock(g_mu);
 +    g_copies[w] = Fp8Copy{codes, scales, nullptr, 0, 0, false};
 +    return true;
 +}
@@ -20363,10 +20401,16 @@ index 7375129..455a5e5 100644
 +    }
 +    g_copies[w] = Fp8Copy{planes, nullptr, gs, rows, cols, true};
 +    return true;
++}
++
++void hc_fp8_mix_unregister(const void* w) {
+     std::lock_guard<std::mutex> lock(g_mu);
+-    g_copies[w] = Fp8Copy{codes, scales};
++    g_copies.erase(w);
  }
  
  bool hc_fp8_mix_has(const void* w) {
-@@ -936,6 +2286,42 @@ bool hc_fp8_mix_has(const void* w) {
+@@ -936,6 +2291,42 @@ bool hc_fp8_mix_has(const void* w) {
      return g_copies.count(w) != 0;
  }
  
@@ -20409,7 +20453,7 @@ index 7375129..455a5e5 100644
  bool hc_fp8_mix_read(const HcFusedArgs& a, void* stream_) {
      const cudaStream_t stream = (cudaStream_t) stream_;
      Read r{};
-@@ -957,7 +2343,14 @@ bool hc_fp8_mix_read(const HcFusedArgs& a, void* stream_) {
+@@ -957,7 +2348,14 @@ bool hc_fp8_mix_read(const HcFusedArgs& a, void* stream_) {
      r.mixed = a.mixed;
      const Mode mode = !a.apply ? Mode::None : a.c_parts != nullptr ? Mode::Parts : Mode::Block;
      const Scratch s = scratch();

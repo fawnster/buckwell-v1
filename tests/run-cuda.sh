@@ -7,7 +7,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp -R routing "$work/"
 bash "$work/routing/build.sh" "$src"
-for tier in full8 balanced fast; do "$work/routing/check" "$tier"; done
+for tier in full8 balanced fast raw; do "$work/routing/check" "$tier"; done
 for part in attention i8; do
   nvcc -std=c++20 -O3 -arch=sm_120a -I"$src" -I"$src/include" "$part/check.cu" -o "$work/$part"
   "$work/$part"

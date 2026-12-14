@@ -7,9 +7,11 @@ Usage:
 """
 import argparse, json, math, os, subprocess, sys, threading, time, urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
+from ipaddress import ip_address
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bench_qwen4_goal import PROMPTS, VALIDATION, check_task
+from bench_qwen4_goal import BENCH_HTTP, PROMPTS, VALIDATION, check_task
 
 
 def telemetry_id(index):
@@ -66,16 +68,18 @@ def chat_req(url, model, prompt, max_tokens):
         headers={"Content-Type": "application/json"},
     )
     t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=300) as resp:
+    with BENCH_HTTP.open(req, timeout=300) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     wall = time.perf_counter() - t0
+    if data.get("error") is not None:
+        raise ValueError("Engine reported an error")
     choice = data["choices"][0]
     text = choice["message"].get("content") or ""
     timings = data.get("timings") or {}
     usage = (data.get("usage") or {}).get("completion_tokens")
     count = timings.get("predicted_n")
     toks = count if count is not None else usage
-    if type(toks) is not int or toks <= 0 or (usage is not None and usage != toks):
+    if type(toks) is not int or not 0 < toks <= max_tokens or (usage is not None and (type(usage) is not int or usage != toks)):
         raise ValueError("Missing or inconsistent completion token count")
     if choice.get("finish_reason") not in ("stop", "length"):
         raise ValueError("Incomplete response or engine error")
@@ -107,7 +111,7 @@ def sustained_tps(results):
 
 def require_model(base_url, model):
     """Verify the requested alias before sending any benchmark prompts."""
-    with urllib.request.urlopen(f"{base_url}/v1/models", timeout=5) as response:
+    with BENCH_HTTP.open(f"{base_url}/v1/models", timeout=5) as response:
         payload = json.load(response)
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
         raise ValueError("Expected a model list from /v1/models.")
@@ -120,29 +124,57 @@ def require_model(base_url, model):
                          f"Available models: {', '.join(ids)}")
 
 
+def benchmark_url(value, allow_remote=False):
+    """Accept only an HTTP(S) origin. Never include the submitted URL in errors."""
+    try:
+        parts = urlsplit(value)
+        host, port = parts.hostname, parts.port
+        if (not host or parts.scheme not in ("http", "https") or parts.username is not None
+                or parts.path not in ("", "/") or parts.query or parts.fragment or port == 0
+                or any(c in value for c in ("@", "\\", "%", "?", "#"))
+                or any(ord(c) <= 32 or ord(c) == 127 for c in value)):
+            raise ValueError
+    except ValueError:
+        raise ValueError("Use an HTTP(S) server origin without credentials, path or query") from None
+    if host == "localhost":
+        host = "127.0.0.1"
+    try:
+        local = ip_address(host).is_loopback
+    except ValueError:
+        local = False
+    if not local and not allow_remote:
+        raise ValueError("Non-loopback benchmark servers require --allow-remote")
+    address = f"[{host}]" if ":" in host else host
+    return f"{parts.scheme}://{address}" + (f":{port}" if port is not None else "")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Benchmark a running Buckwell server on the 5-category suite.")
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--url", default="")
+    ap.add_argument("--allow-remote", action="store_true", help="Send benchmark prompts to an explicit non-loopback server")
     ap.add_argument("--model", default="qwen4-35b-a3b")
     ap.add_argument("--gpu", type=int, default=0, help="Local GPU index within CUDA_VISIBLE_DEVICES")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
 
-    base_url = (args.url or f"http://127.0.0.1:{args.port}").rstrip("/")
+    try:
+        base_url = benchmark_url(args.url or f"http://127.0.0.1:{args.port}", args.allow_remote)
+    except ValueError as exc:
+        ap.error(str(exc))
     try:
         require_model(base_url, args.model)
-    except OSError as exc:
-        sys.exit(f"Cannot reach {base_url}/v1/models ({exc}). Start Buckwell and check the URL and port.")
+    except OSError:
+        sys.exit("Cannot reach the benchmark server. Check the URL and port.")
     except ValueError as exc:
-        sys.exit(f"Cannot verify the benchmark model at {base_url}/v1/models. {exc}")
+        sys.exit("Cannot verify the requested model. Check --model and server readiness.")
 
     print("Static checks only: generated Python is not executed or tested for correctness.")
-    print(f"Benchmarking {base_url} (model={args.model}) ...", flush=True)
+    print("Benchmarking the selected model ...", flush=True)
     try:
         wu = chat_req(base_url, args.model, "Explain why the sky changes color at sunset in two short paragraphs.", 144)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
-        sys.exit(f"Warm-up failed for {args.model!r}. Check that the server has loaded the model. {exc}")
+        sys.exit("Warm-up failed. Check that the server has loaded the model.")
     print(f"  warmup      : {wu['toks']:4d} tok  {rate(wu['tps']):>6} tok/s", flush=True)
 
     stop_ev = threading.Event()
@@ -159,14 +191,14 @@ def main():
     try:
         for name, prompt, max_tok in PROMPTS:
             r = chat_req(base_url, args.model, prompt, max_tok)
-            passed = r["finish"] == "stop" and bool(check_task(name, r["text"]))
+            passed = r["finish"] == "stop" and r["toks"] < max_tok and bool(check_task(name, r["text"]))
             results[name] = {
                 "decode_ms": r["decode_ms"], "toks": r["toks"], "tps": r["tps"], "wall_s": r["wall_s"],
                 "finish": r["finish"], "pass": passed,
             }
             print(f"  {name:11s} : {r['toks']:4d} tok  {rate(r['tps']):>6} tok/s  end={r['finish']:6s}  pass={'PASS' if passed else 'FAIL'}", flush=True)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
-        sys.exit(f"Benchmark incomplete at {name}: {exc}. No aggregate written.")
+        sys.exit(f"Benchmark incomplete at {name}. No aggregate written.")
     finally:
         stop_ev.set()
         if th is not None:

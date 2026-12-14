@@ -19,6 +19,8 @@ int main() {
     if (hc_fp8_mix_register_nvfp4(&a, &a, &scale, 8192, 256) || attempts != 1 || hc_fp8_mix_has(&a)) return 1;
     if (!hc_fp8_mix_register_nvfp4(&a, &a, &scale, 8192, 256) || attempts != 2 || !hc_fp8_mix_is_nvfp4(&a)) return 2;
     if (!hc_fp8_mix_register_nvfp4(&b, &b, &scale, 256, 8192) || attempts != 2 || !hc_fp8_mix_is_nvfp4(&b)) return 3;
+    hc_fp8_mix_unregister(&a);
+    if (hc_fp8_mix_has(&a) || !hc_fp8_mix_has(&b)) return 5;
     if (cudaDeviceSynchronize() != cudaSuccess) return 4;
     std::puts("scratch: refusal propagated, no partial registration, retry and two-slot reuse passed");
     return 0;

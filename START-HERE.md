@@ -70,6 +70,8 @@ In a second terminal, run `.\buckwell.cmd bench` on Windows or `python3 scripts/
 
 A reply that reaches its token cap cannot pass. Missing engine timings appear as unavailable rather than a wall-time substitute. A failed request stops the report; use a new output filename for each run.
 
+The benchmark defaults to loopback. A nonlocal server requires both `--url` and `--allow-remote` and receives the benchmark prompts. Use only a trusted origin without credentials, paths or query parameters. Redirects and environment proxies are disabled for benchmark requests.
+
 The live benchmark checks `/v1/models` before sending prompts. If your server uses a different alias than `qwen4-35b-a3b`, supply its exact ID with `.\buckwell.cmd bench --model YOUR_ID` or `python3 scripts/bench-live.py --model YOUR_ID`.
 
 Run `python scripts/test-startup.py` (Linux `python3`) to check launcher settings without loading a model. The tests skip shells that are unavailable. See the [README](README.md) for benchmark logs and the five tiers.

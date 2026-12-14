@@ -2,7 +2,7 @@
 
 **Qwen4-35B-A3B NVFP4 on NVIDIA Blackwell** · Windows and Linux · CUDA `sm_120`
 
-[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Test coverage](#test-coverage) · [Laptop results](#laptop-results) · [Desktop results](#desktop-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
+[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Test coverage](#test-coverage) · [Laptop results](#laptop-results) · [Desktop results](#desktop-results) · [RTX PRO 6000](#rtx-pro-6000-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
 
 Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model locally. **Start with Tier 2.** It keeps all eight experts the model selects for each token. Move to Tier 1 to compare outputs, or Tier 0 to find out what drafting costs on your machine.
 
@@ -14,7 +14,7 @@ Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model l
 | **Tier 1 · Strict** | All 8, strict verification, no dense weight repacking | Closest match to stock in the token audit. Slower than Tier 2. |
 | **Tier 2 · Full 8/8** | **Default.** All 8, strict verification, dense weights repacked at load | Everyday chat, code and tools. The file on disk stays intact, but outputs can change. |
 | **Tier 3 · Balanced** | May skip experts outside VRAM. No routing bias, strict verification | Test higher throughput on repeatable tasks where you can check the answer. |
-| **Tier 4 · Fast** | Favors experts in VRAM and relaxes draft verification | Lossy experiment for structured output. Avoid for prose and unattended agents. |
+| **[Tier 4 · Fast](#why-fast-behaves-differently-across-gpus)** | Favors experts in VRAM and relaxes draft verification | Lossy experiment for structured output. Avoid for prose and unattended agents. |
 
 > [!WARNING]
 > **Tiers 3 and 4 are experimental.** In the original draft, both could keep just one of eight experts in a controlled test. Fast also crashed on all three RTX 5080 short runs. [Failure logs and controls](benchmarks/desktop/README.md#failures-and-exclusions)
@@ -77,7 +77,45 @@ Sustained decode tok/s across three launches of five short prompts. Each cell in
 
 **What changed with long prompts?** Full 8/8 retrieved the synthetic key on 27/27 attempts. At 519,690 input tokens, it took **13.2% longer** than stock to start answering on the 5080 and **26.6% longer** on the 5090. Faster decoding does not always mean a faster first answer.
 
-[See the full protocol, failed launches and per-request data](benchmarks/desktop/README.md) · [Compare the separate 12 GB laptop and 96 GB server tests](benchmarks/README.md)
+### Why Fast behaves differently across GPUs
+
+Fast favors experts already in GPU memory. When **all experts are in VRAM**, [Basalt disables expert tail skipping](https://github.com/jesdga95/basalt/blob/7611a96c5cda45d202ad3ce5ff9154935c47d96b/src/models/qwen4exp/decode/verify/expert_resources.cpp#L87-L99). Fast still relaxes draft verification, so it can accept tokens that Full 8/8 would reject. **Start with Tier 2 · Full 8/8** for everyday use.
+
+In the [desktop Fast runs](benchmarks/desktop/requests.csv), the 5070 Ti had room for 7,663 of 10,240 experts in VRAM. The 5090 held all 10,240. Both cards passed 12/15 checks. On each card, the SVG reply hit the 2,600-token limit in all three rounds. These results alone cannot tell us how much expert placement affected answer quality.
+
+On the 5080, Fast failed **before generation** on all three launches because it could not allocate temporary memory for the first prompt. In a [separate test with the reserve raised from 384 to 768 MiB](benchmarks/desktop/README.md#failures-and-exclusions), all three launches completed on the original engine. Fast passed 12/15 checks at a pooled 864.3 tok/s.
+
+## RTX PRO 6000 results
+
+**Separate server tests · Blackwell Server Edition · 96 GB · Linux · CUDA 13.4.92**
+
+These runs used an earlier Buckwell launcher and the original draft engine patch. The desktop results above use three launches per GPU and different scoring rules. Compare rates and scores only within each test below.
+
+### Five short tasks
+
+The [five-task diagnostic](benchmarks/cuda134.csv) used the 32 GB preset on the physical 96 GB card. All experts fit in VRAM during the Fast run, so tail skipping was off. The table shows the first run per tier. This test had no stock Basalt baseline.
+
+| Tier | Decode tok/s | Checks passed |
+|:--|--:|--:|
+| 0 · NoSpec | 326.8 | 4/5 |
+| 1 · Strict | 780.8 | 5/5 |
+| **2 · Full 8/8** | **857.3** | **4/5** |
+| 3 · Balanced | 859.1 | 4/5 |
+| 4 · Fast | 925.9 | 5/5 |
+
+Every miss was an SVG reply that reached 2,600 tokens. Full 8/8 repeated at 848.2 tok/s with the same miss.
+
+### 100 prompts against stock Basalt
+
+This [separate comparison](benchmarks/README.md#rtx-pro-6000-blackwell-server-edition--100-prompts) ran the same 100 prompts three times per configuration across arithmetic, logic, Python and instruction following. Rates pool generated tokens and decode time across all 300 attempts per configuration.
+
+| Configuration | Decode tok/s | vs. stock | Checks passed |
+|:--|--:|--:|--:|
+| Stock Basalt | 485.3 | — | 270/300 |
+| Strict | 543.4 | +12.0% | 268/300 |
+| Fast | 628.4 | +29.5% | 267/300 |
+
+[Server test methods and limitations](benchmarks/README.md) · [Desktop protocol and failure logs](benchmarks/desktop/README.md)
 
 ## First-time setup
 

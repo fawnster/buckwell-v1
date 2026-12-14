@@ -2,7 +2,7 @@
 
 **Qwen4-35B-A3B NVFP4 on NVIDIA Blackwell** · Windows and Linux · CUDA `sm_120`
 
-[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Test coverage](#test-coverage) · [Laptop results](#laptop-results) · [Desktop results](#desktop-results) · [RTX PRO 6000](#rtx-pro-6000-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
+[Five tiers](#five-tiers) · [Launch commands](#launch-commands) · [Test coverage](#test-coverage) · [Laptop results](#laptop-results) · [By task](#laptop-speed-by-task) · [Desktop results](#desktop-results) · [RTX PRO 6000](#rtx-pro-6000-results) · [Long context](benchmarks/context/README.md) · [Setup](START-HERE.md)
 
 Buckwell patches [Basalt](https://github.com/jesdga95/basalt) to run the model locally. **Start with Tier 2.** It keeps all eight experts the model selects for each token. Move to Tier 1 to compare outputs, or Tier 0 to find out what drafting costs on your machine.
 
@@ -58,6 +58,25 @@ After [building and downloading the model](START-HERE.md), run **one** command f
 - **Speed:** Tier 0 used two individual prompts. Its stock outputs both hit 600 tokens. Tiers 1 and 2 average three five-task runs; Tiers 3 and 4 each show one run. Fast has a separate stock baseline. Worker counts, reserves, clocks and output lengths varied. [Laptop protocol](benchmarks/README.md#rtx-5070-ti-laptop--five-task-benchmark)
 - **Fidelity:** At 22,228 fixed positions, how often did the most likely next token match stock? That measures agreement, not answer accuracy. Archived task checks differ from the current non-executing checks.
 
+### Laptop speed by task
+
+**Decode tok/s.** The five-task rate above is total output tokens divided by total decode time for each run, not the slowest task. For example, Balanced sustained **497.6 tok/s** across all five tasks, from **252.2** on prose to **603.0** on JSON.
+
+| Configuration | Python | SVG | JSON | Math | Prose |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Stock Basalt | 292.1 | 234.4 | 294.9 | 228.6 | 142.8 |
+| 1 · Strict | 374.1 | 273.8 | 375.7 | 287.9 | 176.2 |
+| 2 · Full 8/8 | 436.6 | 396.4 | 485.3 | 321.3 | 210.3 |
+| 3 · Balanced | 601.3 | 483.6 | 603.0 | 508.4 | 252.2 |
+| Stock for Fast | 324.2† | 248.3 | 314.4 | 266.8 | 133.8 |
+| 4 · Fast | 650.2† | 526.2 | 683.1 | 538.0 | 272.3 |
+
+Stock, Strict and Full 8/8 show the mean of three launches per task. Balanced, Fast and the [separate stock run for Fast](logs/2026-12-11/03_stock_basalt.json) show one launch each. The two NoSpec probes are shown above. [Source data and method](benchmarks/README.md#laptop-task-sources)
+
+† Both Python answers in the Fast comparison failed the original check. Only Fast hit the 1,600-token cap.
+
+**What about 732 tok/s?** That was a separate 12,858-token SVG + JavaScript demo with looser drafting settings. The original run reported **732.1 tok/s** but its raw log was not retained. The [logged rerun](logs/2026-12-11/05_gargantua_732.server.log) sustained **691.7 tok/s**. A [Balanced run](logs/2026-12-12/tiers_v2/clean_k5_garg.server.log) on the long demo reached **666.6 tok/s**. None of these runs is part of the short SVG column.
+
 ## Desktop results
 
 **Original v1.1.0 draft · Linux · CUDA 13.4.92**
@@ -76,6 +95,46 @@ Sustained decode tok/s across three launches of five short prompts. Each cell in
 **Tier 2 vs stock:** total request time fell by **34.6%**, **26.1%** and **13.3%**, respectively. The 5070 Ti ran at PCIe Gen1 ×16 under load, so its unusually large gain may not transfer. Stock used a speculation width of 8 versus 16 for Full 8/8. Compare within a GPU, not across hosts.
 
 **What changed with long prompts?** Full 8/8 retrieved the synthetic key on 27/27 attempts. At 519,690 input tokens, it took **13.2% longer** than stock to start answering on the 5080 and **26.6% longer** on the 5090. Faster decoding does not always mean a faster first answer.
+
+<details>
+<summary><strong>Desktop speed by task: RTX 5070 Ti, 5080 and 5090</strong></summary>
+
+Each cell pools output tokens and decode time for one task across three launches. A † marks a task where all three replies hit the output cap. The original RTX 5080 Fast runs aborted before generation, so only the separate 768 MiB control has a rate. [Per-request data](benchmarks/desktop/requests.csv)
+
+**RTX 5070 Ti · decode tok/s**
+
+| Configuration | Python | SVG | JSON | Math | Prose |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Stock Basalt | 237.6 | 232.8 | 327.0 | 169.4 | 157.6 |
+| 0 · NoSpec | 207.0 | 214.2 | 225.0 | 182.1 | 202.8 |
+| 1 · Strict | 353.8 | 403.4† | 497.4 | 217.1 | 200.8 |
+| 2 · Full 8/8 | 432.4 | 431.4 | 567.1 | 249.4 | 242.4 |
+| 3 · Balanced | 715.9 | 617.0 | 740.2 | 551.1 | 309.4 |
+| 4 · Fast | 790.0 | 679.4† | 878.6 | 726.6 | 373.1 |
+
+**RTX 5080 · decode tok/s**
+
+| Configuration | Python | SVG | JSON | Math | Prose |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Stock Basalt | 566.4 | 454.5 | 650.0 | 463.9 | 250.8 |
+| 0 · NoSpec | 264.0 | 268.1 | 274.5 | 260.8 | 259.6 |
+| 1 · Strict | 717.7 | 621.7 | 721.8 | 467.0 | 288.6 |
+| 2 · Full 8/8 | 810.4 | 641.6 | 778.9 | 560.8 | 327.2 |
+| 3 · Balanced | 837.0 | 728.7† | 950.6 | 733.7 | 368.3 |
+| Fast · 768 MiB control | 899.6 | 945.5† | 984.2 | 822.7 | 424.9 |
+
+**RTX 5090 · decode tok/s**
+
+| Configuration | Python | SVG | JSON | Math | Prose |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Stock Basalt | 1,056.1 | 802.2 | 999.6 | 845.3 | 450.2 |
+| 0 · NoSpec | 378.7 | 378.1 | 379.9 | 378.5 | 378.6 |
+| 1 · Strict | 1,202.8 | 892.2 | 1,064.4 | 978.1 | 474.8 |
+| 2 · Full 8/8 | 1,254.8 | 953.9 | 1,159.0 | 1,179.2 | 499.9 |
+| 3 · Balanced | 1,255.7 | 957.2 | 1,159.8 | 1,183.5 | 503.0 |
+| 4 · Fast | 1,347.9 | 1,080.8† | 1,262.0 | 1,181.0 | 588.2 |
+
+</details>
 
 ### Why Fast behaves differently across GPUs
 
@@ -106,15 +165,17 @@ These runs used an earlier Buckwell launcher and the original draft engine patch
 
 The [five-task diagnostic](benchmarks/cuda134.csv) shows the first run per tier. All experts fit in VRAM during the Fast run, so tail skipping was off. The external figures above are not a stock run of this five-task suite.
 
-| Tier | Decode tok/s | Checks passed |
-|:--|--:|--:|
-| 0 · NoSpec | 326.8 | 4/5 |
-| 1 · Strict | 780.8 | 5/5 |
-| **2 · Full 8/8** | **857.3** | **4/5** |
-| 3 · Balanced | 859.1 | 4/5 |
-| 4 · Fast | 925.9 | 5/5 |
+**Decode tok/s by task**
 
-Every miss was an SVG reply that reached 2,600 tokens. Full 8/8 repeated at 848.2 tok/s with the same miss.
+| Tier | Python | SVG | JSON | Math | Prose | Overall | Checks |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 · NoSpec | 325.1 | 326.3† | 328.6 | 327.1 | 326.3 | **326.8** | 4/5 |
+| 1 · Strict | 1,061.2 | 794.9 | 944.9 | 862.9 | 396.4 | **780.8** | 5/5 |
+| 2 · Full 8/8 | 1,092.4 | 855.2† | 1,046.0 | 957.8 | 433.8 | **857.3** | 4/5 |
+| 3 · Balanced | 1,100.7 | 857.3† | 1,044.7 | 960.4 | 434.5 | **859.1** | 4/5 |
+| 4 · Fast | 1,161.1 | 955.2 | 1,069.3 | 1,093.8 | 482.9 | **925.9** | 5/5 |
+
+† Every miss was an SVG reply that reached 2,600 tokens. Full 8/8 repeated at 848.2 tok/s with the same miss.
 
 ### 100 prompts against stock Basalt
 
@@ -125,6 +186,20 @@ This [separate comparison](benchmarks/README.md#rtx-pro-6000-blackwell-server-ed
 | Stock Basalt | 485.3 | — | 270/300 |
 | Strict | 543.4 | +12.0% | 268/300 |
 | Fast | 628.4 | +29.5% | 267/300 |
+
+<details>
+<summary><strong>100-prompt speed by workload</strong></summary>
+
+Decode tok/s across all three attempts per prompt. These are different tasks from the five-prompt diagnostic above. [Recorded timings](benchmarks/paired.csv)
+
+| Decode tok/s by workload | Basalt | Strict | Fast |
+|---|---:|---:|---:|
+| GSM8K arithmetic | 682.5 | 740.5 | 891.8 |
+| BIG-Bench Hard logic | 652.8 | 727.0 | 848.2 |
+| HumanEval Python | 1,019.0 | 1,135.1 | 1,271.3 |
+| IFEval instruction checks | 365.8 | 418.8 | 477.6 |
+
+</details>
 
 [Server test methods and limitations](benchmarks/README.md) · [Desktop protocol and failure logs](benchmarks/desktop/README.md)
 

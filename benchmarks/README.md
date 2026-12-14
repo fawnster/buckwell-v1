@@ -23,6 +23,16 @@ Full 8/8 measured **61.2% higher sustained throughput** in this archived compari
 
 The rates come from the stock and C105 logs under `logs/2026-12-12`, whose relative paths appear in [laptop.csv](laptop.csv). This table covers the archived runs only. The archived server logs replace local cache paths with placeholders. The historical Windows audit scripts are research helpers, not part of startup. They write new captures to `audit-output/`. Replaying them requires the original stock build and external fixtures (including the optional showcase capture and trusted `agent_tasks` and `repair_task` Python modules under `BUCKWELL_EVIDENCE_DIR`). Use the offline calculations below to verify the published figures without those files. A newer build needs a new matched stock test.
 
+### Laptop task sources
+
+The [task table](../README.md#laptop-speed-by-task) uses the final server decode rate for each prompt, excluding warm-up. For three-launch rows, average the three rates for the same task. For an overall run, divide total output tokens by total decode seconds. Do not average the five task rates to obtain the overall number.
+
+- **Stock and Full 8/8:** [all 30 requests](laptop.csv), including the paths to the original reports.
+- **Strict:** [run 1](../logs/2026-12-12/ablation_3x/a_dense_quant0_r1.json), [run 2](../logs/2026-12-12/ablation_3x/a_dense_quant0_r2.json), [run 3](../logs/2026-12-12/ablation_3x/a_dense_quant0_r3.json). Use each task's `tps` field.
+- **Balanced:** [five short prompts](../logs/2026-12-12/tiers_v2/clean_k5_mixed.server.log) in Python, SVG, JSON, math and prose order. The [summary](../logs/2026-12-12/tiers_v2/clean_fast_sweep.json) lists the same rates under `clean_k5.mixed_per`.
+- **Fast:** [Fast](../logs/2026-12-11/02_fast_mode.json) and its [own stock baseline](../logs/2026-12-11/03_stock_basalt.json). Both Python responses failed the original check. Only Fast hit the 1,600-token cap.
+- **Long SVG + JavaScript demo:** [rerun settings](../logs/2026-12-11/run_audit_suite.py) and [timing record](../logs/2026-12-11/05_gargantua_732.json). The filename names the original target, not the rerun speed. The final log line reports 12,858 tokens at 691.7 tok/s.
+
 ### Balanced on the same laptop
 
 The [Balanced log](../logs/2026-12-12/tiers_v2/clean_k5_mixed.server.log) contains one warm-up and five scored requests. Excluding the warm-up, the logged token counts were 1,223, 2,252, 1,954, 743 and 517. Divide their sum by the sum of each count divided by its logged decode rate: **497.6 tok/s sustained**. Comparing this single run with the three-launch stock sustained mean of 237.7 gives **+109.3%**. Giving each of the five rates equal weight instead gives **489.7 tok/s**. These are different averages of the same requests, not two runs. Hardware settings and generated lengths can differ across configurations.

@@ -97,8 +97,6 @@ The **732.1 tok/s** figure came from a longer demo with looser drafting settings
 
 K4 was faster here, but it passed [3 of 5 checks](logs/2026-12-12/tiers_v2/clean_fast_sweep.json) on the separate mixed benchmark. Balanced passed all five.
 
-> **What’s next?** Can we break 700 tok/s on this demo and still pass all five checks?
-
 ## Desktop results
 
 **Original v1.1.0 draft · Linux · CUDA 13.4.92**
